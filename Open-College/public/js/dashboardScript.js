@@ -1,3 +1,125 @@
+function carregarMenuDashboards(){
+console.log("oi")
+    let menuDashboards = document.getElementsByClassName('menu-headers')[0];
+    let localizacao = window.location.pathname.split("/").pop();
+    console.log(localizacao)
+
+    menuDashboards.innerHTML = '';
+
+    if(sessionStorage.TIPO_USUARIO == "Investidor"){
+
+        console.log("investidor");
+        
+        for(let i = 1; i <= 6; i++){
+
+            let ativo = '';
+            let dashboard;
+            if(i == 1){
+                dashboard = "Geral";
+                if(localizacao == "dashGeral.html")
+                    ativo = "active";
+            } else if(i == 2){
+                dashboard = "Perfil";
+                if(localizacao == "dashPerfil.html")
+                    ativo = "active";
+            } else if(i == 3){
+                dashboard = "Demanda";
+                if(localizacao == "dashDemanda.html")
+                    ativo = "active";
+            } else if(i == 4){
+                dashboard = "Regiao";
+                if(localizacao == "dashRegiao.html")
+                    ativo = "active";
+            } else if(i == 5){
+                dashboard = "Tendencia";
+                if(localizacao == "dashTendencia.html")
+                    ativo = "active";
+            } else if(i == 6){
+                dashboard = "+";
+                ativo = "btn-add ";
+                if(localizacao == "dashPersonalizada.html")
+                    ativo += "active";
+            }
+            
+            menuDashboards.innerHTML += `
+                <button class="buttons-header ${ativo}" onclick="mudarDashboard('${dashboard}')">
+                    ${dashboard}
+                </button>
+            `;
+
+        }
+        
+    } else if(sessionStorage.TIPO_USUARIO == "Gerente de Marketing"){
+
+        console.log("gerente de marketing");
+        
+        for(let i = 1; i <= 3; i++){
+
+            let ativo = '';
+            let dashboard;
+            if(i == 1){
+                dashboard = "Perfil";
+                if(localizacao == "dashPerfil.html")
+                    ativo = "active";
+            } else if(i == 2){
+                dashboard = "Regiao";
+                if(localizacao == "dashRegiao.html")
+                    ativo = "active";
+            } else if(i == 3){
+                dashboard = "+";
+                ativo = "btn-add "
+                if(localizacao == "dashPersonalizada.html")
+                    ativo += "active";
+            }
+            
+            menuDashboards.innerHTML += `
+                <button class="buttons-header ${ativo}" onclick="mudarDashboard('${dashboard}')">
+                    ${dashboard}
+                </button>
+            `;
+            console.log(menuDashboards.innerHTML);
+
+            
+        }
+        
+    }
+
+}
+
+window.addEventListener('load', carregarMenuDashboards);
+
+window.onload = function(){
+    carregarMenuDashboards();
+};
+
+function mudarDashboard(dashboard){
+
+    if(dashboard == "Geral"){
+        if(sessionStorage.TIPO_USUARIO == "Investidor")
+            window.location =  './dashGeral.html';
+    }
+    else if(dashboard == "Perfil"){
+        window.location = './dashPerfil.html';
+    }
+    else if(dashboard == "Demanda"){
+        if(sessionStorage.TIPO_USUARIO == "Investidor")
+            window.location = './dashDemanda.html';
+    }
+    else if(dashboard == "Regiao"){
+        window.location = 'dashRegiao.html';
+    }
+    else if(dashboard == "Tendencia"){
+        if(sessionStorage.TIPO_USUARIO == "Investidor")
+            window.location = 'dashTendencia.html';
+    }
+    else if(dashboard == "+"){
+            window.location = 'dashPersonalizada.html'
+    }
+
+    carregarMenuDashboards();
+    
+}
+
 async function buscarDadosKpi(dashboard, kpi){
     
     // Passar nessa variável os filtros que existem na dashboard e o id da kpi

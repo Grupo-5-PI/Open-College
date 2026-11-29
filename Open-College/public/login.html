@@ -114,7 +114,10 @@
                     alert("Login feito com sucesso!")
 
                     setTimeout(function () {
-                        window.location = "plataforma/dashGeral.html";
+                        if(sessionStorage.TIPO_USUARIO == "Investidor")
+                            window.location = "plataforma/dashGeral.html";
+                        else if(sessionStorage.TIPO_USUARIO == "Gerente de Marketing")
+                            window.location = "plataforma/dashPerfil.html";
                     }, 1000); // apenas para exibir o loading
 
                 });
