@@ -1,15 +1,11 @@
 function carregarMenuDashboards(){
-console.log("oi")
     let menuDashboards = document.getElementsByClassName('menu-headers')[0];
     let localizacao = window.location.pathname.split("/").pop();
-    console.log(localizacao)
 
     menuDashboards.innerHTML = '';
 
     if(sessionStorage.TIPO_USUARIO == "Investidor"){
 
-        console.log("investidor");
-        
         for(let i = 1; i <= 6; i++){
 
             let ativo = '';
@@ -51,8 +47,6 @@ console.log("oi")
         
     } else if(sessionStorage.TIPO_USUARIO == "Gerente de Marketing"){
 
-        console.log("gerente de marketing");
-        
         for(let i = 1; i <= 3; i++){
 
             let ativo = '';
@@ -77,8 +71,6 @@ console.log("oi")
                     ${dashboard}
                 </button>
             `;
-            console.log(menuDashboards.innerHTML);
-
             
         }
         
