@@ -89,7 +89,7 @@ CREATE TABLE tblUsuario (
     interesses VARCHAR(50),
     email VARCHAR(100) UNIQUE NOT NULL,
     senha VARCHAR(255) NOT NULL,
-    foto VARCHAR(255),
+    foto VARCHAR(255) DEFAULT '../img/icones/iconPerfil.png',
     tipo VARCHAR(30) NOT NULL,
     idInstituicao INT,
     administrador BIT NOT NULL,
