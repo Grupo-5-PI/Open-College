@@ -1,5 +1,7 @@
 window.addEventListener('load', function(){
-    validarSessao();
+    if(!window.location.pathname.includes("login.html")){
+        validarSessao();
+    }
 })
 
 function validarSessao() {
