@@ -282,10 +282,10 @@ CREATE TABLE tblNoticia (
 
 CREATE TABLE tblDashboardPersonalizado (
     idUsuario INT PRIMARY KEY,
-    kpi VARCHAR(100) NULL,
-    kpi2 VARCHAR(100) NULL,
-    grafico VARCHAR(100) NULL,
-    grafico2 VARCHAR(100) NULL,
+    kpi VARCHAR(200) NULL,
+    kpi2 VARCHAR(200) NULL,
+    grafico VARCHAR(200) NULL,
+    grafico2 VARCHAR(200) NULL,
     atualizadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT FK_tblDashboardPersonalizado_tblUsuario
         FOREIGN KEY (idUsuario)
