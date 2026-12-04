@@ -1,51 +1,46 @@
 var database = require("../database/config");
 
-
-// Lista de permissões: o que o front-end pode pedir para salvar, evita que o usuario tente salvar um gráfico que não existe
-var KPIS_VALIDOS = [
-    'kpi-total-alunos',
-    'kpi-taxa-evasao',
-    'kpi-instituicoes'
-];
-
-var GRAFICOS_VALIDOS = [
-    'graf-alunos-regiao',
-    'graf-evolucao'
+// Lista de dashboards válidas
+var DASHBOARDS_PERMITIDAS = [
+    'Geral:', 
+    'Perfil:', 
+    'Demanda:', 
+    'Região:', 
+    'Tendência:'
 ];
 
 function buscarLayout(idUsuario) {
-    console.log("ACESSEI O DASHBOARD MODEL \n function buscarLayout():", idUsuario);
-    
     var instrucaoSql = `
-        SELECT kpi, grafico FROM tblDashboardPersonalizado WHERE idUsuario = ${idUsuario};
+        SELECT kpi, kpi2, grafico, grafico2 FROM tblDashboardPersonalizado 
+        WHERE idUsuario = ${idUsuario};
     `;
-    
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-function salvarLayout(idUsuario, kpi, grafico) {
-    console.log("ACESSEI O DASHBOARD MODEL \n function salvarLayout():", idUsuario, kpi, grafico);
-    
-    // Precisamos tratar se vem null ou string para montar o SQL corretamente
+function salvarLayout(idUsuario, kpi, kpi2, grafico, grafico2) {
+    // Trata valores nulos para o SQL
     var valorKpi = kpi ? `'${kpi}'` : 'NULL';
+    var valorKpi2 = kpi2 ? `'${kpi2}'` : 'NULL';
     var valorGrafico = grafico ? `'${grafico}'` : 'NULL';
+    var valorGrafico2 = grafico2 ? `'${grafico2}'` : 'NULL';
 
+    // se o idUsuario já existir, ele atualiza os campos
     var instrucaoSql = `
-        INSERT INTO tblDashboardPersonalizado (idUsuario, kpi, grafico) 
-        VALUES (${idUsuario}, ${valorKpi}, ${valorGrafico})
+        INSERT INTO tblDashboardPersonalizado (idUsuario, kpi, kpi2, grafico, grafico2) 
+        VALUES (${idUsuario}, ${valorKpi}, ${valorKpi2}, ${valorGrafico}, ${valorGrafico2})
         ON DUPLICATE KEY UPDATE 
         kpi = ${valorKpi}, 
-        grafico = ${valorGrafico};
+        kpi2 = ${valorKpi2}, 
+        grafico = ${valorGrafico},
+        grafico2 = ${valorGrafico2};
     `;
     
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    console.log("Salvando layout no banco: ", instrucaoSql);
     return database.executar(instrucaoSql);
 }
 
-module.exports = {
-    KPIS_VALIDOS,
-    GRAFICOS_VALIDOS,
-    buscarLayout,
-    salvarLayout
+module.exports = { 
+    DASHBOARDS_PERMITIDAS, 
+    buscarLayout, 
+    salvarLayout 
 };
