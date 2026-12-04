@@ -282,8 +282,10 @@ CREATE TABLE tblNoticia (
 
 CREATE TABLE tblDashboardPersonalizado (
     idUsuario INT PRIMARY KEY,
-    kpi VARCHAR(50) NULL,
-    grafico VARCHAR(50) NULL,
+    kpi VARCHAR(100) NULL,
+    kpi2 VARCHAR(100) NULL,
+    grafico VARCHAR(100) NULL,
+    grafico2 VARCHAR(100) NULL,
     atualizadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT FK_tblDashboardPersonalizado_tblUsuario
         FOREIGN KEY (idUsuario)
@@ -292,7 +294,7 @@ CREATE TABLE tblDashboardPersonalizado (
         ON UPDATE CASCADE
 );
 
-    
+
 CREATE TABLE tblLog (
     idLog INT PRIMARY KEY AUTO_INCREMENT,
     tipo VARCHAR(10) NOT NULL,
