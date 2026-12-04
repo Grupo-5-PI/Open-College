@@ -31,7 +31,7 @@
         <nav class="content">
             <ul id="nav-item">
                 <li class="nav-item active">
-                    <a href="dashGeral.html">
+                    <a href="dashPersonalizada.html">
                         <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Dashboard
@@ -81,13 +81,15 @@
     <main>
         <div class="painel-fundo">
             <header class="header-dash">
-                <a href="dashGeral.html" class="buttons-header">Geral</a>
+                <!-- <a href="dashGeral.html" class="buttons-header">Geral</a>
                 <a href="dashPerfil.html" class="buttons-header">Perfil</a>
                 <a href="dashDemanda.html" class="buttons-header">Demanda</a>
                 <a href="dashRegiao.html" class="buttons-header">Região</a>
                 <a href="dashTendencia.html" class="buttons-header">Tendência</a>
-                <a href="dashPersonalizada.html" class="buttons-header active btn-add">+</a>
+                <a href="dashPersonalizada.html" class="buttons-header active btn-add">+</a> -->
 
+                <div class="menu-headers"></div>
+                
                 <nav class="nav-dash">
                     <p>Dashboard - Região (ANO)</p>
                     <div class="grupo-filtro">
@@ -105,12 +107,20 @@
                 </nav>
             </header>
 
-            <div class="grid-cards-personalizado">
-                <button class="botao-kpis" onclick="abrirPopupEscolha('kpis')">+</button>
-            </div>
+            <div class="container-cards">
+                <div class="grid-cards-personalizado">
+                    <button class="botao-kpis" onclick="abrirPopupEscolha('kpis', 1)">+</button>
+                </div>
+                <div class="grid-cards-personalizado">
+                    <button class="botao-kpis" onclick="abrirPopupEscolha('kpis', 2)">+</button>
+                </div>
 
-            <div class="container-graficos-personalizado">
-                <button class="botao-graficos" onclick="abrirPopupEscolha('graficos')">+</button>
+                <div class="container-graficos-personalizado">
+                    <button class="botao-graficos" onclick="abrirPopupEscolha('graficos', 1)">+</button>
+                </div>
+                <div class="container-graficos-personalizado">
+                    <button class="botao-graficos" onclick="abrirPopupEscolha('graficos', 2)">+</button>
+                </div>
             </div>
 
         </div>
@@ -123,6 +133,7 @@
 
 </html>
 
+<script src="../js/dashboardScript.js"></script>
 
 <script>
 

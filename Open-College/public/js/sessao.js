@@ -1,4 +1,9 @@
-// sessão
+window.addEventListener('load', function(){
+    if(!window.location.pathname.includes("login.html")){
+        validarSessao();
+    }
+})
+
 function validarSessao() {
     var email = sessionStorage.EMAIL_USUARIO;
     var nome = sessionStorage.NOME_USUARIO;

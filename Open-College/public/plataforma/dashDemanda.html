@@ -15,8 +15,8 @@
 </head>
 
 <!-- onload="validarSessao()" -->
-<body>
-    <nav class="menu-lateral">
+
+<nav class="menu-lateral">
         <header class="menu-lateral-logo">
             <a href="" class="perfil-link">
                 <div class="foto-wrapper">
@@ -25,17 +25,10 @@
                  <span class="nome-usuario" id="b_usuario">Carregando...</span>
             </a>
         </header>
-    </nav>
-    <nav class="menu-lateral">
-        <header class="menu-lateral-logo">
-            <span class="logo">
-                <img src="../img/logo/logo.png" alt="">
-            </span>
-        </header>
         <nav class="content">
             <ul id="nav-item">
                 <li class="nav-item active">
-                    <a href="dashGeral.html">
+                    <a href="dashDemanda.html">
                         <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Dashboard
@@ -82,16 +75,23 @@
             </div>
         </div>
     </nav>
+
+<body>
+
+
+    
     <main>
         <div class="painel-fundo">
             <header class="header-dash">
-                <a href="dashGeral.html" class="buttons-header">Geral</a>
+                <!-- <a href="dashGeral.html" class="buttons-header">Geral</a>
                 <a href="dashPerfil.html" class="buttons-header">Perfil</a>
                 <a href="dashDemanda.html" class="buttons-header active">Demanda</a>
                 <a href="dashRegiao.html" class="buttons-header">Região</a>
                 <a href="dashTendencia.html" class="buttons-header">Tendência</a>
-                <a href="dashPersonalizada.html" class="buttons-header btn-add">+</a>
+                <a href="dashPersonalizada.html" class="buttons-header btn-add">+</a> -->
 
+                <div class="menu-headers"></div>
+                
                 <nav class="nav-dash">
                     <p>Dashboard - Visão Geral (ANO)</p>
                     <select class="filtro-ano">
@@ -109,13 +109,11 @@
 
             <section class="grid-cards-demanda">
                 <div class="card-kpi-demanda">
-                     <div class="card-kpi">
+                    <div class="card-kpi">
                         <span class="card-titulo">Cursos Mais Procurados</span>
-                        <strong class="card-valor">Culinária</strong>
-                        <strong class="card-valor">Psicologia</strong>
-                        <strong class="card-valor">Medicina</strong>
-                        <strong class="card-valor">ADS</strong>
-                        <strong class="card-valor">Computação</strong>
+                        <div id="listaCursosMaisProcurados">
+                            <strong class="card-valor">Carregando...</strong>
+                        </div>
                         <span class="card-rodape">No ano de ANO</span>
                     </div>
                 </div>
@@ -123,11 +121,10 @@
                 <div class="card-kpi-demanda">
                     <div class="card-kpi">
                         <span class="card-titulo">Cursos Menos Procurados</span>
-                        <strong class="card-valor">História</strong>
-                        <strong class="card-valor">Letras</strong>
-                        <strong class="card-valor">Matemática</strong>
-                        <strong class="card-valor">Fisíca</strong>
-                        <strong class="card-valor">Literatura</strong>
+
+                        <div id="listaCursosMenosProcurados">
+                        </div>
+
                         <span class="card-rodape">No ano de ANO</span>
                     </div>
                 </div>
@@ -135,8 +132,8 @@
                 <div class="card-kpi-demanda">
                     <div class="card-kpi">
                         <span class="card-titulo">Taxa de Ocupação</span>
-                        <strong class="card-valor">((Vagas/matriculas) * 100)</strong>
-                        <span class="card-rodape">No ano de ANO</span>
+                        <strong class="card-valor" id="kpiOcupacao">Carregando...</strong>
+                        <span class="card-rodape" id="anoOcupacao">No ano de --</span>
                     </div>
                 </div>
             </section>
@@ -160,17 +157,24 @@
 </body>
 
 </html>
-<script>
-    
 
-    let foto = sessionStorage.FOTO_USUARIO;
-    imgUsuario.src = `${foto}`
+<script src="../js/dashboardScript.js"></script>
+
+<script>
 
     Chart.register(ChartDataLabels);
 
     let tituloDash = document.querySelector('.nav-dash p')
     let filtroAno = document.querySelector('.filtro-ano')
     let cardKPI = document.querySelectorAll('.card-rodape')
+
+    let dadosMatriculasArea = [];
+    let dadosOcupacaoArea = [];
+    let dadosPeriodoProcuradoArea = [];
+
+    let graficoMatriculasPorArea = null;
+    let graficoTaxaOcupacao = null;
+
 
     function atualizarAno() {
         let anoSelecionado = filtroAno.value;
@@ -181,20 +185,177 @@
         }
     }
 
-    filtroAno.addEventListener('change', atualizarAno)
+    async function atualizarKpiOcupacao() {
 
+        let ano = filtroAno.value;
+
+        try {
+
+            const resposta = await fetch(`/dashboard/atualizarKpiOcupacao?ano=${ano}`);
+
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                console.error('Erro retornado pelo servidor:', erro);
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            }
+
+            const dados = await resposta.json();
+
+            document.getElementById('kpiOcupacao').textContent =
+                `${dados[0].taxaOcupacao}%`;
+
+            document.getElementById('anoOcupacao').textContent =
+                `No ano de ${ano}`;
+
+        } catch (erro) {
+            console.error('Erro na requisição:', erro);
+        }
+    }
+
+    async function atualizarKpiCursoMaisProcurado() {
+
+        let ano = filtroAno.value;
+
+        try {
+
+            const resposta = await fetch(`/dashboard/atualizarKpiCursoMaisProcurado?ano=${ano}`);
+
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                console.error('Erro retornado pelo servidor:', erro);
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            }
+
+            const dados = await resposta.json();
+
+            let listaCursos = document.getElementById('listaCursosMaisProcurados');
+
+            listaCursos.style.display = 'flex';
+            listaCursos.style.flexDirection = 'column';
+            listaCursos.style.gap = '5px';
+            listaCursos.innerHTML = '';
+
+            for (let i = 0; i < dados.length && i < 5; i++) {
+
+                let curso = document.createElement('strong');
+
+                curso.classList.add('card-valor');
+
+                curso.textContent = dados[i].nomeCurso;
+
+                listaCursos.appendChild(curso);
+            }
+
+            if (dados.length === 0) {
+                listaCursos.textContent = 'Nenhum curso encontrado';
+            }
+
+        } catch (erro) {
+            console.error('Erro ao buscar cursos mais procurados:', erro);
+        }
+    }
+
+    async function atualizarKpiCursoMenosProcurado() {
+
+        let ano = filtroAno.value;
+
+        try {
+
+            const resposta = await fetch(`/dashboard/atualizarKpiCursoMenosProcurado?ano=${ano}`);
+
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                console.error('Erro retornado pelo servidor:', erro);
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            }
+
+            const dados = await resposta.json();
+
+            let listaCursos = document.getElementById('listaCursosMenosProcurados');
+
+            listaCursos.style.display = 'flex';
+            listaCursos.style.flexDirection = 'column';
+            listaCursos.style.gap = '5px';
+
+            listaCursos.innerHTML = '';
+
+            for (let i = 0; i < dados.length && i < 5; i++) {
+
+                let curso = document.createElement('strong');
+
+                curso.classList.add('card-valor');
+
+                curso.textContent = dados[i].nomeCurso;
+
+                listaCursos.appendChild(curso);
+            }
+
+            if (dados.length === 0) {
+                listaCursos.textContent = 'Nenhum curso encontrado';
+            }
+
+        } catch (erro) {
+            console.error('Erro ao buscar cursos menos procurados:', erro);
+        }
+    }
+
+    filtroAno.addEventListener('change', atualizarAno)
+    filtroAno.addEventListener('change', atualizarKpiOcupacao);
+    filtroAno.addEventListener('change', atualizarKpiCursoMaisProcurado);
+    filtroAno.addEventListener('change', atualizarKpiCursoMenosProcurado);
+    filtroAno.addEventListener('change', carregarGraficoMatriculasPorArea);
+    filtroAno.addEventListener('change', atualizarTaxaOcupacaoPorArea);
+    filtroAno.addEventListener('change', carregarGraficoPeriodoProcurado);
+
+    atualizarKpiOcupacao();
+    atualizarKpiCursoMaisProcurado();
+    atualizarKpiCursoMenosProcurado();
+    carregarGraficoMatriculasPorArea();
     atualizarAno();
 
-    function carregarGraficoMatriculasPorArea() {
+    async function carregarGraficoMatriculasPorArea() {
+
+    let ano = filtroAno.value;
+
+    try {
+
+        const resposta = await fetch(`/dashboard/atualizarMatriculasDoCurso?ano=${ano}`);
+
+        if (!resposta.ok) {
+            const erro = await resposta.text();
+            console.error('Erro retornado pelo servidor:', erro);
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+
+        let labels = dados.map(item => item.nomeArea);
+
+        let valores = dados.map(item => item.porcentagemMatriculas);
+
+        let cores = ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027', '#ff5555'];
+
+        let coresGrafico = labels.map((area, i) => cores[i % cores.length]);
+
         let areaMatricula = document.getElementById('grafico-matriculas-por-area');
 
-        new Chart(areaMatricula, {
+        if (graficoMatriculasPorArea) {
+
+            graficoMatriculasPorArea.data.labels = labels;
+            graficoMatriculasPorArea.data.datasets[0].data = valores;
+            graficoMatriculasPorArea.data.datasets[0].backgroundColor = coresGrafico;
+
+            graficoMatriculasPorArea.update();
+
+            return;
+        }
+        graficoMatriculasPorArea = new Chart(areaMatricula, {
             type: 'bar',
             data: {
-                labels: ['Medicina', 'Direito', 'Pedagogia', 'Administração'],
+                labels: labels,
                 datasets: [{
-                    data: [55, 25, 15, 5],
-                    backgroundColor: ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027'],
+                    data: valores,
+                    backgroundColor: coresGrafico,
                     borderWidth: 0,
                     borderRadius: 3,
                 }]
@@ -274,22 +435,66 @@
                 }
             }
         });
+
+    } catch (erro) {
+        console.error('Erro ao atualizar gráfico de matrículas por área:', erro);
     }
+}
 
-   
 
-    function carregarGraficoTaxaOcupacao() {
+    
+
+async function atualizarTaxaOcupacaoPorArea() {
+
+    let ano = filtroAno.value;
+
+
+    try {
+
+        const resposta = await fetch(`/dashboard/atualizarTaxaOcupacaoPorArea?ano=${ano}`);
+
+
+        if (!resposta.ok) {
+            const erro = await resposta.text();
+            console.error('Erro retornado pelo servidor:', erro);
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+
+
+        const labels = dados.map(item => item.areaCurso);
+        const valores = dados.map(item => Number(item.ocupacao));
+
+        let cores = ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027', '#ff5555'];
+
+        let coresGrafico = labels.map((area, i) => cores[i % cores.length]);
+
         let taxaOcupacao = document.getElementById('grafico-taxa-ocupacao');
 
-        new Chart(taxaOcupacao, {
+        if (graficoTaxaOcupacao) {
+
+            graficoTaxaOcupacao.data.labels = labels;
+
+            graficoTaxaOcupacao.data.datasets[0].data = labels.map(() => 80);
+
+            graficoTaxaOcupacao.data.datasets[1].data = valores;
+            graficoTaxaOcupacao.data.datasets[1].backgroundColor = coresGrafico;
+
+            graficoTaxaOcupacao.update();
+
+            return;
+        }
+
+        graficoTaxaOcupacao = new Chart(taxaOcupacao, {
             type: 'bar',
             data: {
-                labels: ['MEDICINA', 'DIREITO', 'TI', 'PEDAGOGIA'],
+                labels: labels,
                 datasets: [
                     {
                         type: 'line',
                         label: 'Meta Mínima',
-                        data: [80, 80, 80, 80],
+                        data: labels.map(() => 80),
                         borderColor: '#ff5555',
                         borderWidth: 2,
                         pointRadius: 0,
@@ -299,8 +504,9 @@
                         }
                     },
                     {
-                        data: [90, 55, 60, 75],
-                        backgroundColor: '#3cc027',
+                        label: 'Ocupação Geral',
+                        data: valores,
+                        backgroundColor: coresGrafico,
                         borderWidth: 0,
                         borderRadius: 3,
                         categoryPercentage: 0.9,
@@ -332,7 +538,8 @@
                         font: {
                             weight: 'bold',
                             size: 15
-                        }
+                        },
+                        formatter: (valor) => `${valor}%`
                     }
                 },
                 scales: {
@@ -372,38 +579,54 @@
                 }
             }
         });
+
+    } catch (erro) {
+        console.error('Erro ao atualizar gráfico de taxa de ocupação:', erro);
     }
+}
+
+
+
+
     
-    function carregarGraficoPeriodoProcurado() {
+async function carregarGraficoPeriodoProcurado() {
+
+    let ano = filtroAno.value;
+
+    try {
+
+        const resposta = await fetch(`/dashboard/atualizarPeriodoMaisProcuradoPorCurso?ano=${ano}`);
+
+        if (!resposta.ok) {
+            const erro = await resposta.text();
+            console.error('Erro retornado pelo servidor:', erro);
+            throw new Error(`Erro HTTP: ${resposta.status}`);
+        }
+
+        const dados = await resposta.json();
+
+        let labels = dados.map(item => item.nome);
+
+        let valoresDiurno = dados.map(item => Number(item.vagasDiurno));
+        let valoresNoturno = dados.map(item => Number(item.vagasNoturno));
+
         let periodoMaisPeriodo = document.getElementById('grafico-periodo-mais-procurado');
 
         new Chart(periodoMaisPeriodo, {
             type: 'bar',
             data: {
-                labels: ['2020', '2021', '2022', '2023', '2024'],
+                labels: labels,
                 datasets: [
                     {
-                        label: 'Matutino',
-                        data: [120, 165, 140, 210, 195],
+                        label: 'Diurno',
+                        data: valoresDiurno,
                         backgroundColor: '#4a7ff7',
                         borderRadius: 4
                     },
                     {
-                        label: 'Vespertino',
-                        data: [100, 120, 140, 160, 170],
-                        backgroundColor: '#ae8df5',
-                        borderRadius: 4
-                    },
-                    {
                         label: 'Noturno',
-                        data: [80, 120, 100, 110, 130],
-                        backgroundColor: '#f3b86b',
-                        borderRadius: 4
-                    },
-                    {
-                        label: 'Integral',
-                        data: [60, 70, 80, 90, 100],
-                        backgroundColor: '#3cc027',
+                        data: valoresNoturno,
+                        backgroundColor: '#ae8df5',
                         borderRadius: 4
                     }
                 ]
@@ -414,7 +637,7 @@
                 plugins: {
                     title: {
                         display: true,
-                        text: 'Período Mais Procurada Por Curso',
+                        text: 'Período Mais Procurado Por Curso',
                         color: '#ffffff',
                         font: {
                             size: 23,
@@ -436,7 +659,7 @@
                             }
                         }
                     },
-                   datalabels: {
+                    datalabels: {
                         anchor: 'center',
                         align: 'center',
                         color: '#ffffff',
@@ -484,9 +707,13 @@
                 }
             }
         });
+
+    } catch (erro) {
+        console.error('Erro ao atualizar gráfico de período mais procurado:', erro);
     }
+}
 
     carregarGraficoMatriculasPorArea();
-    carregarGraficoTaxaOcupacao();
+    atualizarTaxaOcupacaoPorArea();
     carregarGraficoPeriodoProcurado();
 </script>
