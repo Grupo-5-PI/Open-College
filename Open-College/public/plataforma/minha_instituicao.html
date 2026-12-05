@@ -320,7 +320,11 @@
 
 <script src="../js/minhaInstituicaoScript.js"></script>
 <script>
-    window.onload = buscarInstituicaoPorIdUsuario();
+    window.onload = function(){
+        buscarInstituicaoPorIdUsuario();
+        exibirMunicipios();
+    }
+    // window.onload = buscarInstituicaoPorIdUsuario();
     // window.onload = exibirPolos();
     // window.onload = exibirMembrosInstituicao();
     // window.onload = exibirSolicitacoesEntrada();

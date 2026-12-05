@@ -121,7 +121,7 @@ function buscarMunicipios(){
             mun.nome nomeMunicipio, 
             uf.idUf, 
             uf.sigla, 
-            uf.nome nomeUf, 
+            uf.nome nomeUf   
         FROM tblMunicipio mun
         JOIN tblUf uf ON uf.idUf = mun.idUf
         ORDER BY nomeMunicipio ASC;
@@ -153,17 +153,20 @@ function buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio){
     console.log("FUNÇÃO buscarPolos");
 
     var instrucaoSql = `
-        SELECT * FROM tblPolo 
+        SELECT polo.* FROM tblPolo polo  
+        JOIN tblMunicipio mun ON mun.idMunicipio = polo.idMunicipio 
+        JOIN tblUf uf ON uf.idUf = mun.idUf
         WHERE idInstituicao = ${idInstituicao} AND 
         ( 
-            uf LIKE '%${pesquisa}%' OR 
-            municipio LIKE '%${pesquisa}%' OR 
+            uf.nome LIKE '%${pesquisa}%' OR 
+            uf.sigla LIKE '%%${pesquisa}%' OR
+            mun.nome LIKE '%${pesquisa}%' OR 
             bairro LIKE '%${pesquisa}%' OR 
             logradouro LIKE '%${pesquisa}%' OR 
             numero LIKE '%${pesquisa}%' 
         ) AND 
-        uf LIKE '%${filtroUf}%' AND 
-        municipio LIKE '%${filtroMunicipio}%' 
+        uf.sigla LIKE '%${filtroUf}%' AND 
+        mun.nome LIKE '%${filtroMunicipio}%' 
         ORDER BY idPolo ASC;
     `;
 

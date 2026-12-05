@@ -60,15 +60,14 @@ async function buscarMunicipios(){
     
 }
 
-async function exibirMunicipiosUfFiltro(){
+async function exibirMunicipios(){
 
     let filtroMunicipio = document.getElementById("filtro_polos_municipio");
     let selectMunicipio = document.getElementById("select_municipio_polo");
     let municipios = await buscarMunicipios();
 
     filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
-    selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
-    filtroUf.innerHTML = `<option value="" selected disabled hidden>UF</option>`;
+    selectMunicipio.innerHTML = `<option value="" selected disabled hidden></option>`;
 
     if(municipios == '204'){
         filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;

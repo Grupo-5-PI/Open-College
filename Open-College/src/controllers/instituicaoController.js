@@ -190,7 +190,7 @@ function cadastrar(req, res) {
         })
         .catch(function(erro){
             console.log(erro);
-            res.statis(500).send(erro);
+            res.status(500).send(erro);
         })
         
     }
