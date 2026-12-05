@@ -110,6 +110,27 @@ function vincularUsuario(idUsuario, idInstituicao){
     return database.executar(instrucaoSql);
 }
 
+function buscarMunicipios(){
+
+    console.log("\nACESSEI O INSTITUIÇÃO MODEL");
+    console.log("FUNÇÃO buscarMunicipios");
+
+    var instrucaoSql = `
+        SELECT 
+            mun.idMunicipio, 
+            mun.nome nomeMunicipio, 
+            uf.idUf, 
+            uf.sigla, 
+            uf.nome nomeUf   
+        FROM tblMunicipio mun
+        JOIN tblUf uf ON uf.idUf = mun.idUf
+        ORDER BY nomeMunicipio ASC;
+    `;
+
+    return database.executar(instrucaoSql);
+    
+}
+
 function buscarPorIdUsuario(idUsuario){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
@@ -132,18 +153,35 @@ function buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio){
     console.log("FUNÇÃO buscarPolos");
 
     var instrucaoSql = `
-        SELECT * FROM tblPolo 
-        WHERE idInstituicao = ${idInstituicao} AND 
+        SELECT 
+            polo.idPolo, 
+            polo.bairro, 
+            polo.logradouro, 
+            polo.numero, 
+            polo.idInstituicao, 
+            mun.idMunicipio, 
+            mun.nome nomeMunicipio, 
+            uf.idUf, 
+            uf.sigla, 
+            uf.nome nomeUf, 
+            COUNT(ipc.idInstituicaoPoloCurso) qtdCursos
+        FROM tblPolo polo  
+        JOIN tblMunicipio mun ON mun.idMunicipio = polo.idMunicipio 
+        JOIN tblUf uf ON uf.idUf = mun.idUf 
+        LEFT JOIN tblInstituicaoPoloCurso ipc ON ipc.idPolo = polo.idPolo 
+        WHERE polo.idInstituicao = ${idInstituicao} AND 
         ( 
-            uf LIKE '%${pesquisa}%' OR 
-            municipio LIKE '%${pesquisa}%' OR 
+            uf.nome LIKE '%${pesquisa}%' OR 
+            uf.sigla LIKE '%%${pesquisa}%' OR
+            mun.nome LIKE '%${pesquisa}%' OR 
             bairro LIKE '%${pesquisa}%' OR 
             logradouro LIKE '%${pesquisa}%' OR 
             numero LIKE '%${pesquisa}%' 
         ) AND 
-        uf LIKE '%${filtroUf}%' AND 
-        municipio LIKE '%${filtroMunicipio}%' 
-        ORDER BY idPolo ASC;
+        uf.sigla LIKE '%${filtroUf}%' AND 
+        mun.nome LIKE '%${filtroMunicipio}%' 
+        GROUP BY polo.idPolo 
+        ORDER BY polo.idPolo ASC;
     `;
 
     return database.executar(instrucaoSql);
@@ -163,14 +201,14 @@ function buscarIdParaAdicionarPolo(idInstituicao){
 
 }
 
-function adicionarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo){
+function adicionarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
     console.log("FUNÇÃO adicionarPolo");
 
     var instrucaoSql = `
-        INSERT INTO tblPolo (idPolo, idInstituicao, uf, municipio, bairro, numero, logradouro) VALUES 
-        (${idPolo}, ${idInstituicao}, '${uf}', '${municipio}', '${bairro}', '${numero}', '${logradouro}');
+        INSERT INTO tblPolo (idPolo, idInstituicao, idMunicipio, bairro, numero, logradouro) VALUES 
+        (${idPolo}, ${idInstituicao}, '${municipio}', '${bairro}', '${numero}', '${logradouro}');
     `;
 
     return database.executar(instrucaoSql);
@@ -229,28 +267,60 @@ function rebaixarUsuario(idUsuario){
     
 }
 
-function buscarDadosPolo(idInstituicao, idPolo){
+function buscarFiltrosCursos(){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
-    console.log("FUNÇÃO buscarDadosPolo");
+    console.log("FUNÇÃO buscarFiltrosCursos");
 
     var instrucaoSql = `
-        SELECT * FROM tblPolo WHERE idPolo = ${idPolo} AND idInstituicao = ${idInstituicao};
+        SELECT 
+            cur.idCurso, 
+            cur.nome nomeCurso, 
+            are.idAreaGeral, 
+            are.nome nomeArea
+        FROM tblCurso cur 
+        JOIN tblAreaGeral are ON are.idAreaGeral = cur.idAreaGeral 
     `;
 
     return database.executar(instrucaoSql);
     
 }
 
-function editarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo){
+function buscarDadosPolo(idInstituicao, idPolo){
+
+    console.log("\nACESSEI O INSTITUIÇÃO MODEL");
+    console.log("FUNÇÃO buscarDadosPolo");
+
+    var instrucaoSql = `
+        SELECT 
+            polo.idPolo, 
+            polo.idInstituicao, 
+            polo.bairro, 
+            polo.logradouro, 
+            polo.numero, 
+            mun.idMunicipio, 
+            mun.nome nomeMunicipio, 
+            uf.idUf, 
+            uf.nome nomeUf, 
+            uf.sigla
+        FROM tblPolo polo 
+        JOIN tblMunicipio mun ON mun.idMunicipio = polo.idMunicipio 
+        JOIN tblUf uf ON uf.idUf = mun.idUf 
+        WHERE idPolo = ${idPolo} AND idInstituicao = ${idInstituicao};
+    `;
+
+    return database.executar(instrucaoSql);
+    
+}
+
+function editarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
     console.log("FUNÇÃO editarPolo");
 
     var instrucaoSql = `
         UPDATE tblPolo SET 
-        uf = '${uf}', 
-        municipio = '${municipio}', 
+        idMunicipio = '${municipio}', 
         bairro = '${bairro}', 
         numero = '${numero}', 
         logradouro = '${logradouro}' 
@@ -464,6 +534,7 @@ module.exports = {
     recusarSolicitacaoEntrada,
     atualizarSolicitacaoEntrada, 
     vincularUsuario,
+    buscarMunicipios,
     buscarPorIdUsuario,
     buscarPolos,
     buscarIdParaAdicionarPolo,
@@ -472,6 +543,7 @@ module.exports = {
     removerUsuarioDaInstituicao,
     promoverUsuario,
     rebaixarUsuario,
+    buscarFiltrosCursos, 
     buscarDadosPolo,
     editarPolo,
     excluirCursosPolo,

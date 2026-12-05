@@ -42,6 +42,66 @@ function voltarPagina(pagina){
     }, 1500);
 }
 
+async function buscarMunicipios(){
+
+    let retorno = await fetch(`/instituicao/buscarMunicipios`)
+    .then(function(resposta){
+        if(resposta.status == 204){
+            return '204';
+        } else if(resposta.status == 200){
+            return resposta.json();
+        }
+    })
+    .catch(function(erro){
+        return '500';
+    });
+
+    return retorno;
+    
+}
+
+async function exibirMunicipios(modo){
+
+    let filtroMunicipio;
+    let selectMunicipio;
+
+    if(modo == "instituicao"){
+        filtroMunicipio = document.getElementById("filtro_polos_municipio");
+        selectMunicipio = document.getElementById("select_municipio_polo");
+    } else if(modo == "polo"){
+        selectMunicipio = document.getElementById("select_municipio_editar_polo");
+    }
+    
+    let municipios = await buscarMunicipios();
+
+    if(modo == "instituicao"){
+        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
+    }
+    selectMunicipio.innerHTML = `<option value="" selected disabled hidden></option>`;
+
+    if(municipios == '204'){
+        if(modo == "instituicao"){
+            filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+        }
+        selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+        return;
+    } else if(municipios == '500'){
+        if(modo == "instituicao"){
+            filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+        }
+        selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+        return;
+    }
+
+    for(let i = 0; i < municipios.length; i++){
+        if(modo == "instituicao"){
+            filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+        }
+        selectMunicipio.innerHTML += `<option value="${municipios[i].idMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+    }
+    
+}
+
 function limparFiltros(modo){
 
     if(modo == "polos"){
@@ -154,17 +214,17 @@ async function exibirPolos(){
             containerHtmlPolos.innerHTML += `
                 <a href="./minha_instituicao_polo.html?id_polo=${polo.idPolo}&id_instituicao=${polo.idInstituicao}" class="item-sessao-polos">
                     <div class="item-sessao-polos-esquerda">
-                        <div class="nome-polo">Polo ${polo.municipio}</div>
+                        <div class="nome-polo">Polo ${polo.nomeMunicipio}</div>
                         
                         <div class="endereco-polo">
-                            <span>${polo.municipio} | ${polo.uf}</span>
+                            <span>${polo.nomeMunicipio} | ${polo.sigla}</span>
                             <br>
                             <span>${polo.logradouro}, ${polo.numero}, ${polo.bairro}</span>
                         </div>
                     </div>
 
                     <div class="item-sessao-polos-direita">
-                        <span class="qtd-cursos">Quantidade de Cursos: 3</span>
+                        <span class="qtd-cursos">Quantidade de Cursos: ${polo.qtdCursos}</span>
                     </div>
                 </a>
             `;
@@ -209,7 +269,7 @@ async function adicionarPolo(){
     let numero = document.getElementById("input_numero_polo").value;
     let bairro = document.getElementById("input_bairro_polo").value;
     let municipio = document.getElementById("select_municipio_polo").value;
-    let uf = document.getElementById("select_uf_polo").value;
+    // let uf = document.getElementById("select_uf_polo").value;
     // let idInstituicao = (await buscarInstituicaoPorIdUsuario())?.idInstituicao;
     let idInstituicao = sessionStorage?.ID_INSTITUICAO;
     
@@ -224,8 +284,7 @@ async function adicionarPolo(){
         logradouro == "" ||
         numero == "" ||
         bairro == "" ||
-        municipio == "" ||
-        uf == ""
+        municipio == ""
     ){
         mensagemPopup.innerHTML = 'Preencha todos os campos!';
         mensagemPopup.style.display = 'block';
@@ -243,7 +302,7 @@ async function adicionarPolo(){
             numeroServer: numero,
             bairroServer: bairro,
             municipioServer: municipio,
-            ufServer: uf,
+            // ufServer: uf,
             idInstituicaoServer: idInstituicao,
         })
     })
@@ -260,7 +319,7 @@ async function adicionarPolo(){
             document.getElementById("input_numero_polo").value = '';
             document.getElementById("input_bairro_polo").value = '';
             document.getElementById("select_municipio_polo").value = '';
-            document.getElementById("select_uf_polo").value = '';
+            // document.getElementById("select_uf_polo").value = '';
  
             recarregarPagina();
             
@@ -721,6 +780,56 @@ async function recusarSolicitacaoEntrada(idUsuario){
     
 }
 
+async function buscarFiltrosCursos(){
+
+    let retorno = fetch("/instituicao/buscarFiltrosCursos")
+    .then(function(resposta){
+        if(resposta.status == 200){
+            return resposta.json();
+        } else if(resposta.status == 204){
+            return '204';
+        }
+    })
+    .catch(function(erro){
+        return '500';
+    });
+
+    return retorno;
+    
+}
+
+async function exibirFiltrosCursos(){
+
+    let filtroCurso = document.getElementById("filtro_cursos_curso");
+    let filtroArea = document.getElementById("filtro_cursos_area");
+
+    filtroCurso.innerHTML = `<option value="" selected disabled hidden>Curso</option>`;
+    filtroArea.innerHTML = `<option value="" selected disabled hidden>Área</option>`;
+
+    let dadosFiltros = await buscarFiltrosCursos();
+
+    if(dadosFiltros == '204'){
+        filtroCurso.innerHTML = `<option value="" selected disabled hidden>Nenhum filtro encontrado!</option>`;
+        filtroArea.innerHTML = `<option value="" selected disabled hidden>Nenhum filtro encontrado!</option>`;
+        return;
+    } else if(dadosFiltros == '500'){
+        filtroCurso.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar filtros!</option>`;
+        filtroArea.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar filtros!</option>`;
+        return;
+    }
+
+    for(let i = 0; i < dadosFiltros.length; i++){
+        console.log(dadosFiltros[i]);
+        filtroCurso.innerHTML += `
+            <option value="${dadosFiltros[i].nomeCurso}">${dadosFiltros[i].nomeCurso}</option>
+        `;
+        filtroArea.innerHTML += `
+            <option value="${dadosFiltros[i].nomeArea}">${dadosFiltros[i].nomeArea}</option>
+        `;
+    }
+    
+}
+
 async function buscarDadosPolo(){
 
     urlParams = new URLSearchParams(window.location.search);
@@ -753,8 +862,8 @@ async function exibirDadosPolo(){
     let logradouroPolo = dadosPolo.logradouro;
     let numeroPolo = dadosPolo.numero;
     let bairroPolo = dadosPolo.bairro;
-    let municipioPolo = dadosPolo.municipio;
-    let ufPolo = dadosPolo.uf;
+    let municipioPolo = dadosPolo.nomeMunicipio;
+    let ufPolo = dadosPolo.sigla;
 
     document.getElementById("polo_header").innerHTML = `Polo ${municipioPolo}`;
 
@@ -782,7 +891,7 @@ async function editarPolo(){
     let numero = document.getElementById("input_numero_editar_polo").value;
     let bairro = document.getElementById("input_bairro_editar_polo").value;
     let municipio = document.getElementById("select_municipio_editar_polo").value;
-    let uf = document.getElementById("select_uf_editar_polo").value;
+    // let uf = document.getElementById("select_uf_editar_polo").value;
 
     if(logradouro == ""){
         logradouro = dadosPolo.logradouro;
@@ -796,9 +905,9 @@ async function editarPolo(){
     if(municipio == ""){
         municipio = dadosPolo.municipio;
     }
-    if(uf == ""){
-        uf = dadosPolo.uf;
-    }
+    // if(uf == ""){
+    //     uf = dadosPolo.uf;
+    // }
 
     let mensagemPopup = document.querySelector("#popup_editar_polo .popup-mensagem");
 
@@ -814,7 +923,7 @@ async function editarPolo(){
             numeroServer: numero,
             bairroServer: bairro,
             municipioServer: municipio,
-            ufServer: uf,
+            // ufServer: uf,
         })
     })
     .then(function(resposta){
@@ -830,7 +939,7 @@ async function editarPolo(){
             document.getElementById("input_numero_editar_polo").value = '';
             document.getElementById("input_bairro_editar_polo").value = '';
             document.getElementById("select_municipio_editar_polo").value = '';
-            document.getElementById("select_uf_editar_polo").value = '';
+            // document.getElementById("select_uf_editar_polo").value = '';
  
             recarregarPagina();
             

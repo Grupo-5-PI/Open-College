@@ -31,6 +31,10 @@ router.get("/buscar/:cnpj", function (req, res) {
     instituicaoController.buscarPorCnpj(req, res);
 });
 
+router.get("/buscarMunicipios", function(req, res){
+    instituicaoController.buscarMunicipios(req, res);
+});
+
 router.get("/buscarPorIdUsuario/:idUsuario", function(req, res){
     instituicaoController.buscarPorIdUsuario(req, res);
 });
@@ -57,6 +61,10 @@ router.post("/promoverUsuario", function(req, res){
 
 router.post("/rebaixarUsuario", function(req, res){
     instituicaoController.rebaixarUsuario(req, res);
+});
+
+router.get("/buscarFiltrosCursos", function(req, res){
+    instituicaoController.buscarFiltrosCursos(req, res);
 });
 
 router.get("/buscarDadosPolo/:parametros", function(req, res){

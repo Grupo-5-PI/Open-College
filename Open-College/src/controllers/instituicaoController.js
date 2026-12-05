@@ -177,6 +177,24 @@ function cadastrar(req, res) {
         
     }
 
+    function buscarMunicipios(req, res){
+        
+        instituicaoModel.buscarMunicipios()
+        .then(function(resposta){
+            console.log(resposta);
+            if(resposta.length > 0){
+                res.status(200).json(resposta);
+            } else{
+                res.status(204).send();
+            }
+        })
+        .catch(function(erro){
+            console.log(erro);
+            res.status(500).send(erro);
+        })
+        
+    }
+
     function buscarPorIdUsuario(req, res){
 
         let idUsuario = req.params.idUsuario;
@@ -235,7 +253,7 @@ function cadastrar(req, res) {
         let numero = req.body.numeroServer;
         let bairro = req.body.bairroServer;
         let municipio = req.body.municipioServer;
-        let uf = req.body.ufServer;
+        // let uf = req.body.ufServer;
         let idInstituicao = req.body.idInstituicaoServer;
         let idPolo = (await instituicaoModel.buscarIdParaAdicionarPolo(idInstituicao))[0]?.ultimoId + 1;
         
@@ -245,7 +263,7 @@ function cadastrar(req, res) {
         
         console.log("idPolo: ", idPolo);
             
-        instituicaoModel.adicionarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo)
+        instituicaoModel.adicionarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
         .then(function(resposta){
             res.status(201);
             res.json(resposta);
@@ -370,6 +388,24 @@ function cadastrar(req, res) {
         res.status(200).send("Usuários rebaixados com sucesso!");
     }
 
+    function buscarFiltrosCursos(req, res){
+        
+        instituicaoModel.buscarFiltrosCursos()
+        .then(function(resposta){
+            console.log(resposta);
+            if(resposta.length > 0){
+                res.status(200).json(resposta);
+            } else{
+                res.status(204).send("Nenhum filtro encontrado!");
+            }
+        })
+        .catch(function(erro){
+            console.log(erro);
+            res.status(500).send(erro);
+        });
+        
+    }
+
     function buscarDadosPolo(req, res){
 
         let dadosPolo = JSON.parse(req.params.parametros);
@@ -399,11 +435,11 @@ function cadastrar(req, res) {
         let numero = req.body.numeroServer;
         let bairro = req.body.bairroServer;
         let municipio = req.body.municipioServer;
-        let uf = req.body.ufServer;
+        // let uf = req.body.ufServer;
         let idInstituicao = req.body.idInstituicaoServer;
         let idPolo = req.body.idPoloServer;
 
-        instituicaoModel.editarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo)
+        instituicaoModel.editarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
         .then(function(resposta){
             console.log(resposta);
             res.status(200).json(resposta);
@@ -621,6 +657,7 @@ module.exports = {
     buscarSolicitacoesEntrada,
     aceitarSolicitacaoEntrada,
     recusarSolicitacaoEntrada,
+    buscarMunicipios, 
     buscarPorIdUsuario,
     buscarPolos,
     adicionarPolo,
@@ -628,6 +665,7 @@ module.exports = {
     removerUsuarioDaInstituicao,
     promoverUsuario,
     rebaixarUsuario,
+    buscarFiltrosCursos, 
     buscarDadosPolo,
     editarPolo,
     excluirPolo,
