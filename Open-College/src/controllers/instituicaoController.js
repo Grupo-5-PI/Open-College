@@ -177,6 +177,24 @@ function cadastrar(req, res) {
         
     }
 
+    function buscarMunicipios(req, res){
+        
+        instituicaoModel.buscarMunicipios()
+        .then(function(resposta){
+            console.log(resposta);
+            if(resposta.length > 0){
+                res.status(200).json(resposta);
+            } else{
+                res.status(204).send();
+            }
+        })
+        .catch(function(erro){
+            console.log(erro);
+            res.statis(500).send(erro);
+        })
+        
+    }
+
     function buscarPorIdUsuario(req, res){
 
         let idUsuario = req.params.idUsuario;
@@ -621,6 +639,7 @@ module.exports = {
     buscarSolicitacoesEntrada,
     aceitarSolicitacaoEntrada,
     recusarSolicitacaoEntrada,
+    buscarMunicipios, 
     buscarPorIdUsuario,
     buscarPolos,
     adicionarPolo,

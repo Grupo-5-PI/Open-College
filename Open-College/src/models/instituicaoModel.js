@@ -110,6 +110,27 @@ function vincularUsuario(idUsuario, idInstituicao){
     return database.executar(instrucaoSql);
 }
 
+function buscarMunicipios(){
+
+    console.log("\nACESSEI O INSTITUIÇÃO MODEL");
+    console.log("FUNÇÃO buscarMunicipios");
+
+    var instrucaoSql = `
+        SELECT 
+            mun.idMunicipio, 
+            mun.nome nomeMunicipio, 
+            uf.idUf, 
+            uf.sigla, 
+            uf.nome nomeUf, 
+        FROM tblMunicipio mun
+        JOIN tblUf uf ON uf.idUf = mun.idUf
+        ORDER BY nomeMunicipio ASC;
+    `;
+
+    return database.executar(instrucaoSql);
+    
+}
+
 function buscarPorIdUsuario(idUsuario){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
@@ -464,6 +485,7 @@ module.exports = {
     recusarSolicitacaoEntrada,
     atualizarSolicitacaoEntrada, 
     vincularUsuario,
+    buscarMunicipios,
     buscarPorIdUsuario,
     buscarPolos,
     buscarIdParaAdicionarPolo,

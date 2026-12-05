@@ -31,6 +31,10 @@ router.get("/buscar/:cnpj", function (req, res) {
     instituicaoController.buscarPorCnpj(req, res);
 });
 
+router.get("/buscarMunicipios", function(req, res){
+    instituicaoController.buscarMunicipios(req, res);
+});
+
 router.get("/buscarPorIdUsuario/:idUsuario", function(req, res){
     instituicaoController.buscarPorIdUsuario(req, res);
 });
