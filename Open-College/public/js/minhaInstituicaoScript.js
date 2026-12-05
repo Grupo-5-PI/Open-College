@@ -42,6 +42,24 @@ function voltarPagina(pagina){
     }, 1500);
 }
 
+async function buscarMunicipios(){
+
+    let retorno = await fetch(`/instituicao/buscarMunicipios`)
+    .then(function(resposta){
+        if(resposta.status == 204){
+            return '204';
+        } else if(resposta.status == 200){
+            return resposta.json();
+        }
+    })
+    .catch(function(erro){
+        return '500';
+    });
+
+    return retorno;
+    
+}
+
 function limparFiltros(modo){
 
     if(modo == "polos"){
