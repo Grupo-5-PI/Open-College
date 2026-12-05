@@ -1,3 +1,4 @@
+
 -- Arquivo de apoio, caso você queira criar tabelas como as aqui criadas para a API funcionar.
 -- Você precisa executar os comandos no banco de dados para criar as tabelas,
 -- ter este arquivo aqui não significa que a tabela em seu BD estará como abaixo!
@@ -86,17 +87,28 @@ CREATE TABLE tblUsuario (
     nome VARCHAR(100) NOT NULL,
     cpf CHAR(11) UNIQUE NOT NULL,
     telefone VARCHAR(20),
+    interesses INT,
     email VARCHAR(100) UNIQUE NOT NULL,
     senha VARCHAR(255) NOT NULL,
-    foto VARCHAR(255),
+    foto VARCHAR(255) DEFAULT '../img/icones/iconPerfil.png',
     tipo VARCHAR(30) NOT NULL,
     idInstituicao INT,
     administrador BIT NOT NULL,
-    CONSTRAINT FK_tblUsuario_tblInstituicao 
-    FOREIGN KEY (idInstituicao) 
-      REFERENCES tblInstituicao (idInstituicao),
-    CONSTRAINT CK_tblUsuario_tipo 
-    CHECK (tipo IN ('Gerente de Marketing', 'Analista de Marketing', 'Investidor'))
+
+    CONSTRAINT FK_tblUsuario_tblInstituicao
+        FOREIGN KEY (idInstituicao)
+        REFERENCES tblInstituicao (idInstituicao),
+
+    CONSTRAINT FK_tblUsuario_tblAreaGeral
+        FOREIGN KEY (interesses)
+        REFERENCES tblAreaGeral (idAreaGeral),
+
+    CONSTRAINT CK_tblUsuario_tipo
+        CHECK (tipo IN (
+            'Gerente de Marketing',
+            'Analista de Marketing',
+            'Investidor'
+        ))
 );
 
 CREATE TABLE tblPolo (
@@ -270,8 +282,10 @@ CREATE TABLE tblNoticia (
 
 CREATE TABLE tblDashboardPersonalizado (
     idUsuario INT PRIMARY KEY,
-    kpi VARCHAR(50) NULL,
-    grafico VARCHAR(50) NULL,
+    kpi VARCHAR(200) NULL,
+    kpi2 VARCHAR(200) NULL,
+    grafico VARCHAR(200) NULL,
+    grafico2 VARCHAR(200) NULL,
     atualizadoEm TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT FK_tblDashboardPersonalizado_tblUsuario
         FOREIGN KEY (idUsuario)
@@ -280,7 +294,7 @@ CREATE TABLE tblDashboardPersonalizado (
         ON UPDATE CASCADE
 );
 
-    
+
 CREATE TABLE tblLog (
     idLog INT PRIMARY KEY AUTO_INCREMENT,
     tipo VARCHAR(10) NOT NULL,
@@ -290,11 +304,15 @@ CREATE TABLE tblLog (
         CHECK (tipo IN ('INFO', 'AVISO', 'ERRO'))
 );
   
+  INSERT INTO tblAreaGeral (idAreaGeral, nome, descricao) VALUES
+(1, 'Agricultura, silvicultura, pesca e veterinária', 'Cursos voltados à produção agrícola, manejo florestal, atividades pesqueiras e cuidados com a saúde animal.'),
+(2, 'Artes e humanidades', 'Cursos de expressão artística, cultura, línguas, filosofia, história e demais estudos humanísticos.'),
+(3, 'Ciências naturais, matemática e estatística', 'Cursos sobre os fenômenos naturais, ciências exatas, análise de dados e modelagem matemática.'),
+(4, 'Ciências sociais, comunicação e informação', 'Cursos que estudam a sociedade, o comportamento humano, o jornalismo, a comunicação e a gestão da informação.'),
+(5, 'Computação e Tecnologias da Informação e Comunicação (TIC)', 'Cursos de desenvolvimento de software, redes, sistemas, dados e infraestrutura tecnológica.'),
+(6, 'Educação', 'Cursos de formação de professores e de profissionais voltados ao ensino e à pedagogia.'),
+(7, 'Engenharia, produção e construção', 'Cursos de projeto, produção industrial, infraestrutura, construção civil e processos técnicos.'),
+(8, 'Negócios, administração e direito', 'Cursos de gestão empresarial, economia, contabilidade, marketing e ciências jurídicas.'),
+(9, 'Programas básicos', 'Cursos de formação geral e fundamental, como alfabetização e habilidades básicas.'),
+(10, 'Saúde e bem-estar', 'Cursos voltados à saúde humana, cuidados clínicos, serviço social e promoção do bem-estar.');
 
-CREATE TABLE tblInteresse (
-    idInteresse INT PRIMARY KEY AUTO_INCREMENT,
-    interesse VARCHAR(50),
-    CONSTRAINT chUsuario
-    FOREIGN KEY(fkUsuario)
-    REFERENCES tblUsuario (idUsuario)
-);

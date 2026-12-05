@@ -29,7 +29,7 @@
         <nav class="content">
             <ul id="nav-item">
                 <li class="nav-item active">
-                    <a href="dashGeral.html">
+                    <a href="dashRegiao.html">
                         <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Dashboard
@@ -79,13 +79,15 @@
     <main>
         <div class="painel-fundo">
             <header class="header-dash">
-                <a href="dashGeral.html" class="buttons-header">Geral</a>
+                <!-- <a href="dashGeral.html" class="buttons-header">Geral</a>
                 <a href="dashPerfil.html" class="buttons-header">Perfil</a>
                 <a href="dashDemanda.html" class="buttons-header">Demanda</a>
                 <a href="dashRegiao.html" class="buttons-header active">Região</a>
                 <a href="dashTendencia.html" class="buttons-header">Tendência</a>
-                <a href="dashPersonalizada.html" class="buttons-header btn-add">+</a>
+                <a href="dashPersonalizada.html" class="buttons-header btn-add">+</a> -->
 
+                <div class="menu-headers"></div>
+                
                 <nav class="nav-dash">
                     <p>Dashboard - Região (<span id="ano_selecionado">2024</span>)</p>
                     <div class="grupo-filtro">
@@ -122,7 +124,6 @@
                     <div class="grupo-filtro">
                         <p>Ano:</p>
                         <select class="filtro-ano" id="regiao_filtro_ano">
-                            <option>2025</option>
                             <option>2024</option>
                             <option>2023</option>
                             <option>2022</option>
@@ -136,21 +137,21 @@
 
             <div class="grid-cards-regiao">
                 <div class="card-kpi-regiao"  id="kpi_regiao_modalidade">
-                    <span class="card-titulo">Modalidade com mais alunos em <span class="texto-regiao">SP</span></span>
-                    <strong class="card-valor">EAD</strong>
-                    <span class="card-rodape">Anterior (2023): Presencial</span>
+                    <span class="card-titulo">Modalidade com mais alunos em <span class="texto-regiao">--</span></span>
+                    <strong class="card-valor">--</strong>
+                    <span class="card-rodape">Anterior (--): --</span>
                 </div>
 
                 <div class="card-kpi-regiao" id="kpi_regiao_curso">
-                    <span class="card-titulo">Curso com mais alunos em <span class="texto-regiao">SP</span></span>
-                    <strong class="card-valor">Direito</strong>
-                    <span class="card-rodape">Anterior (2023): Administração</span>
+                    <span class="card-titulo">Curso com mais alunos em <span class="texto-regiao">--</span></span>
+                    <strong class="card-valor">--</strong>
+                    <span class="card-rodape">Anterior (--): --</span>
                 </div>
 
                 <div class="card-kpi-regiao" id="kpi_regiao_area">
-                    <span class="card-titulo">Área com mais alunos na região <span class="texto-regiao">SP</span></span>
-                    <strong class="card-valor">Tecnologia</strong>
-                    <span class="card-rodape">Anterior (2023): Saúde</span>
+                    <span class="card-titulo">Área com mais alunos na região <span class="texto-regiao">--</span></span>
+                    <strong class="card-valor">--</strong>
+                    <span class="card-rodape">Anterior (--): --</span>
                 </div>
             </div>
 

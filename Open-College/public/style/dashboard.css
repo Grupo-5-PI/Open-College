@@ -47,6 +47,15 @@ main {
     box-sizing: border-box;
 }
 
+.menu-headers{
+    min-width: calc-size(fit-content, size + 10%);
+    max-width: 85%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /* gap: 10%; */
+}
+
 .buttons-header {
     display: inline-flex;
     align-items: center;
@@ -61,6 +70,7 @@ main {
     text-decoration: none;
     white-space: nowrap;
     transition: background 0.3s, transform 0.2s;
+    border: none;
 }
 
 .buttons-header:hover {
@@ -397,8 +407,14 @@ main {
 
 /* ====================================== DASH PERSONALIZADA ======================================*/
 
+.container-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;    
+    width: 100%;
+}
+
 .grid-cards-personalizado {
-    width: 400px;
     height: 200px;
     border-radius: 20px;
     background-color: #c8d1d9;
@@ -422,7 +438,6 @@ main {
 }
 
 .container-graficos-personalizado {
-    width: 700px;
     height: 400px;
     border-radius: 20px;
     background-color: #c8d1d9;

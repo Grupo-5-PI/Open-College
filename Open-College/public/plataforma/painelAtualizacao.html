@@ -9,27 +9,27 @@
 
     <link rel="stylesheet" href="../style/global.css">
     <link rel="stylesheet" href="../style/painelAtualizacao.css">
+    <link rel="stylesheet" href="../style/menuLateral.css">
 </head>
+
+
 
 <body>
 
-    <!-- MENU LATERAL -->
-
     <nav class="menu-lateral">
-
         <header class="menu-lateral-logo">
-            <span class="logo">
-                <img src="../img/logo/logo.png" alt="OpenCollege">
-            </span>
+            <a href="" class="perfil-link">
+                <div class="foto-wrapper">
+                    <img id="imgUsuario" alt="foto de perfil" class="foto-perfil">
+                </div>
+                 <span class="nome-usuario" id="b_usuario">Carregando...</span>
+            </a>
         </header>
-
         <nav class="content">
             <ul id="nav-item">
-
                 <li class="nav-item">
                     <a href="dashGeral.html">
-                        <img src="../img/icones/iconHome.png" alt="" class="icone-menu-lateral">
-
+                        <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Dashboard
                         </span>
@@ -38,8 +38,8 @@
 
                 <li class="nav-item active">
                     <a href="painelAtualizacao.html">
-                        <img src="../img/icones/iconNotificacao.png" alt="" class="icone-menu-lateral">
-
+                        <img src="../img/icones/iconNotificacao.png" alt="Painel de Atualização"
+                            class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Painel de Atualização
                         </span>
@@ -48,8 +48,7 @@
 
                 <li class="nav-item">
                     <a href="minha_instituicao.html">
-                        <img src="../img/icones/iconInstituicao.png" alt="" class="icone-menu-lateral">
-
+                        <img src="../img/icones/iconInstituicao.png" alt="Minha Instituição" class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Minha Instituição
                         </span>
@@ -57,30 +56,26 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="#">
-                        <img src="../img/icones/iconPerfil.png" alt="" class="icone-menu-lateral">
-
+                    <a href="EditarPerfil.html">
+                        <img src="../img/icones/iconPerfil.png" alt="Minha conta" class="icone-menu-lateral">
                         <span class="titulo-menu-lateral">
                             Minha conta
                         </span>
                     </a>
                 </li>
-
             </ul>
         </nav>
 
         <div class="sair">
             <div class="btn-sair">
-                <button type="button">
-                    <img src="../img/icones/iconSair.png" alt="" class="icone-menu-lateral">
+                <button onclick="limparSessao()">
+                    <img src="../img/icones/iconSair.png" alt="Sair" class="icone-menu-lateral">
                     <span>Sair</span>
                 </button>
             </div>
         </div>
-
     </nav>
-
-
+    
     <!-- CONTEÚDO PRINCIPAL -->
 
     <main>
@@ -119,36 +114,44 @@
                         Selecione uma área de interesse
                     </option>
 
+                    <option value="agricultura">
+                        Agricultura, silvicultura, pesca e veterinária
+                    </option>
+
+                    <option value="artes">
+                        Artes e humanidades
+                    </option>
+                    
+                    <option value="exatas">
+                        Ciências naturais, matemática e estatística
+                    </option>
+
+                    <option value="humanidades">
+                        Ciências sociais, comunicação e informação
+                    </option>
+
                     <option value="tecnologia">
-                        Tecnologia da Informação
-                    </option>
-
-                    <option value="saude">
-                        Saúde
-                    </option>
-
-                    <option value="engenharia">
-                        Engenharia
-                    </option>
-
-                    <option value="administracao">
-                        Administração e Negócios
+                        Computação e Tecnologias da Informação e Comunicação 
                     </option>
 
                     <option value="educacao">
                         Educação
                     </option>
 
-                    <option value="direito">
-                        Direito
+                    <option value="engenharia">
+                        Engenharia, produção e construção
                     </option>
 
-                    <option value="comunicacao">
-                        Comunicação e Marketing
+                    <option value="administracao">
+                        Negócios, administração e direito
                     </option>
 
-                    <option value="design">
-                        Design
+                    <option value="basicos">
+                        Programas básicos
+                    </option>
+
+                    <option value="saude">
+                        Saúde e bem-estar
                     </option>
 
                 </select>
