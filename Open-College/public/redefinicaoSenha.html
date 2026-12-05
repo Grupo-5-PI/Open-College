@@ -253,7 +253,7 @@
         // Na EC2 o localhost seria o ip publico
         // É necessario liberar a porta de seguranca 8081 
 
-        fetch("http://localhost:8081/api/senha/recuperar", {
+        fetch("/javamail/api/senha/recuperar", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

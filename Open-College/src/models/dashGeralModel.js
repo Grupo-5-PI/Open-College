@@ -66,17 +66,19 @@ function kpiAreaMaisProcurada(ano) {
 
 function kpiTipoGraduacaoMaisProcurada(ano) {
 
-    var instrucaoSql = `
-    SELECT 
-        tipoGrauAcademico,
+
+ var instrucaoSql = `
+    SELECT
+        MAX(tipoGrauAcademico) AS tipoGrauAcademico,
         SUM(qtdMatricula) AS totalMatriculas
     FROM tblCenso
     WHERE ano = ${ano}
-    AND tipoGrauAcademico IN ('Bacharelado', 'Licenciatura', 'Tecnológico')
+    AND tipoGrauAcademico IN ('Bacharelado', 'Licenciatura', 'Tecnolgico')
     GROUP BY tipoGrauAcademico
     ORDER BY totalMatriculas DESC
     LIMIT 1;
     `;
+
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
