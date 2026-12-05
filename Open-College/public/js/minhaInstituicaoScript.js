@@ -780,6 +780,56 @@ async function recusarSolicitacaoEntrada(idUsuario){
     
 }
 
+async function buscarFiltrosCursos(){
+
+    let retorno = fetch("/instituicao/buscarFiltrosCursos")
+    .then(function(resposta){
+        if(resposta.status == 200){
+            return resposta.json();
+        } else if(resposta.status == 204){
+            return '204';
+        }
+    })
+    .catch(function(erro){
+        return '500';
+    });
+
+    return retorno;
+    
+}
+
+async function exibirFiltrosCursos(){
+
+    let filtroCurso = document.getElementById("filtro_cursos_curso");
+    let filtroArea = document.getElementById("filtro_cursos_area");
+
+    filtroCurso.innerHTML = `<option value="" selected disabled hidden>Curso</option>`;
+    filtroArea.innerHTML = `<option value="" selected disabled hidden>Área</option>`;
+
+    let dadosFiltros = await buscarFiltrosCursos();
+
+    if(dadosFiltros == '204'){
+        filtroCurso.innerHTML = `<option value="" selected disabled hidden>Nenhum filtro encontrado!</option>`;
+        filtroArea.innerHTML = `<option value="" selected disabled hidden>Nenhum filtro encontrado!</option>`;
+        return;
+    } else if(dadosFiltros == '500'){
+        filtroCurso.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar filtros!</option>`;
+        filtroArea.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar filtros!</option>`;
+        return;
+    }
+
+    for(let i = 0; i < dadosFiltros.length; i++){
+        console.log(dadosFiltros[i]);
+        filtroCurso.innerHTML += `
+            <option value="${dadosFiltros[i].nomeCurso}">${dadosFiltros[i].nomeCurso}</option>
+        `;
+        filtroArea.innerHTML += `
+            <option value="${dadosFiltros[i].nomeArea}">${dadosFiltros[i].nomeArea}</option>
+        `;
+    }
+    
+}
+
 async function buscarDadosPolo(){
 
     urlParams = new URLSearchParams(window.location.search);

@@ -88,20 +88,19 @@
             <div class="sessao-filtros">
                 <select name="filtro-cursos" id="filtro_cursos_area" class="selecao-filtro" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Área</option>
-                    <option value="Tecnologia">Tecnologia</option>
-                    <option value="Saúde">Saúde</option>
+                    <!-- <option value="Tecnologia">Tecnologia</option> -->
+                    <!-- <option value="Saúde">Saúde</option> -->
                 </select>
 
                 <select name="filtro-cursos" id="filtro_cursos_curso" class="selecao-filtro" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Curso</option>
-                    <option value="Análise e Desenvolvimento de Sistemas">Análise e Desenvolvimento de Sistemas</option>
-                    <option value="Medicina">Medicina</option>
+                    <!-- <option value="Análise e Desenvolvimento de Sistemas">Análise e Desenvolvimento de Sistemas</option>
+                    <option value="Medicina">Medicina</option> -->
                 </select>
 
                 <select name="filtro-cursos" id="filtro_cursos_modalidade" class="selecao-filtro" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Modalidade</option>
                     <option value="Presencial">Presencial</option>
-                    <option value="Semipresencial">Semipresencial</option>
                     <option value="EAD">EAD</option>
                 </select>
 
@@ -341,6 +340,7 @@
     // window.onload = exibirCursos();
     window.onload = function(){
         exibirMunicipios("polo");
+        exibirFiltrosCursos();
         exibirDadosPolo();
         exibirCursos();
     }

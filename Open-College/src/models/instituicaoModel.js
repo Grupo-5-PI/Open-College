@@ -267,6 +267,25 @@ function rebaixarUsuario(idUsuario){
     
 }
 
+function buscarFiltrosCursos(){
+
+    console.log("\nACESSEI O INSTITUIÇÃO MODEL");
+    console.log("FUNÇÃO buscarFiltrosCursos");
+
+    var instrucaoSql = `
+        SELECT 
+            cur.idCurso, 
+            cur.nome nomeCurso, 
+            are.idAreaGeral, 
+            are.nome nomeArea
+        FROM tblCurso cur 
+        JOIN tblAreaGeral are ON are.idAreaGeral = cur.idAreaGeral 
+    `;
+
+    return database.executar(instrucaoSql);
+    
+}
+
 function buscarDadosPolo(idInstituicao, idPolo){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
@@ -524,6 +543,7 @@ module.exports = {
     removerUsuarioDaInstituicao,
     promoverUsuario,
     rebaixarUsuario,
+    buscarFiltrosCursos, 
     buscarDadosPolo,
     editarPolo,
     excluirCursosPolo,

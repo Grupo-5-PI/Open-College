@@ -63,6 +63,10 @@ router.post("/rebaixarUsuario", function(req, res){
     instituicaoController.rebaixarUsuario(req, res);
 });
 
+router.get("/buscarFiltrosCursos", function(req, res){
+    instituicaoController.buscarFiltrosCursos(req, res);
+});
+
 router.get("/buscarDadosPolo/:parametros", function(req, res){
     instituicaoController.buscarDadosPolo(req, res);
 });

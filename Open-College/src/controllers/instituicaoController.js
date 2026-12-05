@@ -388,6 +388,24 @@ function cadastrar(req, res) {
         res.status(200).send("Usuários rebaixados com sucesso!");
     }
 
+    function buscarFiltrosCursos(req, res){
+        
+        instituicaoModel.buscarFiltrosCursos()
+        .then(function(resposta){
+            console.log(resposta);
+            if(resposta.length > 0){
+                res.status(200).json(resposta);
+            } else{
+                res.status(204).send("Nenhum filtro encontrado!");
+            }
+        })
+        .catch(function(erro){
+            console.log(erro);
+            res.status(500).send(erro);
+        });
+        
+    }
+
     function buscarDadosPolo(req, res){
 
         let dadosPolo = JSON.parse(req.params.parametros);
@@ -647,6 +665,7 @@ module.exports = {
     removerUsuarioDaInstituicao,
     promoverUsuario,
     rebaixarUsuario,
+    buscarFiltrosCursos, 
     buscarDadosPolo,
     editarPolo,
     excluirPolo,
