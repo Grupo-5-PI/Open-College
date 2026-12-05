@@ -60,6 +60,33 @@ async function buscarMunicipios(){
     
 }
 
+async function exibirMunicipiosUfFiltro(){
+
+    let filtroMunicipio = document.getElementById("filtro_polos_municipio");
+    let selectMunicipio = document.getElementById("select_municipio_polo");
+    let municipios = await buscarMunicipios();
+
+    filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
+    selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
+    filtroUf.innerHTML = `<option value="" selected disabled hidden>UF</option>`;
+
+    if(municipios == '204'){
+        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+        selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+        return;
+    } else if(municipios == '500'){
+        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+        selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+        return;
+    }
+
+    for(let i = 0; i < municipios.length; i++){
+        filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+        selectMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+    }
+    
+}
+
 function limparFiltros(modo){
 
     if(modo == "polos"){
