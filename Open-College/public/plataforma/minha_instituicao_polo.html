@@ -244,16 +244,16 @@
                     <div class="input-popup" style="width: 55%">
                         <label for="municipio">MUNICÍPIO: </label><br>
                         <select name="municipio" id="select_municipio_editar_polo">
-                            <option value="Senador Firmino">Senador Firmino</option>
+                            <!-- <option value="Senador Firmino">Senador Firmino</option> -->
                         </select>
                     </div>
                     
-                    <div class="input-popup" style="width: 10%">
+                    <!-- <div class="input-popup" style="width: 10%">
                         <label for="uf">UF: </label><br>
                         <select name="uf" id="select_uf_editar_polo">
                             <option value="MG">MG</option>
                         </select>
-                    </div>
+                    </div> -->
                 </div>
             </div>
             
@@ -331,16 +331,19 @@
 
 </body>
 </html>
-<script>
-    let foto = sessionStorage.FOTO_USUARIO;
-    imgUsuario.src = `${foto}`
-</script>
+
+<script src="../js/sessao.js"></script>
 
 <script src="../js/minhaInstituicaoScript.js"></script>
 
 <script>
-    window.onload = exibirDadosPolo();
-    window.onload = exibirCursos();
+    // window.onload = exibirDadosPolo();
+    // window.onload = exibirCursos();
+    window.onload = function(){
+        exibirMunicipios("polo");
+        exibirDadosPolo();
+        exibirCursos();
+    }
 
     document.getElementById("cursos_barra_de_pesquisa").addEventListener("keydown", function(evento){
         if(evento.code === "Enter"){

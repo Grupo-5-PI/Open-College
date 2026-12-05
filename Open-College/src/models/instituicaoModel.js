@@ -273,22 +273,35 @@ function buscarDadosPolo(idInstituicao, idPolo){
     console.log("FUNÇÃO buscarDadosPolo");
 
     var instrucaoSql = `
-        SELECT * FROM tblPolo WHERE idPolo = ${idPolo} AND idInstituicao = ${idInstituicao};
+        SELECT 
+            polo.idPolo, 
+            polo.idInstituicao, 
+            polo.bairro, 
+            polo.logradouro, 
+            polo.numero, 
+            mun.idMunicipio, 
+            mun.nome nomeMunicipio, 
+            uf.idUf, 
+            uf.nome nomeUf, 
+            uf.sigla
+        FROM tblPolo polo 
+        JOIN tblMunicipio mun ON mun.idMunicipio = polo.idMunicipio 
+        JOIN tblUf uf ON uf.idUf = mun.idUf 
+        WHERE idPolo = ${idPolo} AND idInstituicao = ${idInstituicao};
     `;
 
     return database.executar(instrucaoSql);
     
 }
 
-function editarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo){
+function editarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
     console.log("FUNÇÃO editarPolo");
 
     var instrucaoSql = `
         UPDATE tblPolo SET 
-        uf = '${uf}', 
-        municipio = '${municipio}', 
+        idMunicipio = '${municipio}', 
         bairro = '${bairro}', 
         numero = '${numero}', 
         logradouro = '${logradouro}' 

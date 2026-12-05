@@ -417,11 +417,11 @@ function cadastrar(req, res) {
         let numero = req.body.numeroServer;
         let bairro = req.body.bairroServer;
         let municipio = req.body.municipioServer;
-        let uf = req.body.ufServer;
+        // let uf = req.body.ufServer;
         let idInstituicao = req.body.idInstituicaoServer;
         let idPolo = req.body.idPoloServer;
 
-        instituicaoModel.editarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo)
+        instituicaoModel.editarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
         .then(function(resposta){
             console.log(resposta);
             res.status(200).json(resposta);

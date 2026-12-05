@@ -60,27 +60,43 @@ async function buscarMunicipios(){
     
 }
 
-async function exibirMunicipios(){
+async function exibirMunicipios(modo){
 
-    let filtroMunicipio = document.getElementById("filtro_polos_municipio");
-    let selectMunicipio = document.getElementById("select_municipio_polo");
+    let filtroMunicipio;
+    let selectMunicipio;
+
+    if(modo == "instituicao"){
+        filtroMunicipio = document.getElementById("filtro_polos_municipio");
+        selectMunicipio = document.getElementById("select_municipio_polo");
+    } else if(modo == "polo"){
+        selectMunicipio = document.getElementById("select_municipio_editar_polo");
+    }
+    
     let municipios = await buscarMunicipios();
 
-    filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
+    if(modo == "instituicao"){
+        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
+    }
     selectMunicipio.innerHTML = `<option value="" selected disabled hidden></option>`;
 
     if(municipios == '204'){
-        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+        if(modo == "instituicao"){
+            filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+        }
         selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
         return;
     } else if(municipios == '500'){
-        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+        if(modo == "instituicao"){
+            filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+        }
         selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
         return;
     }
 
     for(let i = 0; i < municipios.length; i++){
-        filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+        if(modo == "instituicao"){
+            filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+        }
         selectMunicipio.innerHTML += `<option value="${municipios[i].idMunicipio}">${municipios[i].nomeMunicipio}</option>`;
     }
     
@@ -796,8 +812,8 @@ async function exibirDadosPolo(){
     let logradouroPolo = dadosPolo.logradouro;
     let numeroPolo = dadosPolo.numero;
     let bairroPolo = dadosPolo.bairro;
-    let municipioPolo = dadosPolo.municipio;
-    let ufPolo = dadosPolo.uf;
+    let municipioPolo = dadosPolo.nomeMunicipio;
+    let ufPolo = dadosPolo.sigla;
 
     document.getElementById("polo_header").innerHTML = `Polo ${municipioPolo}`;
 
@@ -825,7 +841,7 @@ async function editarPolo(){
     let numero = document.getElementById("input_numero_editar_polo").value;
     let bairro = document.getElementById("input_bairro_editar_polo").value;
     let municipio = document.getElementById("select_municipio_editar_polo").value;
-    let uf = document.getElementById("select_uf_editar_polo").value;
+    // let uf = document.getElementById("select_uf_editar_polo").value;
 
     if(logradouro == ""){
         logradouro = dadosPolo.logradouro;
@@ -839,9 +855,9 @@ async function editarPolo(){
     if(municipio == ""){
         municipio = dadosPolo.municipio;
     }
-    if(uf == ""){
-        uf = dadosPolo.uf;
-    }
+    // if(uf == ""){
+    //     uf = dadosPolo.uf;
+    // }
 
     let mensagemPopup = document.querySelector("#popup_editar_polo .popup-mensagem");
 
@@ -857,7 +873,7 @@ async function editarPolo(){
             numeroServer: numero,
             bairroServer: bairro,
             municipioServer: municipio,
-            ufServer: uf,
+            // ufServer: uf,
         })
     })
     .then(function(resposta){
@@ -873,7 +889,7 @@ async function editarPolo(){
             document.getElementById("input_numero_editar_polo").value = '';
             document.getElementById("input_bairro_editar_polo").value = '';
             document.getElementById("select_municipio_editar_polo").value = '';
-            document.getElementById("select_uf_editar_polo").value = '';
+            // document.getElementById("select_uf_editar_polo").value = '';
  
             recarregarPagina();
             
