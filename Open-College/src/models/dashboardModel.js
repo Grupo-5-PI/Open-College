@@ -68,22 +68,22 @@ function kpiAreaMaisProcurada(ano) {
 
 function kpiTipoGraduacaoMaisProcurada(ano) {
 
+   
     var instrucaoSql = `
-    SELECT 
-        CASE tipoGrauAcademico
-            WHEN 1 THEN 'Bacharelado'
-            WHEN 2 THEN 'Licenciatura'
-            WHEN 3 THEN 'Tecnológico'
-        END AS tipoGrauAcademico,
-        SUM(qtdMatricula) AS totalMatriculas
-    FROM tblCenso
-    WHERE ano = ${ano}
-    GROUP BY tipoGrauAcademico
-    ORDER BY totalMatriculas DESC
-    LIMIT 1;
+        SELECT
+            tipoGrauAcademico,
+            SUM(qtdMatricula) AS totalMatriculas
+        FROM tblCenso
+        WHERE ano = ${ano}
+        AND tipoGrauAcademico IN ('Bacharelado', 'Licenciatura', 'Tecnolgico')
+        GROUP BY tipoGrauAcademico
+        ORDER BY totalMatriculas DESC
+        LIMIT 1;
     `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
+ console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
+
 }
 
 function graficoGraduacaoMaisProcurada(ano) {
@@ -669,6 +669,7 @@ module.exports = {
     buscarDadosKpiRegiaoArea,
     buscarDadosGraficoRegiaoArea,
     buscarDadosGraficoRegiaoIngressantes,
+
 
     buscarKpiTendenciaMatriculas,
     buscarKpiTendenciaCrescimentoMedio,

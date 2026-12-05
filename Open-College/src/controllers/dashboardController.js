@@ -74,6 +74,7 @@ function buscarDadosKpi(req, res){
             
             dashboardModel.kpiTipoGraduacaoMaisProcurada(ano)
                 .then(function (resultado) {
+ console.log("RESULTADO KPI GRADUAÇÃO:", resultado);
                 
                     if (!resultado || resultado.length == 0) return res.status(204).send();
                     res.status(200).json(resultado[0]);

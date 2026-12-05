@@ -150,9 +150,9 @@
 
     }
 
-    // Chama o projeto Java (porta 8082 = server.port do application.properties)
+    // Chama o projeto Java (porta 8081 = server.port do application.properties)
     function enviarEmailConfirmacao(nomeInstituicao, solicitacao) {
-        fetch("http://localhost:8082/email/confirmar", {
+        fetch("javamail/email/confirmar", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
