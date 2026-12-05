@@ -153,10 +153,23 @@ function buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio){
     console.log("FUNÇÃO buscarPolos");
 
     var instrucaoSql = `
-        SELECT polo.* FROM tblPolo polo  
+        SELECT 
+            polo.idPolo, 
+            polo.bairro, 
+            polo.logradouro, 
+            polo.numero, 
+            polo.idInstituicao, 
+            mun.idMunicipio, 
+            mun.nome nomeMunicipio, 
+            uf.idUf, 
+            uf.sigla, 
+            uf.nome nomeUf, 
+            COUNT(ipc.idInstituicaoPoloCurso) qtdCursos
+        FROM tblPolo polo  
         JOIN tblMunicipio mun ON mun.idMunicipio = polo.idMunicipio 
-        JOIN tblUf uf ON uf.idUf = mun.idUf
-        WHERE idInstituicao = ${idInstituicao} AND 
+        JOIN tblUf uf ON uf.idUf = mun.idUf 
+        LEFT JOIN tblInstituicaoPoloCurso ipc ON ipc.idPolo = polo.idPolo 
+        WHERE polo.idInstituicao = ${idInstituicao} AND 
         ( 
             uf.nome LIKE '%${pesquisa}%' OR 
             uf.sigla LIKE '%%${pesquisa}%' OR
@@ -167,7 +180,8 @@ function buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio){
         ) AND 
         uf.sigla LIKE '%${filtroUf}%' AND 
         mun.nome LIKE '%${filtroMunicipio}%' 
-        ORDER BY idPolo ASC;
+        GROUP BY polo.idPolo 
+        ORDER BY polo.idPolo ASC;
     `;
 
     return database.executar(instrucaoSql);
@@ -187,14 +201,14 @@ function buscarIdParaAdicionarPolo(idInstituicao){
 
 }
 
-function adicionarPolo(logradouro, numero, bairro, municipio, uf, idInstituicao, idPolo){
+function adicionarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo){
 
     console.log("\nACESSEI O INSTITUIÇÃO MODEL");
     console.log("FUNÇÃO adicionarPolo");
 
     var instrucaoSql = `
-        INSERT INTO tblPolo (idPolo, idInstituicao, uf, municipio, bairro, numero, logradouro) VALUES 
-        (${idPolo}, ${idInstituicao}, '${uf}', '${municipio}', '${bairro}', '${numero}', '${logradouro}');
+        INSERT INTO tblPolo (idPolo, idInstituicao, idMunicipio, bairro, numero, logradouro) VALUES 
+        (${idPolo}, ${idInstituicao}, '${municipio}', '${bairro}', '${numero}', '${logradouro}');
     `;
 
     return database.executar(instrucaoSql);

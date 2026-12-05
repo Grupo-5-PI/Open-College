@@ -81,7 +81,7 @@ async function exibirMunicipios(){
 
     for(let i = 0; i < municipios.length; i++){
         filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
-        selectMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+        selectMunicipio.innerHTML += `<option value="${municipios[i].idMunicipio}">${municipios[i].nomeMunicipio}</option>`;
     }
     
 }
@@ -198,17 +198,17 @@ async function exibirPolos(){
             containerHtmlPolos.innerHTML += `
                 <a href="./minha_instituicao_polo.html?id_polo=${polo.idPolo}&id_instituicao=${polo.idInstituicao}" class="item-sessao-polos">
                     <div class="item-sessao-polos-esquerda">
-                        <div class="nome-polo">Polo ${polo.municipio}</div>
+                        <div class="nome-polo">Polo ${polo.nomeMunicipio}</div>
                         
                         <div class="endereco-polo">
-                            <span>${polo.municipio} | ${polo.uf}</span>
+                            <span>${polo.nomeMunicipio} | ${polo.sigla}</span>
                             <br>
                             <span>${polo.logradouro}, ${polo.numero}, ${polo.bairro}</span>
                         </div>
                     </div>
 
                     <div class="item-sessao-polos-direita">
-                        <span class="qtd-cursos">Quantidade de Cursos: 3</span>
+                        <span class="qtd-cursos">Quantidade de Cursos: ${polo.qtdCursos}</span>
                     </div>
                 </a>
             `;
@@ -253,7 +253,7 @@ async function adicionarPolo(){
     let numero = document.getElementById("input_numero_polo").value;
     let bairro = document.getElementById("input_bairro_polo").value;
     let municipio = document.getElementById("select_municipio_polo").value;
-    let uf = document.getElementById("select_uf_polo").value;
+    // let uf = document.getElementById("select_uf_polo").value;
     // let idInstituicao = (await buscarInstituicaoPorIdUsuario())?.idInstituicao;
     let idInstituicao = sessionStorage?.ID_INSTITUICAO;
     
@@ -268,8 +268,7 @@ async function adicionarPolo(){
         logradouro == "" ||
         numero == "" ||
         bairro == "" ||
-        municipio == "" ||
-        uf == ""
+        municipio == ""
     ){
         mensagemPopup.innerHTML = 'Preencha todos os campos!';
         mensagemPopup.style.display = 'block';
@@ -287,7 +286,7 @@ async function adicionarPolo(){
             numeroServer: numero,
             bairroServer: bairro,
             municipioServer: municipio,
-            ufServer: uf,
+            // ufServer: uf,
             idInstituicaoServer: idInstituicao,
         })
     })
@@ -304,7 +303,7 @@ async function adicionarPolo(){
             document.getElementById("input_numero_polo").value = '';
             document.getElementById("input_bairro_polo").value = '';
             document.getElementById("select_municipio_polo").value = '';
-            document.getElementById("select_uf_polo").value = '';
+            // document.getElementById("select_uf_polo").value = '';
  
             recarregarPagina();
             
