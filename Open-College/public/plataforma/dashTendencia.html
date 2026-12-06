@@ -14,8 +14,6 @@
     <script src="../js/sessao.js"></script>
 </head>
 
-<!-- onload="validarSessao()" -->
-
 <body>
     <nav class="menu-lateral">
         <header class="menu-lateral-logo">
@@ -621,7 +619,6 @@
         subtitulo.textContent = `Ranking calculado para: ${anoInicio} - ${anoFim}`;
         headerMatriculas.textContent = `Matrículas ${anoInicio} - ${anoFim}`;
 
-        console.log("oier")
         let dadosGrafico = await buscarDadosGrafico("Tendência", "tabela_crescimento_cursos");
 
         if(dadosGrafico == '500'){
@@ -635,7 +632,6 @@
         mensagem.textContent = "";
 
         dadosGrafico = await dadosGrafico.json();
-        console.log(dadosGrafico)
 
         for(let i = 0; i < dadosGrafico.length; i++){
             let linha = dadosGrafico[i];
@@ -674,7 +670,11 @@
         carregarTabela();
     }
 
-    window.onload = carregarGraficosKpis;
+    // window.onload = carregarGraficosKpis;
+    window.onload = function(){
+        carregarMenuDashboards();
+        carregarGraficosKpis();
+    }
 
     document.getElementById('filtro-inicio').addEventListener('change', carregarGraficosKpis);
     document.getElementById('filtro-fim').addEventListener('change', carregarGraficosKpis);

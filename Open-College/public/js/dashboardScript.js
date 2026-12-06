@@ -3,9 +3,11 @@ async function carregarMenuDashboards(){
     let localizacao = window.location.pathname.split("/").pop();
 
     menuDashboards.innerHTML = '';
+    console.log("oi teste")
 
     if(sessionStorage.TIPO_USUARIO == "Investidor"){
 
+        
         for(let i = 1; i <= 6; i++){
 
             let ativo = '';
@@ -135,7 +137,6 @@ function mudarDashboard(dashboard){
 }
 
 async function buscarDadosKpi(dashboard, kpi){
-    
     // Passar nessa variável os filtros que existem na dashboard e o id da kpi
     // Todas as KPIs devem seguir a mesma rota até a controller, e dentro da controller 
     // ser encaminhada para uma model específica com base no id da kpi

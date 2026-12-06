@@ -460,7 +460,11 @@
         carregarIngressantesRegiao();
     }
     
-    window.onload = carregarGraficosKpi();
+    // window.onload = carregarGraficosKpi();
+    window.onload = function(){
+        carregarMenuDashboards();
+        carregarGraficosKpi();
+    }
 
     let filtroRegiao = document.getElementById('regiao_filtro_regiao');
     let filtroAno = document.getElementById('regiao_filtro_ano');
