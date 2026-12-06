@@ -238,6 +238,8 @@ async function exibirPolos(){
 async function buscarInstituicaoPorIdUsuario(){
 
     let idUsuario = sessionStorage.ID_USUARIO;
+    let tituloPagina = document.getElementById("titulo-pagina");
+    tituloPagina.innerHTML = 'Instituição';
 
     if(idUsuario == undefined || idUsuario == null){
         console.log("ID_USUARIO inexistente!");
@@ -254,10 +256,10 @@ async function buscarInstituicaoPorIdUsuario(){
 
     // return instituicao;
 
-    
     sessionStorage.ID_INSTITUICAO = instituicao?.idInstituicao;
     sessionStorage.NOME_INSTITUICAO = instituicao?.nome;
     sessionStorage.CNPJ_INSTITUICAO = instituicao?.cnpj;
+    tituloPagina.innerHTML = sessionStorage.NOME_INSTITUICAO;
 
     exibirPolos();
 
@@ -802,19 +804,23 @@ async function exibirFiltrosCursos(){
 
     let filtroCurso = document.getElementById("filtro_cursos_curso");
     let filtroArea = document.getElementById("filtro_cursos_area");
+    let adicionarCurso = document.getElementById("select_curso_curso");
 
     filtroCurso.innerHTML = `<option value="" selected disabled hidden>Curso</option>`;
     filtroArea.innerHTML = `<option value="" selected disabled hidden>Área</option>`;
+    adicionarCurso.innerHTML = `<option value="" selected disabled hidden></option>`;
 
     let dadosFiltros = await buscarFiltrosCursos();
 
     if(dadosFiltros == '204'){
         filtroCurso.innerHTML = `<option value="" selected disabled hidden>Nenhum filtro encontrado!</option>`;
         filtroArea.innerHTML = `<option value="" selected disabled hidden>Nenhum filtro encontrado!</option>`;
+        adicionarCurso.innerHTML = `<option value="" selected disabled hidden>Nenhum curso encontrado!</option>`;
         return;
     } else if(dadosFiltros == '500'){
         filtroCurso.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar filtros!</option>`;
         filtroArea.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar filtros!</option>`;
+        adicionarCurso.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar cursos!</option>`;
         return;
     }
 
@@ -825,6 +831,9 @@ async function exibirFiltrosCursos(){
         `;
         filtroArea.innerHTML += `
             <option value="${dadosFiltros[i].nomeArea}">${dadosFiltros[i].nomeArea}</option>
+        `;
+        adicionarCurso.innerHTML += `
+            <option value="${dadosFiltros[i].idCurso}">${dadosFiltros[i].nomeCurso}</option>
         `;
     }
     
@@ -1320,7 +1329,7 @@ async function atualizarEstatisticasCurso(){
     let dadosCurso = await buscarDadosCurso();
     let idInstituicao = dadosCurso.idInstituicao;
     let idPolo = dadosCurso.idPolo;
-    let idCurso = dadosCurso.idCurso;
+    let idCurso = dadosCurso.idInstituicaoPoloCurso;
     let vagas = document.getElementById('input_vagas_estatisticas').value;
     let matriculas = document.getElementById('input_matriculas_estatisticas').value;
 
@@ -1345,6 +1354,11 @@ async function atualizarEstatisticasCurso(){
         mensagemPopup.style.display = 'block';
         return;
     }
+
+    console.log(idInstituicao)
+    console.log(idPolo)
+    console.log(idCurso)
+    console.log(dadosCurso)
 
     fetch('/instituicao/atualizarEstatisticasCurso', {
         method: "POST",
@@ -1388,7 +1402,7 @@ async function atualizarMetasCurso(){
     let dadosCurso = await buscarDadosCurso();
     let idInstituicao = dadosCurso.idInstituicao;
     let idPolo = dadosCurso.idPolo;
-    let idCurso = dadosCurso.idCurso;
+    let idCurso = dadosCurso.idInstituicaoPoloCurso;
     let matriculas = document.getElementById('input_matriculas_meta_curso').value;
     let dataMeta = document.getElementById('input_data_meta_curso').value;
 

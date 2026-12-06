@@ -86,25 +86,25 @@
         <div class="main-conteudo">
 
             <div class="sessao-filtros">
-                <select name="filtro-cursos" id="filtro_cursos_area" class="selecao-filtro" onchange="exibirCursos()">
+                <select name="filtro-cursos" id="filtro_cursos_area" class="selecao-filtro pag-polo" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Área</option>
                     <!-- <option value="Tecnologia">Tecnologia</option> -->
                     <!-- <option value="Saúde">Saúde</option> -->
                 </select>
 
-                <select name="filtro-cursos" id="filtro_cursos_curso" class="selecao-filtro" onchange="exibirCursos()">
+                <select name="filtro-cursos" id="filtro_cursos_curso" class="selecao-filtro pag-polo" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Curso</option>
                     <!-- <option value="Análise e Desenvolvimento de Sistemas">Análise e Desenvolvimento de Sistemas</option>
                     <option value="Medicina">Medicina</option> -->
                 </select>
 
-                <select name="filtro-cursos" id="filtro_cursos_modalidade" class="selecao-filtro" onchange="exibirCursos()">
+                <select name="filtro-cursos" id="filtro_cursos_modalidade" class="selecao-filtro pag-polo" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Modalidade</option>
                     <option value="Presencial">Presencial</option>
                     <option value="EAD">EAD</option>
                 </select>
 
-                <select name="filtro-cursos" id="filtro_cursos_turno" class="selecao-filtro" onchange="exibirCursos()">
+                <select name="filtro-cursos" id="filtro_cursos_turno" class="selecao-filtro pag-polo" onchange="exibirCursos()">
                     <option value="" selected disabled hidden>Turno</option>
                     <option value="Diurno">Diurno</option>
                     <option value="Noturno">Noturno</option>
@@ -186,6 +186,7 @@
                     <div class="input-popup" style="width: 50%;">
                         <label for="turno">TURNO: </label>
                         <select name="turno" id="select_turno_curso">
+                            <option value="Noturno" selected>Diurno</option>
                             <option value="Noturno" selected>Noturno</option>
                         </select>
                     </div>
@@ -194,6 +195,7 @@
                         <label for="modalidade">MODALIDADE: </label><br>
                         <select name="modalidade" id="select_modalidade_curso">
                             <option value="Presencial">Presencial</option>
+                            <option value="EAD">EAD</option>
                         </select>
                     </div>
                 </div>

@@ -84,8 +84,9 @@ main header button:hover{
 .selecao-filtro{
     box-sizing: border-box;
     background-color: var(--cor10);
-    flex: 0 1 auto;
-    min-width: 0;
+    /* flex: 1; */
+    /* flex: 0 1 auto; */
+    /* min-width: 0; */
     height: 40px;
     /* width: 30vw; */
     padding: 0 15px;
@@ -94,6 +95,15 @@ main header button:hover{
     border-right: 18px solid transparent;
     font-family: 'telegraf';
     font-size: 1.1em;
+}
+
+.selecao-filtro.pag-instituicao{
+    flex: 1;
+}
+
+.selecao-filtro.pag-polo{
+    flex: 0 1 auto;
+    min-width: 0;
 }
 
 .selecao-filtro:hover{
