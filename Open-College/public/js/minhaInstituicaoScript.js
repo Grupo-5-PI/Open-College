@@ -238,6 +238,8 @@ async function exibirPolos(){
 async function buscarInstituicaoPorIdUsuario(){
 
     let idUsuario = sessionStorage.ID_USUARIO;
+    let tituloPagina = document.getElementById("titulo-pagina");
+    tituloPagina.innerHTML = 'Instituição';
 
     if(idUsuario == undefined || idUsuario == null){
         console.log("ID_USUARIO inexistente!");
@@ -254,10 +256,10 @@ async function buscarInstituicaoPorIdUsuario(){
 
     // return instituicao;
 
-    
     sessionStorage.ID_INSTITUICAO = instituicao?.idInstituicao;
     sessionStorage.NOME_INSTITUICAO = instituicao?.nome;
     sessionStorage.CNPJ_INSTITUICAO = instituicao?.cnpj;
+    tituloPagina.innerHTML = sessionStorage.NOME_INSTITUICAO;
 
     exibirPolos();
 
@@ -1327,7 +1329,7 @@ async function atualizarEstatisticasCurso(){
     let dadosCurso = await buscarDadosCurso();
     let idInstituicao = dadosCurso.idInstituicao;
     let idPolo = dadosCurso.idPolo;
-    let idCurso = dadosCurso.idCurso;
+    let idCurso = dadosCurso.idInstituicaoPoloCurso;
     let vagas = document.getElementById('input_vagas_estatisticas').value;
     let matriculas = document.getElementById('input_matriculas_estatisticas').value;
 
@@ -1352,6 +1354,11 @@ async function atualizarEstatisticasCurso(){
         mensagemPopup.style.display = 'block';
         return;
     }
+
+    console.log(idInstituicao)
+    console.log(idPolo)
+    console.log(idCurso)
+    console.log(dadosCurso)
 
     fetch('/instituicao/atualizarEstatisticasCurso', {
         method: "POST",
@@ -1395,7 +1402,7 @@ async function atualizarMetasCurso(){
     let dadosCurso = await buscarDadosCurso();
     let idInstituicao = dadosCurso.idInstituicao;
     let idPolo = dadosCurso.idPolo;
-    let idCurso = dadosCurso.idCurso;
+    let idCurso = dadosCurso.idInstituicaoPoloCurso;
     let matriculas = document.getElementById('input_matriculas_meta_curso').value;
     let dataMeta = document.getElementById('input_data_meta_curso').value;
 
