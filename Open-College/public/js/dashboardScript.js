@@ -1,4 +1,4 @@
-function carregarMenuDashboards(){
+async function carregarMenuDashboards(){
     let menuDashboards = document.getElementsByClassName('menu-headers')[0];
     let localizacao = window.location.pathname.split("/").pop();
 
@@ -75,10 +75,32 @@ function carregarMenuDashboards(){
         }
         
     }
+    let idUsuario = sessionStorage.ID_USUARIO;
+    if (idUsuario) {
+        try {
+            let res = await fetch(`/dashboard/salvas/${idUsuario}`);
+            if (res.status === 200) {
+                let abas = await res.json();
+                
+                abas.forEach(aba => {
+                    let ativo = '';
+                    if (window.location.search.includes(`id=${aba.idDash}`)) {
+                        ativo = 'active';
+                    }
 
+                    menuDashboards.innerHTML += `
+                        <button class="buttons-header ${ativo}" onclick="window.location = 'dashPersonalizada.html?id=${aba.idDash}'">
+                            ${aba.nomeDash}
+                        </button>
+                    `;
+                });
+            }
+        } catch (erro) {
+            console.error("Erro ao carregar abas salvas no menu:", erro);
+        }
+    }
 }
 
-window.addEventListener('load', carregarMenuDashboards);
 
 window.onload = function(){
     carregarMenuDashboards();
