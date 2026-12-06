@@ -281,7 +281,9 @@ CREATE TABLE tblNoticia (
 );
 
 CREATE TABLE tblDashboardPersonalizado (
-    idUsuario INT PRIMARY KEY,
+    idDash INT AUTO_INCREMENT PRIMARY KEY,
+    idUsuario INT NOT NULL,
+    nomeDash VARCHAR(80) NOT NULL,
     kpi VARCHAR(200) NULL,
     kpi2 VARCHAR(200) NULL,
     grafico VARCHAR(200) NULL,

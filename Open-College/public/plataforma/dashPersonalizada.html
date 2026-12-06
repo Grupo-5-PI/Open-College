@@ -91,19 +91,7 @@
                 <div class="menu-headers"></div>
                 
                 <nav class="nav-dash">
-                    <p>Dashboard - Região (ANO)</p>
-                    <div class="grupo-filtro">
-                        <p>Ano:</p>
-                        <select class="filtro-ano">
-                            <option>2025</option>
-                            <option>2024</option>
-                            <option>2023</option>
-                            <option>2022</option>
-                            <option>2021</option>
-                            <option>2020</option>
-                            <option>2019</option>
-                        </select>
-                    </div>
+                    <p>Dashboard - Personalizada</p>
                 </nav>
             </header>
 
@@ -121,8 +109,10 @@
                 <div class="container-graficos-personalizado">
                     <button class="botao-graficos" onclick="abrirPopupEscolha('graficos', 2)">+</button>
                 </div>
+
             </div>
 
+             <button type="button" class="btn-salvar" onclick="salvarLayout(event)">SALVAR</button>
         </div>
     </main>
     <div class="footer">
@@ -141,14 +131,5 @@
     imgUsuario.src = `${foto}`
 
     let tituloDash = document.querySelector('.nav-dash p')
-    let filtroAno = document.querySelector('.filtro-ano')
 
-    function atualizarAno() {
-        let anoSelecionado = filtroAno.value
-        tituloDash.textContent = `Dashboard - Regional (${anoSelecionado})`
-    }
-
-    filtroAno.addEventListener('change', atualizarAno)
-
-    atualizarAno()
 </script>
