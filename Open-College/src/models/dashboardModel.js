@@ -207,7 +207,7 @@ function atualizarKpiOcupacao(ano) {
     var instrucaoSql = `
         SELECT 
 	    ROUND (
-	    (SUM(qtdVagas) / SUM(qtdMatricula)) * 100, 2
+	    (SUM(qtdMatricula) / SUM(qtdVagas)) * 100, 2
         ) AS taxaOcupacao
         FROM tblCenso
         WHERE ano = ${ano};
@@ -309,7 +309,7 @@ function atualizarTaxaOcupacaoPorArea(ano) {
         SELECT
         areaCurso,
         ROUND(
-            (vagas / matriculas) * 100, 2 
+            (matriculas / vagas) * 100, 2 
         ) AS ocupacao
         FROM quantidades
         GROUP BY areaCurso
