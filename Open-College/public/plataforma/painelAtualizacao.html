@@ -12,55 +12,49 @@
     <link rel="stylesheet" href="../style/menuLateral.css">
 </head>
 
-
-
 <body>
 
+    <!-- MENU LATERAL -->
     <nav class="menu-lateral">
         <header class="menu-lateral-logo">
             <a href="" class="perfil-link">
                 <div class="foto-wrapper">
                     <img id="imgUsuario" alt="foto de perfil" class="foto-perfil">
                 </div>
-                 <span class="nome-usuario" id="b_usuario">Carregando...</span>
+                <span class="nome-usuario" id="b_usuario">Carregando...</span>
             </a>
         </header>
+
         <nav class="content">
             <ul id="nav-item">
                 <li class="nav-item">
                     <a href="dashGeral.html">
                         <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Dashboard
-                        </span>
+                        <span class="titulo-menu-lateral">Dashboard</span>
                     </a>
                 </li>
 
                 <li class="nav-item active">
                     <a href="painelAtualizacao.html">
-                        <img src="../img/icones/iconNotificacao.png" alt="Painel de Atualização"
-                            class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Painel de Atualização
-                        </span>
+                        <img src="../img/icones/iconNotificacao.png"
+                            alt="Painel de Atualização" class="icone-menu-lateral">
+                        <span class="titulo-menu-lateral">Painel de Atualização</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a href="minha_instituicao.html">
-                        <img src="../img/icones/iconInstituicao.png" alt="Minha Instituição" class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Minha Instituição
-                        </span>
+                        <img src="../img/icones/iconInstituicao.png"
+                            alt="Minha Instituição" class="icone-menu-lateral">
+                        <span class="titulo-menu-lateral">Minha Instituição</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a href="EditarPerfil.html">
-                        <img src="../img/icones/iconPerfil.png" alt="Minha conta" class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Minha conta
-                        </span>
+                        <img src="../img/icones/iconPerfil.png"
+                            alt="Minha conta" class="icone-menu-lateral">
+                        <span class="titulo-menu-lateral">Minha conta</span>
                     </a>
                 </li>
             </ul>
@@ -75,17 +69,13 @@
             </div>
         </div>
     </nav>
-    
+
     <!-- CONTEÚDO PRINCIPAL -->
-
     <main>
-
         <div class="main-conteudo">
 
             <!-- TÍTULO -->
-
             <div class="titulo-pagina">
-
                 <h1>
                     NOTÍCIAS SOBRE
                     <span>EMPREGABILIDADE</span>
@@ -96,280 +86,97 @@
                     para tomar decisões estratégicas na abertura
                     de novos cursos.
                 </p>
-
             </div>
 
-
-            <!-- SELEÇÃO DE INTERESSES -->
-
-            <form class="sessao-interesses">
-
-                <label for="interesses">
-                    Escolha seus interesses:
-                </label>
-
-                <select id="interesses" name="interesses" required>
-
-                    <option value="" disabled selected>
-                        Selecione uma área de interesse
-                    </option>
-
-                    <option value="agricultura">
-                        Agricultura, silvicultura, pesca e veterinária
-                    </option>
-
-                    <option value="artes">
-                        Artes e humanidades
-                    </option>
-                    
-                    <option value="exatas">
-                        Ciências naturais, matemática e estatística
-                    </option>
-
-                    <option value="humanidades">
-                        Ciências sociais, comunicação e informação
-                    </option>
-
-                    <option value="tecnologia">
-                        Computação e Tecnologias da Informação e Comunicação 
-                    </option>
-
-                    <option value="educacao">
-                        Educação
-                    </option>
-
-                    <option value="engenharia">
-                        Engenharia, produção e construção
-                    </option>
-
-                    <option value="administracao">
-                        Negócios, administração e direito
-                    </option>
-
-                    <option value="basicos">
-                        Programas básicos
-                    </option>
-
-                    <option value="saude">
-                        Saúde e bem-estar
-                    </option>
-
-                </select>
-
-                <button type="submit">
-                    Enviar
+            <!-- BOTÕES DO TOPO -->
+            <div class="acoes-painel">
+                <button type="button" id="btnVerNotificacoes">
+                    Ver notificações
                 </button>
 
-            </form>
+                <button type="button" id="btnAbrirInteresses">
+                    Personalizar interesses
+                </button>
+            </div>
 
+            <!-- MODAL DE INTERESSES -->
+            <dialog id="modalInteresses" class="modal-interesses">
+                <div class="modal-conteudo">
+                    <h2>Personalize seus interesses</h2>
+                    <p>Selecione até três áreas de interesse.</p>
 
-            <!-- NOTÍCIAS E NOTIFICAÇÕES -->
+                    <form id="formInteresses">
+                        <label for="interesse1">Interesse 1</label>
+                        <select id="interesse1">
+                            <option value="">Selecione uma área</option>
+                        </select>
 
+                        <label for="interesse2">Interesse 2</label>
+                        <select id="interesse2">
+                            <option value="">Selecione uma área</option>
+                        </select>
+
+                        <label for="interesse3">Interesse 3</label>
+                        <select id="interesse3">
+                            <option value="">Selecione uma área</option>
+                        </select>
+
+                        <div class="botoes-modal">
+                            <button type="button" id="btnFecharInteresses">
+                                Cancelar
+                            </button>
+
+                            <button type="submit">
+                                Salvar interesses
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </dialog>
+
+            <!-- SEÇÃO DE NOTÍCIAS -->
             <div class="conteudo-openletter">
-
-                <!-- NOTÍCIAS -->
-
                 <section class="sessao-noticias" id="sessao-noticias">
 
-                    <!-- NOTÍCIAS -->
-
                     <article class="card-noticia">
-
-
                         <div class="conteudo-noticia">
                             <h2 class="titulo-noticia">
-                                <strong>
-                                    Carregando noticias...
-                                </strong>
+                                <strong>Carregando notícias...</strong>
                             </h2>
-                            <p>
-                                Buscando atualizações...
-                            </p>
+
+                            <p>Buscando atualizações...</p>
 
                             <div class="rodape-noticia">
-
-                                <a href="#">
-                                    Ver notícia completa
-                                </a>
+                                <a href="#">Ver notícia completa</a>
 
                                 <div class="avaliacao-noticia">
-                                    <button type="button">
-                                        ▲ Gostei
-                                    </button>
-
-                                    <button type="button">
-                                        ▼ Não Gostei
-                                    </button>
+                                    <button type="button">▲ Gostei</button>
+                                    <button type="button">▼ Não Gostei</button>
                                 </div>
-
                             </div>
-
                         </div>
-
                     </article>
 
                 </section>
-
-
-                <!-- PAINEL DE NOTIFICAÇÕES -->
-
-                <aside class="sessao-atualizacoes">
-
-                    <div class="titulo-atualizacoes">
-                        <h2>NOTIFICAÇÕES</h2>
-                    </div>
-
-                    <div class="lista-atualizacoes">
-
-                        <!-- NOTIFICAÇÃO 1 -->
-
-                        <div class="item-atualizacao">
-
-                            <div class="dados-atualizacao">
-
-                                <h3>ÁREA GERAL - TECNOLOGIA</h3>
-
-                                <p>
-                                    Nova pesquisa aponta alta demanda
-                                    por profissionais de TI nos
-                                    próximos anos.
-                                </p>
-
-                            </div>
-
-                            <div class="detalhes-atualizacao">
-                                <button type="button">⋮</button>
-                                <span>35 min</span>
-                            </div>
-
-                        </div>
-
-
-                        <!-- NOTIFICAÇÃO 2 -->
-
-                        <div class="item-atualizacao">
-
-                            <div class="dados-atualizacao">
-
-                                <h3>CURSO - CIÊNCIAS DA COMPUTAÇÃO</h3>
-
-                                <p>
-                                    Empregabilidade de graduados cresce
-                                    28% com o avanço das IAs.
-                                </p>
-
-                            </div>
-
-                            <div class="detalhes-atualizacao">
-                                <button type="button">⋮</button>
-                                <span>35 min</span>
-                            </div>
-
-                        </div>
-
-
-                        <!-- NOTIFICAÇÃO 3 -->
-
-                        <div class="item-atualizacao">
-
-                            <div class="dados-atualizacao">
-
-                                <h3>MODALIDADE - PRESENCIAL</h3>
-
-                                <p>
-                                    Mercado valoriza experiências
-                                    práticas e presenciais.
-                                </p>
-
-                            </div>
-
-                            <div class="detalhes-atualizacao">
-                                <button type="button">⋮</button>
-                                <span>35 min</span>
-                            </div>
-
-                        </div>
-
-
-                        <!-- NOTIFICAÇÃO 4 -->
-
-                        <div class="item-atualizacao">
-
-                            <div class="dados-atualizacao">
-
-                                <h3>TURNO - MATUTINO</h3>
-
-                                <p>
-                                    Maior índice de procura por cursos
-                                    de TI no período da manhã.
-                                </p>
-
-                            </div>
-
-                            <div class="detalhes-atualizacao">
-                                <button type="button">⋮</button>
-                                <span>35 min</span>
-                            </div>
-
-                        </div>
-
-
-                        <!-- NOTIFICAÇÃO 5 -->
-
-                        <div class="item-atualizacao">
-
-                            <div class="dados-atualizacao">
-
-                                <h3>UF - SP</h3>
-
-                                <p>
-                                    São Paulo lidera vagas na área
-                                    de tecnologia no Brasil.
-                                </p>
-
-                            </div>
-
-                            <div class="detalhes-atualizacao">
-                                <button type="button">⋮</button>
-                                <span>35 min</span>
-                            </div>
-
-                        </div>
-
-
-                        <!-- NOTIFICAÇÃO 6 -->
-
-                        <div class="item-atualizacao">
-
-                            <div class="dados-atualizacao">
-
-                                <h3>MUNICÍPIO - SÃO CAETANO</h3>
-
-                                <p>
-                                    Crescimento de oportunidades
-                                    na região do ABC Paulista.
-                                </p>
-
-                            </div>
-
-                            <div class="detalhes-atualizacao">
-                                <button type="button">⋮</button>
-                                <span>35 min</span>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </aside>
-
             </div>
+
+            <!-- SEÇÃO DE NOTIFICAÇÕES -->
+            <section class="sessao-notificacoes" id="secao-notificacoes">
+
+                <div class="titulo-atualizacoes">
+                    <h2>NOTIFICAÇÕES</h2>
+                </div>
+
+                <!-- NOTIFICAÇÕES CARREGADAS PELO BANCO -->
+                <div class="lista-atualizacoes" id="listaNotificacoes">
+                    <p>Carregando notificações...</p>
+                </div>
+
+            </section>
 
         </div>
 
-
         <!-- RODAPÉ -->
-
         <footer>
             <span>
                 COPYRIGHT © 2026 - OPENCOLLEGE.
@@ -378,53 +185,53 @@
         </footer>
 
     </main>
-<script src="../js/sessao.js"></script>
+
+    <script src="../js/sessao.js"></script>
+
     <script>
+        // ================= USUÁRIO =================
 
-        let foto = sessionStorage.FOTO_USUARIO;
-        let imgUsuario = document.getElementById('imgUsuario');
+        const foto = sessionStorage.FOTO_USUARIO;
+        const imgUsuario = document.getElementById("imgUsuario");
+
         if (imgUsuario && foto) {
-            imgUsuario.src = `${foto}`;
+            imgUsuario.src = foto;
         }
 
-        let popup = document.getElementById('popup');
-        let btnAbrir = document.getElementById('btn-popup');
-        let btnFechar = document.getElementById('btn-fechar');
+        const idUsuario = sessionStorage.ID_USUARIO;
 
-        if (popup && btnAbrir && btnFechar) {
-            btnAbrir.addEventListener('click', () => popup.showModal());
-            btnFechar.addEventListener('click', () => popup.close());
 
-            // fecha ao clicar fora (no fundo escuro)
-            popup.addEventListener('click', (e) => {
-                if (e.target === popup) popup.close();
-            });
-        }
-
+        // ================= BUSCAR NOTÍCIAS =================
 
         async function buscarNoticias() {
             try {
-                let resposta = await fetch("/painelAtualizacao/buscarNoticias", {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json"
+                const resposta = await fetch(
+                    "/painelAtualizacao/buscarNoticias",
+                    {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
                     }
-                })
+                );
 
                 if (resposta.status === 204) return "204";
                 if (resposta.status === 500 || !resposta.ok) return "500";
 
-                return resposta
+                return resposta;
+
             } catch (erro) {
-                console.error("Erro ao buscar notícias:", erro)
-                return null
+                console.error("Erro ao buscar notícias:", erro);
+                return null;
             }
         }
 
 
+        // ================= CARREGAR NOTÍCIAS =================
+
         async function carregarNoticias() {
-            let container = document.getElementById("sessao-noticias")
-            let retorno = await buscarNoticias()
+            const container = document.getElementById("sessao-noticias");
+            const retorno = await buscarNoticias();
 
             if (retorno === "204") {
                 container.innerHTML = `
@@ -436,8 +243,8 @@
                             <p>Ainda não há notícias cadastradas no banco de dados.</p>
                         </div>
                     </article>
-                `
-                return
+                `;
+                return;
             }
 
             if (retorno === "500" || retorno == null) {
@@ -450,17 +257,18 @@
                             <p>Não foi possível conectar com o servidor.</p>
                         </div>
                     </article>
-                `
-                return
+                `;
+                return;
             }
 
-
-            let dados = await retorno.json()
-            let htmlNoticias = ""
+            const dados = await retorno.json();
+            let htmlNoticias = "";
 
             for (let i = 0; i < dados.length; i++) {
-                let noticia = dados[i]
-                let descricao = noticia.descricao || "Clique abaixo para ler a matéria completa."
+                const noticia = dados[i];
+
+                const descricao = noticia.descricao ||
+                    "Clique abaixo para ler a matéria completa.";
 
                 htmlNoticias += `
                     <article class="card-noticia">
@@ -468,91 +276,389 @@
                             <h2 class="titulo-noticia">
                                 <strong>${noticia.titulo}</strong>
                             </h2>
+
                             <p>${descricao}</p>
+
                             <div class="rodape-noticia">
-                                <a href="${noticia.url}" target="_blank" rel="noopener noreferrer">
+                                <a href="${noticia.url}" target="_blank"
+                                   rel="noopener noreferrer">
                                     Ver notícia completa
                                 </a>
+
                                 <div class="avaliacao-noticia">
-                                    <button type="button" onclick="avaliarNoticia(${noticia.idNoticia}, 1)">▲ Gostei</button>
-                                    <button type="button" onclick="avaliarNoticia(${noticia.idNoticia}, -1)">▼ Não Gostei</button>
+                                    <button type="button"
+                                        onclick="avaliarNoticia(${noticia.idNoticia}, 1)">
+                                        ▲ Gostei
+                                    </button>
+
+                                    <button type="button"
+                                        onclick="avaliarNoticia(${noticia.idNoticia}, -1)">
+                                        ▼ Não Gostei
+                                    </button>
                                 </div>
                             </div>
                         </div>
                     </article>
-                `
+                `;
             }
 
-            container.innerHTML = htmlNoticias
-
+            container.innerHTML = htmlNoticias;
         }
 
 
+        // ================= AVALIAR NOTÍCIAS =================
+
         async function avaliarNoticia(idNoticia, delta) {
             try {
-                let resposta = await fetch("/painelAtualizacao/avaliarNoticia", {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        idNoticia: idNoticia,
-                        delta: delta
-                    })
-                });
+                const resposta = await fetch(
+                    "/painelAtualizacao/avaliarNoticia",
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            idNoticia: idNoticia,
+                            delta: delta
+                        })
+                    }
+                );
 
                 if (resposta.ok) {
                     await carregarNoticias();
                 } else {
                     console.error("Erro ao avaliar notícia:", resposta.status);
                 }
+
             } catch (erro) {
                 console.error("Erro na requisição de avaliação:", erro);
             }
         }
 
-        let formInteresses = document.querySelector(".sessao-interesses")
-        if (formInteresses) {
-            formInteresses.addEventListener("submit", async function (e) {
-                e.preventDefault()
 
-                let interesseSelecionado = document.getElementById("interesses").value
-                let idUsuario = sessionStorage.ID_USUARIO
+        // ================= HISTÓRICO DE NOTIFICAÇÕES =================
 
-                if (!interesseSelecionado) return
+        async function carregarNotificacoes() {
+            const container = document.getElementById("listaNotificacoes");
 
-                try {
-                    let resposta = await fetch("/painelAtualizacao/atualizarInteresse", {
+            if (!idUsuario) {
+                container.innerHTML = `
+                    <p>Usuário não identificado.</p>
+                `;
+                return;
+            }
+
+            try {
+                const resposta = await fetch(
+                    `/painelAtualizacao/buscarHistoricoNotificacoes/${idUsuario}`
+                );
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar notificações.");
+                }
+
+                const notificacoes = await resposta.json();
+
+                if (notificacoes.length === 0) {
+                    container.innerHTML = `
+                        <p>Você ainda não possui notificações.</p>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = notificacoes.map(notificacao => {
+
+                    const titulo = escaparHTML(
+                        notificacao.titulo || "Nova atualização"
+                    );
+
+                    const conteudo = escaparHTML(
+                        notificacao.conteudo || ""
+                    );
+
+                    const data = escaparHTML(
+                        notificacao.dataHoraFormatada || ""
+                    );
+
+                    const categoria = notificacao.nomeCurso
+                        ? `CURSO - ${notificacao.nomeCurso}`
+                        : notificacao.nomeArea
+                            ? `ÁREA - ${notificacao.nomeArea}`
+                            : "ATUALIZAÇÃO";
+
+                    const link = validarLink(notificacao.url);
+
+                    return `
+                        <div class="item-atualizacao">
+
+                            <div class="dados-atualizacao">
+
+                                <h3>${escaparHTML(categoria)}</h3>
+
+                                <h4>${titulo}</h4>
+
+                                <p>${conteudo}</p>
+
+                                ${link ? `
+                                    <a href="${link}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Ver notícia completa
+                                    </a>
+                                ` : ""}
+
+                            </div>
+
+                            <div class="detalhes-atualizacao">
+                                <span>${data}</span>
+                            </div>
+
+                        </div>
+                    `;
+
+                }).join("");
+
+            } catch (erro) {
+                console.error("Erro ao carregar notificações:", erro);
+
+                container.innerHTML = `
+                    <p>Não foi possível carregar suas notificações.</p>
+                `;
+            }
+        }
+
+
+        // ================= TRATAMENTO DE TEXTO =================
+
+        function escaparHTML(texto) {
+            return String(texto).replace(/[&<>"']/g, caractere => {
+
+                const entidades = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entidades[caractere];
+            });
+        }
+
+
+        // ================= VALIDAR LINK =================
+
+        function validarLink(url) {
+            try {
+                const link = new URL(url);
+
+                if (
+                    link.protocol === "http:" ||
+                    link.protocol === "https:"
+                ) {
+                    return escaparHTML(link.href);
+                }
+
+                return null;
+
+            } catch {
+                return null;
+            }
+        }
+
+
+        // ================= MODAL DE INTERESSES =================
+
+        const modalInteresses = document.getElementById("modalInteresses");
+        const formInteresses = document.getElementById("formInteresses");
+
+        const btnAbrirInteresses = document.getElementById("btnAbrirInteresses");
+        const btnFecharInteresses = document.getElementById("btnFecharInteresses");
+
+        const selectsInteresses = [
+            document.getElementById("interesse1"),
+            document.getElementById("interesse2"),
+            document.getElementById("interesse3")
+        ];
+
+        const areas = [
+            { id: 1, nome: "Agricultura, silvicultura, pesca e veterinária" },
+            { id: 2, nome: "Artes e humanidades" },
+            { id: 3, nome: "Ciências naturais, matemática e estatística" },
+            { id: 4, nome: "Ciências sociais, comunicação e informação" },
+            { id: 5, nome: "Computação e Tecnologias da Informação e Comunicação" },
+            { id: 6, nome: "Educação" },
+            { id: 7, nome: "Engenharia, produção e construção" },
+            { id: 8, nome: "Negócios, administração e direito" },
+            { id: 9, nome: "Programas básicos" },
+            { id: 10, nome: "Saúde e bem-estar" }
+        ];
+
+
+        // ================= ATUALIZAR OPÇÕES DOS SELECTS =================
+
+        function atualizarOpcoesInteresses() {
+            selectsInteresses.forEach(select => {
+
+                const valorAtual = select.value;
+
+                const outrosSelecionados = selectsInteresses
+                    .filter(outroSelect => outroSelect !== select)
+                    .map(outroSelect => outroSelect.value)
+                    .filter(valor => valor !== "");
+
+                select.innerHTML = `
+                    <option value="">Selecione uma área</option>
+                `;
+
+                areas.forEach(area => {
+
+                    if (!outrosSelecionados.includes(String(area.id))) {
+
+                        const option = document.createElement("option");
+
+                        option.value = area.id;
+                        option.textContent = area.nome;
+
+                        select.appendChild(option);
+                    }
+                });
+
+                select.value = valorAtual;
+            });
+        }
+
+        selectsInteresses.forEach(select => {
+            select.addEventListener("change", atualizarOpcoesInteresses);
+        });
+
+
+        // ================= CARREGAR INTERESSES SALVOS =================
+
+        async function carregarInteresses() {
+            atualizarOpcoesInteresses();
+
+            if (!idUsuario) {
+                console.error("ID do usuário não encontrado na sessão.");
+                return;
+            }
+
+            try {
+                const resposta = await fetch(
+                    `/painelAtualizacao/buscarInteresses/${idUsuario}`
+                );
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar interesses.");
+                }
+
+                const dados = await resposta.json();
+
+                const interessesSalvos = [
+                    dados.interesse,
+                    dados.interesse2,
+                    dados.interesse3
+                ];
+
+                selectsInteresses.forEach((select, indice) => {
+                    select.value = interessesSalvos[indice] || "";
+                });
+
+                atualizarOpcoesInteresses();
+
+            } catch (erro) {
+                console.error("Erro ao carregar interesses:", erro);
+            }
+        }
+
+
+        // ================= ABRIR E FECHAR MODAL =================
+
+        btnAbrirInteresses.addEventListener("click", () => {
+            modalInteresses.showModal();
+        });
+
+        btnFecharInteresses.addEventListener("click", () => {
+            modalInteresses.close();
+        });
+
+
+        // ================= SALVAR INTERESSES =================
+
+        formInteresses.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const interessesSelecionados = selectsInteresses
+                .map(select => select.value)
+                .filter(valor => valor !== "")
+                .map(Number);
+
+            if (interessesSelecionados.length === 0) {
+                alert("Selecione pelo menos um interesse.");
+                return;
+            }
+
+            try {
+                const resposta = await fetch(
+                    "/painelAtualizacao/atualizarInteresses",
+                    {
                         method: "PUT",
                         headers: {
                             "Content-Type": "application/json"
                         },
                         body: JSON.stringify({
-                            interesse: interesseSelecionado,
-                            idUsuario: idUsuario
+                            idUsuario: Number(idUsuario),
+                            interesses: interessesSelecionados
                         })
-                    });
-
-                    if (resposta.ok) {
-                        await carregarNoticias()
-                    } else {
-                        console.error("Erro ao atualizar interesse:", resposta.status)
                     }
-                } catch (erro) {
-                    console.error("Erro na requisição de interesse:", erro)
+                );
+
+                if (resposta.ok) {
+                    alert("Interesses atualizados com sucesso!");
+                    modalInteresses.close();
+
+                } else {
+                    const erro = await resposta.text();
+
+                    alert(erro || "Erro ao atualizar interesses.");
                 }
+
+            } catch (erro) {
+                console.error("Erro ao salvar interesses:", erro);
+            }
+        });
+
+
+        // ================= ACESSO ÀS NOTIFICAÇÕES =================
+
+        const btnVerNotificacoes = document.getElementById("btnVerNotificacoes");
+        const secaoNotificacoes = document.getElementById("secao-notificacoes");
+
+        btnVerNotificacoes.addEventListener("click", () => {
+
+            secaoNotificacoes.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
             });
-        }
+
+        });
+
+
+        // ================= INICIALIZAÇÃO =================
 
         async function carregarPainel() {
+
             await Promise.all([
-                carregarNoticias()
-            ])
+                carregarNoticias(),
+                carregarInteresses(),
+                carregarNotificacoes()
+            ]);
+
         }
 
-        carregarPainel()
+        carregarPainel();
+
     </script>
 
 </body>
-
 </html>

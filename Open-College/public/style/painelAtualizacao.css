@@ -5,21 +5,23 @@
 
 /* ================= CONFIGURAÇÕES GERAIS ================= */
 
-*{
+* {
     box-sizing: border-box;
 }
 
-html, body{
+html,
+body {
     min-height: 100%;
     margin: 0;
     padding: 0;
 }
 
-html{
+html {
     overflow-x: hidden;
+    scroll-behavior: smooth;
 }
 
-body{
+body {
     background-color: var(--corNavBar);
     display: flex;
     flex-direction: row;
@@ -29,7 +31,7 @@ body{
     overflow-x: hidden;
 }
 
-main{
+main {
     min-height: 100vh;
     width: calc(100% - 70px);
     min-width: 0;
@@ -39,13 +41,13 @@ main{
 }
 
 
-
 /* ================= FONTES DOS TÍTULOS ================= */
 
 .titulo-pagina h1,
 .conteudo-noticia h2,
 .titulo-atualizacoes h2,
-.dados-atualizacao h3{
+.dados-atualizacao h3,
+.modal-conteudo h2 {
     font-family: 'Bebas Neue', sans-serif;
     font-weight: 400;
     letter-spacing: 1px;
@@ -54,7 +56,7 @@ main{
 
 /* ================= CONTEÚDO PRINCIPAL ================= */
 
-.main-conteudo{
+.main-conteudo {
     margin: 3vh 3vw;
     flex: 1;
     min-width: 0;
@@ -66,24 +68,24 @@ main{
 
 /* ================= TÍTULO DA PÁGINA ================= */
 
-.titulo-pagina{
+.titulo-pagina {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.titulo-pagina h1{
+.titulo-pagina h1 {
     color: var(--cor1);
     font-size: 3em;
     line-height: 1.1;
     margin: 0;
 }
 
-.titulo-pagina h1 span{
+.titulo-pagina h1 span {
     color: var(--cor2);
 }
 
-.titulo-pagina p{
+.titulo-pagina p {
     color: var(--cor1);
     font-size: 1.1em;
     line-height: 1.5;
@@ -92,66 +94,137 @@ main{
 }
 
 
-/* ================= SELEÇÃO DE INTERESSES ================= */
+/* ================= BOTÕES DO TOPO ================= */
 
-.sessao-interesses{
-    background-color: var(--cor1);
-    width: 100%;
-    min-height: 70px;
-    padding: 15px 25px;
-    border-radius: 15px;
+.acoes-painel {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
-.sessao-interesses label{
-    font-size: 1.2em;
-    font-weight: 700;
-    color: var(--cor7);
-}
+/* Os dois botões possuem exatamente o mesmo estilo */
 
-.sessao-interesses select{
-    height: 40px;
-    flex: 1;
-    min-width: 0;
-    padding: 0 15px;
-    border: 1px solid var(--cor5);
-    border-radius: 5px;
-    background-color: white;
+.acoes-painel button {
+    padding: 12px 22px;
+    border: 2px solid #3b9d32;
+    border-radius: 12px;
+    background-color: var(--cor2);
     color: var(--cor7);
     font-family: 'Inter', sans-serif;
-    font-size: 1em;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-.sessao-interesses select:focus{
-    outline: 2px solid var(--cor3);
-    outline-offset: 1px;
+.acoes-painel button:hover {
+    background-color: #92dc84;
+    transform: translateY(-2px);
 }
 
-.sessao-interesses button{
-    background-color: var(--cor9);
-    color: white;
-    height: 40px;
-    padding: 0 25px;
+
+/* ================= MODAL DE INTERESSES ================= */
+
+.modal-interesses {
+    border: 3px solid #3b9d32;
+    border-radius: 25px;
+    padding: 0;
+    width: 90%;
+    max-width: 480px;
+    margin: auto;
+    background-color: var(--cor1);
+    color: var(--cor7);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.modal-interesses::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+}
+
+.modal-conteudo {
+    padding: 35px;
+}
+
+.modal-conteudo h2 {
+    font-size: 2.2em;
+    margin: 0 0 8px;
+    color: var(--corNavBar);
+}
+
+.modal-conteudo p {
+    color: var(--cor7);
+    font-size: 0.95em;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.modal-conteudo label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    color: var(--cor7);
+}
+
+.modal-conteudo select {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #c5d8c0;
+    border-radius: 10px;
+    background-color: #f7faf5;
+    color: var(--cor7);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9em;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-conteudo select:focus {
+    border-color: #3b9d32;
+    box-shadow: 0 0 0 3px rgba(59, 157, 50, 0.15);
+}
+
+.botoes-modal {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.botoes-modal button {
+    padding: 12px 20px;
     border: none;
-    border-radius: 5px;
+    border-radius: 10px;
     font-family: 'Inter', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-.sessao-interesses button:hover{
-    background-color: var(--cor8);
+#btnFecharInteresses {
+    background-color: #e5e8e3;
+    color: var(--cor7);
+}
+
+#btnFecharInteresses:hover {
+    background-color: #d2d8ce;
+}
+
+.botoes-modal button[type="submit"] {
+    background-color: #3b9d32;
+    color: white;
+}
+
+.botoes-modal button[type="submit"]:hover {
+    background-color: #287b24;
+    transform: translateY(-2px);
 }
 
 
-/* ================= DIVISÃO DO CONTEÚDO ================= */
+/* ================= SEÇÃO DE NOTÍCIAS ================= */
 
-.conteudo-openletter{
+.conteudo-openletter {
     width: 100%;
     min-width: 0;
     display: flex;
@@ -160,11 +233,8 @@ main{
     gap: 25px;
 }
 
-
-/* ================= SESSÃO DE NOTÍCIAS ================= */
-
-.sessao-noticias{
-    flex: 1.5;
+.sessao-noticias {
+    flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -174,7 +244,7 @@ main{
 
 /* ================= CARD DE NOTÍCIA ================= */
 
-.card-noticia{
+.card-noticia {
     background-color: var(--cor1);
     width: 100%;
     min-width: 0;
@@ -185,7 +255,7 @@ main{
     gap: 25px;
 }
 
-.imagem-noticia{
+.imagem-noticia {
     width: 30%;
     min-width: 150px;
     max-width: 250px;
@@ -193,7 +263,7 @@ main{
     border-radius: 20px;
 }
 
-.conteudo-noticia{
+.conteudo-noticia {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -204,7 +274,7 @@ main{
 
 /* ================= TÍTULO DA NOTÍCIA ================= */
 
-.conteudo-noticia h2{
+.conteudo-noticia h2 {
     font-size: 1.8em;
     line-height: 1.1;
     margin: 0;
@@ -214,7 +284,7 @@ main{
 
 /* ================= TEXTO DA NOTÍCIA ================= */
 
-.conteudo-noticia p{
+.conteudo-noticia p {
     font-size: 1.2em;
     line-height: 1.5;
     margin: 0;
@@ -224,20 +294,20 @@ main{
 
 /* ================= RODAPÉ DA NOTÍCIA ================= */
 
-.rodape-noticia{
+.rodape-noticia {
     margin-top: auto;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.rodape-noticia a{
+.rodape-noticia a {
     color: var(--cor7);
     font-weight: 700;
     text-decoration: none;
 }
 
-.rodape-noticia a:hover{
+.rodape-noticia a:hover {
     text-decoration: underline;
     color: var(--cor3);
 }
@@ -245,7 +315,7 @@ main{
 
 /* ================= AVALIAÇÃO DAS NOTÍCIAS ================= */
 
-.avaliacao-noticia{
+.avaliacao-noticia {
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
@@ -253,7 +323,7 @@ main{
     gap: 15px;
 }
 
-.avaliacao-noticia button{
+.avaliacao-noticia button {
     background-color: transparent;
     border: none;
     color: var(--cor7);
@@ -262,54 +332,55 @@ main{
     cursor: pointer;
 }
 
-.avaliacao-noticia button:hover{
+.avaliacao-noticia button:hover {
     color: var(--cor3);
 }
 
 
-/* ================= PAINEL DE NOTIFICAÇÕES ================= */
+/* ================= SEÇÃO INDEPENDENTE DE NOTIFICAÇÕES ================= */
 
-.sessao-atualizacoes{
+.sessao-notificacoes {
     background-color: var(--cor1);
-    flex: 1;
+    width: 100%;
     min-width: 0;
-    padding: 20px;
+    padding: 25px;
     border-radius: 25px;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    scroll-margin-top: 25px;
 }
 
 
-/* ================= TÍTULO DO PAINEL ================= */
+/* ================= TÍTULO DAS NOTIFICAÇÕES ================= */
 
-.titulo-atualizacoes{
+.titulo-atualizacoes {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
 }
 
-.titulo-atualizacoes h2{
-    font-size: 2em;
+.titulo-atualizacoes h2 {
+    font-size: 2.2em;
     line-height: 1.1;
     margin: 0;
     color: var(--corNavBar);
 }
 
 
-/* ================= LISTA DE ATUALIZAÇÕES ================= */
+/* ================= LISTA DE NOTIFICAÇÕES ================= */
 
-.lista-atualizacoes{
+.lista-atualizacoes {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
 
-/* ================= CARD DE ATUALIZAÇÃO ================= */
+/* ================= CARD DE NOTIFICAÇÃO ================= */
 
-.item-atualizacao{
+.item-atualizacao {
     background-color: var(--cor2);
     width: 100%;
     min-height: 110px;
@@ -323,28 +394,28 @@ main{
     transition: background-color 0.2s;
 }
 
-.item-atualizacao:hover{
+.item-atualizacao:hover {
     background-color: #92dc84;
 }
 
 
-/* ================= INFORMAÇÕES DA ATUALIZAÇÃO ================= */
+/* ================= INFORMAÇÕES DA NOTIFICAÇÃO ================= */
 
-.dados-atualizacao{
+.dados-atualizacao {
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.dados-atualizacao h3{
+.dados-atualizacao h3 {
     font-size: 1.3em;
     line-height: 1.1;
     margin: 0;
     color: var(--cor7);
 }
 
-.dados-atualizacao p{
+.dados-atualizacao p {
     font-size: 0.9em;
     line-height: 1.4;
     margin: 0;
@@ -352,9 +423,9 @@ main{
 }
 
 
-/* ================= DETALHES DA ATUALIZAÇÃO ================= */
+/* ================= DETALHES DA NOTIFICAÇÃO ================= */
 
-.detalhes-atualizacao{
+.detalhes-atualizacao {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -362,7 +433,7 @@ main{
     white-space: nowrap;
 }
 
-.detalhes-atualizacao button{
+.detalhes-atualizacao button {
     background-color: transparent;
     border: none;
     color: var(--cor7);
@@ -370,19 +441,19 @@ main{
     cursor: pointer;
 }
 
-.detalhes-atualizacao button:hover{
+.detalhes-atualizacao button:hover {
     color: var(--cor3);
 }
 
-.detalhes-atualizacao span{
+.detalhes-atualizacao span {
     font-size: 0.9em;
     color: var(--cor7);
 }
 
 
-/* ================= FOOTER ================= */
+/* ================= RODAPÉ ================= */
 
-footer{
+footer {
     background-color: var(--cor1);
     width: 100%;
     margin-top: auto;
@@ -397,179 +468,166 @@ footer{
 
 /* ================= RESPONSIVIDADE ================= */
 
-
 /* NOTEBOOKS E MONITORES MENORES */
 
-@media (max-width: 1400px){
+@media (max-width: 1400px) {
 
-    .main-conteudo{
+    .main-conteudo {
         margin: 3vh 3vw;
         gap: 20px;
     }
 
-    .conteudo-openletter{
+    .conteudo-openletter {
         gap: 20px;
     }
 
-    .card-noticia{
+    .card-noticia {
         padding: 20px;
         gap: 15px;
     }
 
-    .imagem-noticia{
+    .imagem-noticia {
         min-width: 130px;
     }
 
-    .conteudo-noticia h2{
+    .conteudo-noticia h2 {
         font-size: 1.6em;
     }
 
-    .conteudo-noticia p{
+    .conteudo-noticia p {
         font-size: 0.9em;
     }
 
-    .sessao-atualizacoes{
+    .sessao-notificacoes {
         padding: 15px;
     }
 
-    .item-atualizacao{
+    .item-atualizacao {
         padding: 12px;
     }
 
-    .dados-atualizacao h3{
+    .dados-atualizacao h3 {
         font-size: 1.2em;
     }
 
-    .dados-atualizacao p{
+    .dados-atualizacao p {
         font-size: 0.85em;
     }
-
 }
 
 
 /* TABLETS */
 
-@media (max-width: 1100px){
+@media (max-width: 1100px) {
 
-    .conteudo-openletter{
+    .conteudo-openletter {
         flex-direction: column;
     }
 
-    .sessao-noticias,
-    .sessao-atualizacoes{
+    .sessao-noticias {
         width: 100%;
         flex: none;
     }
 
-    .card-noticia{
+    .card-noticia {
         padding: 20px;
     }
 
-    .imagem-noticia{
+    .imagem-noticia {
         width: 30%;
         min-width: 180px;
         max-width: 250px;
     }
-
-    .sessao-interesses{
-        flex-wrap: wrap;
-    }
-
-    .sessao-interesses label{
-        width: 100%;
-    }
-
-    .sessao-interesses select{
-        flex: 1;
-    }
-
 }
 
 
 /* CELULARES */
 
-@media (max-width: 650px){
+@media (max-width: 650px) {
 
-    .menu-lateral{
+    .menu-lateral {
         width: 55px;
     }
 
-    .menu-lateral:hover{
+    .menu-lateral:hover {
         width: 200px;
     }
 
-    .icone-menu-lateral{
+    .icone-menu-lateral {
         width: 30px;
         height: 30px;
         min-width: 30px;
     }
 
     .nav-item a,
-    .btn-sair button{
+    .btn-sair button {
         padding-left: 10px;
         gap: 12px;
     }
 
-    .menu-lateral-logo img{
+    .menu-lateral-logo img {
         height: 25px;
     }
 
-    .menu-lateral:hover .menu-lateral-logo img{
+    .menu-lateral:hover .menu-lateral-logo img {
         height: 45px;
     }
 
-    main{
+    main {
         width: calc(100% - 55px);
         margin-left: 55px;
     }
 
-    .main-conteudo{
+    .main-conteudo {
         margin: 15px;
         gap: 15px;
     }
 
-    .titulo-pagina h1{
+    .titulo-pagina h1 {
         font-size: 2.2em;
     }
 
-    .titulo-pagina p{
+    .titulo-pagina p {
         font-size: 0.9em;
     }
 
-    .sessao-interesses{
+    .acoes-painel {
         flex-direction: column;
         align-items: stretch;
-        padding: 15px;
-        gap: 10px;
     }
 
-    .sessao-interesses label{
-        width: 100%;
-        font-size: 1em;
-    }
-
-    .sessao-interesses select{
-        width: 100%;
-        flex: none;
-        font-size: 0.9em;
-    }
-
-    .sessao-interesses button{
+    .acoes-painel button {
         width: 100%;
     }
 
-    .conteudo-openletter{
+    .modal-conteudo {
+        padding: 25px 20px;
+    }
+
+    .modal-conteudo h2 {
+        font-size: 1.8em;
+    }
+
+    .botoes-modal {
+        flex-direction: column-reverse;
+    }
+
+    .botoes-modal button {
+        width: 100%;
+    }
+
+    .conteudo-openletter {
         flex-direction: column;
         gap: 15px;
     }
 
-    .card-noticia{
+    .card-noticia {
         flex-direction: column;
         padding: 15px;
         border-radius: 20px;
     }
 
-    .imagem-noticia{
+    .imagem-noticia {
         width: 100%;
         min-width: 0;
         max-width: none;
@@ -577,47 +635,46 @@ footer{
         object-fit: cover;
     }
 
-    .conteudo-noticia h2{
+    .conteudo-noticia h2 {
         font-size: 1.5em;
     }
 
-    .conteudo-noticia p{
+    .conteudo-noticia p {
         font-size: 0.85em;
     }
 
-    .rodape-noticia{
+    .rodape-noticia {
         gap: 10px;
     }
 
-    .avaliacao-noticia{
+    .avaliacao-noticia {
         justify-content: flex-start;
     }
 
-    .sessao-atualizacoes{
+    .sessao-notificacoes {
         padding: 15px;
         border-radius: 20px;
     }
 
-    .titulo-atualizacoes h2{
+    .titulo-atualizacoes h2 {
         font-size: 1.6em;
     }
 
-    .item-atualizacao{
+    .item-atualizacao {
         min-height: 90px;
         padding: 10px;
     }
 
-    .dados-atualizacao h3{
+    .dados-atualizacao h3 {
         font-size: 1.1em;
     }
 
-    .dados-atualizacao p{
+    .dados-atualizacao p {
         font-size: 0.8em;
     }
 
-    footer{
+    footer {
         padding: 10px;
         font-size: 0.9em;
     }
-
 }
