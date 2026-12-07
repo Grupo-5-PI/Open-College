@@ -228,12 +228,11 @@ function cadastrar(req, res) {
         let parametros = JSON.parse(req.params.parametros);
         
         let idInstituicao = parametros.idInstituicaoParam;
-        if(idInstituicao == undefined || idInstituicao == null) res.status(204).send;
         let pesquisa = parametros.pesquisaParam;
         let filtroUf = parametros.filtroUfParam;
-        let filtroMunicipio = parametros.filtroMunicipioParam;
+        // let filtroMunicipio = parametros.filtroMunicipioParam;
 
-        instituicaoModel.buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio)
+        instituicaoModel.buscarPolos(idInstituicao, pesquisa, filtroUf)
         .then(function(resposta){
             if(resposta.length > 0){
                 res.status(200).json(resposta);

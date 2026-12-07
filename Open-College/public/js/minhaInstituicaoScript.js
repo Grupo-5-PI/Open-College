@@ -126,7 +126,7 @@ async function buscarPolos(){
     let idInstituicao = sessionStorage?.ID_INSTITUICAO;
     let pesquisa = document.getElementById("polos_barra_de_pesquisa").value;
     let filtroUf = document.getElementById("filtro_polos_uf").value;
-    let filtroMunicipio = document.getElementById("filtro_polos_municipio").value;
+    // let filtroMunicipio = document.getElementById("filtro_polos_municipio").value;
 
     if(idInstituicao == undefined || idInstituicao == null){
         console.log("Instituição não encontrada!");
@@ -137,7 +137,7 @@ async function buscarPolos(){
         idInstituicaoParam: idInstituicao,
         pesquisaParam: pesquisa,
         filtroUfParam: filtroUf,
-        filtroMunicipioParam: filtroMunicipio,
+        // filtroMunicipioParam: filtroMunicipio,
     });
 
     let retorno = await fetch(`/instituicao/buscarPolos/${parametros}`)
@@ -256,9 +256,16 @@ async function buscarInstituicaoPorIdUsuario(){
 
     // return instituicao;
 
-    sessionStorage.ID_INSTITUICAO = instituicao?.idInstituicao;
-    sessionStorage.NOME_INSTITUICAO = instituicao?.nome;
-    sessionStorage.CNPJ_INSTITUICAO = instituicao?.cnpj;
+    if(instituicao == null){
+        sessionStorage.ID_INSTITUICAO = null;
+        sessionStorage.NOME_INSTITUICAO = 'Sem Instituição!';
+        console.log("oi vitor ;)");
+    } else{
+        sessionStorage.ID_INSTITUICAO = instituicao?.idInstituicao;
+        sessionStorage.NOME_INSTITUICAO = instituicao?.nome;
+        sessionStorage.CNPJ_INSTITUICAO = instituicao?.cnpj;
+    }
+
     tituloPagina.innerHTML = sessionStorage.NOME_INSTITUICAO;
 
     exibirPolos();

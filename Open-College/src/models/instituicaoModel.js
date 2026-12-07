@@ -147,7 +147,7 @@ function buscarPorIdUsuario(idUsuario){
 
 }
 
-function buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio){
+function buscarPolos(idInstituicao, pesquisa, filtroUf){
 
     console.log("\ACESSEI O INSTITUIÇÃO MODEL");
     console.log("FUNÇÃO buscarPolos");
@@ -178,8 +178,7 @@ function buscarPolos(idInstituicao, pesquisa, filtroUf, filtroMunicipio){
             logradouro LIKE '%${pesquisa}%' OR 
             numero LIKE '%${pesquisa}%' 
         ) AND 
-        uf.sigla LIKE '%${filtroUf}%' AND 
-        mun.nome LIKE '%${filtroMunicipio}%' 
+        uf.sigla LIKE '%${filtroUf}%'  
         GROUP BY polo.idPolo 
         ORDER BY polo.idPolo ASC;
     `;
