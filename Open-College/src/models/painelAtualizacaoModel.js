@@ -1,99 +1,125 @@
 var database = require("../database/config");
 
+// ================= BUSCAR NOTÍCIAS =================
 
 function buscarNoticias() {
-
     var instrucaoSql = `
-    SELECT 
-        idNoticia,
-        titulo,
-        descricao,
-        url,
-        DATE_FORMAT(dtNoticia, '%d/%m/%Y %H:%i') AS dtNoticiaFormatada,
-        dtNoticia,
-        setor,
-        nota
-    FROM tblNoticia
-    WHERE dtNoticia >= DATE_SUB(NOW(), INTERVAL 30 DAY)
-    ORDER BY nota DESC, dtNoticia DESC
-    LIMIT 10;
+        SELECT 
+            idNoticia,
+            titulo,
+            descricao,
+            url,
+            DATE_FORMAT(dtNoticia, '%d/%m/%Y %H:%i') AS dtNoticiaFormatada,
+            dtNoticia,
+            setor,
+            nota
+        FROM tblNoticia
+        WHERE dtNoticia >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+        ORDER BY nota DESC, dtNoticia DESC
+        LIMIT 10;
     `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+
     return database.executar(instrucaoSql);
 }
+
+
+// ================= AVALIAR NOTÍCIA =================
 
 function avaliarNoticia(idNoticia, delta) {
     var instrucaoSql = `
         UPDATE tblNoticia
-        SET nota = COALESCE(nota, 0) + (${delta})
-        WHERE idNoticia = ${idNoticia};
+        SET nota = COALESCE(nota, 0) + ?
+        WHERE idNoticia = ?;
     `;
-    console.log("Executando a instrução SQL: \n" + instrucaoSql);
-    return database.executar(instrucaoSql);
+
+    return database.executar(instrucaoSql, [delta, idNoticia]);
 }
 
 
-function atualizarInteresse(interesse, idUsuario) {
-const mapaAreas = {
-        agricultura: 1,
-        artes: 2,
-        exatas: 3,
-        humanidades: 4,
-        tecnologia: 5,
-        educacao: 6,
-        engenharia: 7,
-        administracao: 8,
-        basicos: 9,
-        saude: 10
-    }
+// ================= BUSCAR INTERESSES =================
 
-    const filtroNoticias = {
-        tecnologia: "setor = 'tecnologia'",
-        saude: "setor = 'saude'",
-        engenharia: "setor = 'engenharia'",
-        educacao: "setor = 'educacao'",
-        administracao: "setor IN ('administracao', 'direito')",
-        humanidades: "setor = 'comunicacao'",
-        artes: "setor = 'design'",
-        basicos: "setor = 'geral'",
-        agricultura: "titulo LIKE '%agro%' OR titulo LIKE '%agricultura%' OR descricao LIKE '%agro%'",
-        exatas: "titulo LIKE '%matemática%' OR titulo LIKE '%dados%' OR descricao LIKE '%estatística%'"
-    }
+function buscarInteresses(idUsuario) {
+    var instrucaoSql = `
+        SELECT interesse, interesse2, interesse3
+        FROM tblUsuario
+        WHERE idUsuario = ?;
+    `;
 
-    const idAreaGeral = mapaAreas[interesse] 
-    const condicaoWhere = filtroNoticias[interesse]
-
-    if (!idAreaGeral || !condicaoWhere) {
-        return Promise.reject({ sqlMessage: "Área de interesse inválida." });
-    }
-
-    var sqlNoticia = `
-        UPDATE tblNoticia
-        SET nota = COALESCE(nota, 0) + 5
-        WHERE ${condicaoWhere};
-    `
-
-    console.log("Executando a instrução SQL: \n" + sqlNoticia)
-
-    if (idUsuario != undefined && idUsuario !== "" && !isNaN(Number(idUsuario))) {
-        var sqlUsuario = `
-            UPDATE tblUsuario
-            SET idAreaGeral = ${idAreaGeral}
-            WHERE idUsuario = ${Number(idUsuario)};
-        `;
-        console.log("Executando a instrução SQL: \n" + sqlUsuario)
-
-        return database.executar(sqlNoticia).then(function () {
-            return database.executar(sqlUsuario)
-        })
-    }
-
-    return database.executar(sqlNoticia)
+    return database.executar(instrucaoSql, [idUsuario]);
 }
 
+
+// ================= ATUALIZAR INTERESSES =================
+
+function atualizarInteresses(idUsuario, interesses) {
+    var instrucaoSql = `
+        UPDATE tblUsuario
+        SET interesse = ?,
+            interesse2 = ?,
+            interesse3 = ?
+        WHERE idUsuario = ?;
+    `;
+
+    return database.executar(instrucaoSql, [
+        interesses[0] || null,
+        interesses[1] || null,
+        interesses[2] || null,
+        idUsuario
+    ]);
+}
+
+
+// ================= REMOVER INTERESSES =================
+
+function removerInteresses(idUsuario) {
+    var instrucaoSql = `
+        UPDATE tblUsuario
+        SET interesse = NULL,
+            interesse2 = NULL,
+            interesse3 = NULL
+        WHERE idUsuario = ?;
+    `;
+
+    return database.executar(instrucaoSql, [idUsuario]);
+}
+
+
+// ================= HISTÓRICO DE NOTIFICAÇÕES =================
+
+function buscarHistoricoNotificacoes(idUsuario) {
+    var instrucaoSql = `
+        SELECT
+            a.idAtualizacao,
+            a.conteudo,
+            DATE_FORMAT(a.dataHora, '%d/%m/%Y %H:%i') AS dataHoraFormatada,
+            a.dataHora,
+            n.titulo,
+            n.url,
+            ag.nome AS nomeArea,
+            c.nome AS nomeCurso
+        FROM tblAtualizacao a
+        LEFT JOIN tblNoticia n
+            ON a.idNoticia = n.idNoticia
+        LEFT JOIN tblAreaGeral ag
+            ON a.idAreaGeral = ag.idAreaGeral
+        LEFT JOIN tblCurso c
+            ON a.idCurso = c.idCurso
+        WHERE a.idUsuario = ?
+          AND a.emailEnviado = TRUE
+        ORDER BY a.dataHora DESC;
+    `;
+
+    return database.executar(instrucaoSql, [idUsuario]);
+}
+
+
+// ================= EXPORTAÇÕES =================
 
 module.exports = {
     buscarNoticias,
     avaliarNoticia,
-    atualizarInteresse
-}
+    buscarInteresses,
+    atualizarInteresses,
+    removerInteresses,
+    buscarHistoricoNotificacoes
+};
