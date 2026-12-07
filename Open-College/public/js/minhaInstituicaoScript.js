@@ -4,6 +4,11 @@ window.onload = popupAberto = false;
 
 function abrirFecharPopup(idPopup){
 
+    if(sessionStorage.ID_INSTITUICAO == undefined || sessionStorage.ID_INSTITUICAO == 'null'){
+        console.log("oi vitor de novo ;)");
+        return;
+    }
+
     let mensagemPopup = document.querySelector(`#${idPopup} .popup-mensagem`);
     mensagemPopup.innerHTML = '';
     mensagemPopup.style.display = 'none';
