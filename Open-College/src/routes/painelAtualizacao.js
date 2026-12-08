@@ -3,7 +3,7 @@ var router = express.Router();
 
 var painelAtualizacaoController = require("../controllers/painelAtualizacaoController");
 
-router.get("/buscarNoticias", function (req, res) {
+router.get("/buscarNoticias/:idUsuario", function (req, res) {
     painelAtualizacaoController.buscarNoticias(req, res);
 });
 
