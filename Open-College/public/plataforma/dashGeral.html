@@ -11,11 +11,8 @@
     <link rel="icon" href="../img/logo/logo.png">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
-    <script src="../js/sessao.js"></script>
     <script src="../js/dashboardScript.js"></script>
 </head>
-
-<!-- onload="validarSessao()" -->
 
 <body>
     <nav class="menu-lateral">
@@ -70,7 +67,7 @@
 
         <div class="sair">
             <div class="btn-sair">
-                <button>
+                <button onclick="limparSessao()">
                     <img src="../img/icones/iconSair.png" alt="Sair" class="icone-menu-lateral">
                     <span>Sair</span>
                 </button>
@@ -176,6 +173,8 @@
 </body>
 
 </html>
+    <script src="../js/sessao.js"></script>
+
 <script>
 
     let foto = sessionStorage.FOTO_USUARIO;
