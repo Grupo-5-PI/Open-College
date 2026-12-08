@@ -624,7 +624,7 @@ function buscarDadosGraficoTendenciaModalidade(anoInicio, anoFim){
             
         FROM tblCenso
         WHERE ano IN (${anoInicio}, ${anoFim})
-        GROUP BY tipoModalidadeEnsinoNome
+        GROUP BY tipoModalidadeEnsino
         ORDER BY tipoModalidadeEnsino ASC;
     `;
 
