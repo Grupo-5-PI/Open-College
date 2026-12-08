@@ -4,10 +4,12 @@ var painelAtualizacaoModel = require("../models/painelAtualizacaoModel");
 // ================= BUSCAR NOTÍCIAS =================
 
 function buscarNoticias(req, res) {
-    painelAtualizacaoModel.buscarNoticias()
+    var idUsuario = req.params.idUsuario;
+
+    painelAtualizacaoModel.buscarNoticias(idUsuario)
         .then(function (resultado) {
             if (!resultado || resultado.length === 0) {
-                return res.status(204).send();
+                return res.status(200).json([]);
             }
 
             res.status(200).json(resultado);

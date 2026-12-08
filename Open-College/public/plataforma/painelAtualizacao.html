@@ -203,28 +203,38 @@
 
         // ================= BUSCAR NOTÍCIAS =================
 
-        async function buscarNoticias() {
-            try {
-                const resposta = await fetch(
-                    "/painelAtualizacao/buscarNoticias",
-                    {
-                        method: "GET",
-                        headers: {
-                            "Content-Type": "application/json"
-                        }
-                    }
-                );
+        
+async function buscarNoticias() {
+    try {
+        const idUsuario = sessionStorage.getItem("idUsuario");
 
-                if (resposta.status === 204) return "204";
-                if (resposta.status === 500 || !resposta.ok) return "500";
-
-                return resposta;
-
-            } catch (erro) {
-                console.error("Erro ao buscar notícias:", erro);
-                return null;
-            }
+        if (!idUsuario) {
+            console.error("ID do usuario nao encontrado.");
+            return null;
         }
+
+        const resposta = await fetch(
+            `/painelAtualizacao/buscarNoticias/${idUsuario}`,
+            {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        if (resposta.status === 500 || !resposta.ok) {
+            return "500";
+        }
+
+        return resposta;
+
+    } catch (erro) {
+        console.error("Erro ao buscar notícias:", erro);
+        return null;
+    }
+}
+
 
 
         // ================= CARREGAR NOTÍCIAS =================
