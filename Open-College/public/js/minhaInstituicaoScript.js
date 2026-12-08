@@ -11,8 +11,12 @@ function abrirFecharPopup(idPopup){
         return;
     }
 
-    if(!municipiosForamBuscados && idPopup == "popup_adicionar_polo"){
-        exibirMunicipios("instituicao");
+    if(!municipiosForamBuscados){
+        if(idPopup == "popup_adicionar_polo"){
+            exibirMunicipios("instituicao");
+        } else if(idPopup == "popup_editar_polo"){
+            exibirMunicipios("polo");
+        };
         municipiosForamBuscados = true;
     }
 
