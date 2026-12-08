@@ -2,7 +2,8 @@ var database = require("../database/config");
 
 // ================= BUSCAR NOTÍCIAS =================
 
-function buscarNoticias() {
+
+function buscarNoticias(idUsuario) {
     var instrucaoSql = `
         SELECT 
             idNoticia,
@@ -14,13 +15,15 @@ function buscarNoticias() {
             setor,
             nota
         FROM tblNoticia
-        WHERE dtNoticia >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+        WHERE fkUsuario = ?
+          AND dtNoticia >= DATE_SUB(NOW(), INTERVAL 30 DAY)
         ORDER BY nota DESC, dtNoticia DESC
         LIMIT 10;
     `;
 
-    return database.executar(instrucaoSql);
+    return database.executar(instrucaoSql, [idUsuario]);
 }
+
 
 
 // ================= AVALIAR NOTÍCIA =================
