@@ -2,11 +2,18 @@ let popupAberto;
 
 window.onload = popupAberto = false;
 
+let municipiosForamBuscados = false;
+
 function abrirFecharPopup(idPopup){
 
     if(sessionStorage.ID_INSTITUICAO == undefined || sessionStorage.ID_INSTITUICAO == 'null'){
         console.log("oi vitor de novo ;)");
         return;
+    }
+
+    if(!municipiosForamBuscados && idPopup == "popup_adicionar_polo"){
+        exibirMunicipios("instituicao");
+        municipiosForamBuscados = true;
     }
 
     let mensagemPopup = document.querySelector(`#${idPopup} .popup-mensagem`);
@@ -49,6 +56,8 @@ function voltarPagina(pagina){
 
 async function buscarMunicipios(){
 
+    console.log("Pai nosso que estais no Céu, santificado seja o vosso nome");
+
     let retorno = await fetch(`/instituicao/buscarMunicipios`)
     .then(function(resposta){
         if(resposta.status == 204){
@@ -67,11 +76,11 @@ async function buscarMunicipios(){
 
 async function exibirMunicipios(modo){
 
-    let filtroMunicipio;
+    // let filtroMunicipio;
     let selectMunicipio;
 
     if(modo == "instituicao"){
-        filtroMunicipio = document.getElementById("filtro_polos_municipio");
+        // filtroMunicipio = document.getElementById("filtro_polos_municipio");
         selectMunicipio = document.getElementById("select_municipio_polo");
     } else if(modo == "polo"){
         selectMunicipio = document.getElementById("select_municipio_editar_polo");
@@ -80,19 +89,19 @@ async function exibirMunicipios(modo){
     let municipios = await buscarMunicipios();
 
     if(modo == "instituicao"){
-        filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
+        // filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Município</option>`;
     }
     selectMunicipio.innerHTML = `<option value="" selected disabled hidden></option>`;
 
     if(municipios == '204'){
         if(modo == "instituicao"){
-            filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
+            // filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
         }
         selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Nenhum município encontrado</option>`;
         return;
     } else if(municipios == '500'){
         if(modo == "instituicao"){
-            filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
+            // filtroMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
         }
         selectMunicipio.innerHTML = `<option value="" selected disabled hidden>Erro ao buscar municípios</option>`;
         return;
@@ -100,7 +109,7 @@ async function exibirMunicipios(modo){
 
     for(let i = 0; i < municipios.length; i++){
         if(modo == "instituicao"){
-            filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
+            // filtroMunicipio.innerHTML += `<option value="${municipios[i].nomeMunicipio}">${municipios[i].nomeMunicipio}</option>`;
         }
         selectMunicipio.innerHTML += `<option value="${municipios[i].idMunicipio}">${municipios[i].nomeMunicipio}</option>`;
     }
