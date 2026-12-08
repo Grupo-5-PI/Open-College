@@ -165,6 +165,37 @@
             console.log("#ERRO e-mail: ", erro);
         });
     }
+    function enviarEmailSolicitacao(destinatario) {
+
+    fetch("/javamail/email/confirmar", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            destinatario: destinatario
+        })
+    })
+    .then(function (resposta) {
+
+        if (!resposta.ok) {
+            throw new Error("Erro HTTP: " + resposta.status);
+        }
+
+        return resposta.text();
+
+    })
+    .then(function (mensagem) {
+
+        console.log("[EMAIL] " + mensagem);
+
+    })
+    .catch(function (erro) {
+
+        console.log("[ERRO EMAIL]", erro);
+
+    });
+}
 
     function cadastrar() {
         let modo = selectModo.value;
@@ -263,36 +294,57 @@
 
         } else {
 
-            fetch("/instituicao/criarSolicitacaoEntrada", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    idUsuarioServer: idUsuario,
-                    idInstituicaoServer: idInstituicao,
-                }),
-            })
-                .then(function (resposta) {
-                    if (resposta.status == 200) {
+             fetch("/instituicao/criarSolicitacaoEntrada", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+            idUsuarioServer: idUsuario,
+            idInstituicaoServer: idInstituicao,
+        }),
+    })
 
-                        enviarEmailConfirmacao(
-                            selectInstituicao.options[selectInstituicao.selectedIndex].text,
-                            true
-                        );
+    .then(function (resposta) {
 
-                        cardErro.style.display = "none";
-                        alert("Solicitação de entrada em instituição criada com sucesso!\nRedirecionando para página de login.");
+        if (!resposta.ok) {
+            throw new Error("Erro ao criar solicitação.");
+        }
 
-                        setTimeout(() => {
-                            window.location = "login.html";
-                        }, 2000);
-                    }
-                })
-                .catch(function (erro) {
-                    console.log(erro);
-                });
+        return resposta.json();
 
+    })
+
+    .then(function (dados) {
+
+        if (dados.emailAdministrador) {
+
+            enviarEmailSolicitacao(dados.emailAdministrador);
+
+        } else {
+
+            console.warn("Nenhum administrador encontrado para receber o e-mail.");
+
+        }
+
+        cardErro.style.display = "none";
+
+        alert(
+            "Solicitação de entrada em instituição criada com sucesso!\n" +
+            "Redirecionando para página de login."
+        );
+
+        setTimeout(() => {
+            window.location = "login.html";
+        }, 2000);
+
+    })
+
+    .catch(function (erro) {
+
+        console.log("#ERRO:", erro);
+
+    });
         }
 
         return false;
