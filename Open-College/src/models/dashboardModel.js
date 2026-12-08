@@ -594,7 +594,28 @@ function buscarDadosGraficoTendenciaGraduacao(anoInicio, anoFim){
     console.log("Função: buscarDadosGraficoTendenciaGraduacao()");
 
     var instrucaoSql = `
-         SELECT
+        SELECT 
+            tipoGrauAcademico, 
+            IFNULL(SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoInicio,
+            IFNULL(SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoFim, 
+            IFNULL(ROUND((SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END) - SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END)) / SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END) * 100, 2), 0) AS percentualCrescimento
+        FROM tblCenso
+        WHERE ano IN (${anoInicio}, ${anoFim})
+        GROUP BY tipoGrauAcademico
+        ORDER BY tipoGrauAcademico ASC;
+    `;
+
+    return database.executar(instrucaoSql);
+    
+}
+
+function buscarDadosGraficoTendenciaModalidade(anoInicio, anoFim){
+
+    console.log("CHEGUEI NO DASHBOARD MODEL");
+    console.log("Função: buscarDadosGraficoTendenciaModalidade()");
+
+    var instrucaoSql = `
+        SELECT
         CASE
             WHEN tblCenso.tipoModalidadeEnsino = 1 THEN 'Presencial'
             WHEN tblCenso.tipoModalidadeEnsino = 2 THEN 'EAD'
@@ -608,29 +629,6 @@ function buscarDadosGraficoTendenciaGraduacao(anoInicio, anoFim){
     WHERE ano IN (${anoInicio}, ${anoFim})
     GROUP BY tblCenso.tipoModalidadeEnsino
     ORDER BY tblCenso.tipoModalidadeEnsino ASC;
-    `;
-
-    return database.executar(instrucaoSql);
-    
-}
-
-function buscarDadosGraficoTendenciaModalidade(anoInicio, anoFim){
-
-    console.log("CHEGUEI NO DASHBOARD MODEL");
-    console.log("Função: buscarDadosGraficoTendenciaModalidade()");
-
-    var instrucaoSql = `
-        SELECT 
-            CASE WHEN tipoModalidadeEnsino = 1 THEN 'Presencial'
-            ELSE 'EAD'
-            END AS tipoModalidadeEnsino, 
-            IFNULL(SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoInicio,
-            IFNULL(SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoFim,
-            
-        FROM tblCenso
-        WHERE ano IN (${anoInicio}, ${anoFim})
-        GROUP BY tipoModalidadeEnsino
-        ORDER BY tipoModalidadeEnsino ASC;
     `;
 
     return database.executar(instrucaoSql);
