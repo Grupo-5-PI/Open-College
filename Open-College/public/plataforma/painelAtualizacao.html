@@ -206,7 +206,7 @@
         
 async function buscarNoticias() {
     try {
-        const idUsuario = sessionStorage.getItem("idUsuario");
+        const idUsuario = sessionStorage.ID_USUARIO;
 
         if (!idUsuario) {
             console.error("ID do usuario nao encontrado.");
