@@ -87,7 +87,7 @@
                 <a href="dashPersonalizada.html" class="buttons-header btn-add">+</a> -->
 
                 <div class="menu-headers"></div>
-                
+
                 <nav class="nav-dash">
                     <p>Dashboard - Perfil (ANO)</p>
                     <select class="filtro-ano">
@@ -237,6 +237,20 @@
 
     function carregarGraficoEtario() {
 
+        let maiorValor = Math.max(
+            dadosEtarios.qtdMatricula1824,
+            dadosEtarios.qtdMatricula2529,
+            dadosEtarios.qtdMatricula3034,
+            dadosEtarios.qtdMatricula3539,
+            dadosEtarios.qtdMatricula4049,
+            dadosEtarios.qtdMatricula5059,
+            dadosEtarios.qtdMatricula60Mais
+        );
+
+        let limiteMaximo = maiorValor * 1.2;
+        let metaMinima = limiteMaximo / 2;
+
+
         if (graficoEtario) {
             graficoEtario.destroy();
         }
@@ -251,7 +265,7 @@
                     {
                         type: 'line',
                         label: 'Meta Mínima',
-                        data: [150, 150, 150, 150, 150, 150, 150],
+                        data: Array(7).fill(metaMinima),
                         borderColor: '#ff5555',
                         borderWidth: 2,
                         pointRadius: 0,
@@ -305,7 +319,17 @@
                 scales: {
                     y: {
                         beginAtZero: true,
-                        max: 300,
+                        suggestedMax: Math.max(
+                            ...[
+                                dadosEtarios.qtdMatricula1824,
+                                dadosEtarios.qtdMatricula2529,
+                                dadosEtarios.qtdMatricula3034,
+                                dadosEtarios.qtdMatricula3539,
+                                dadosEtarios.qtdMatricula4049,
+                                dadosEtarios.qtdMatricula5059,
+                                dadosEtarios.qtdMatricula60Mais
+                            ]
+                        ) * 1.2,
                         ticks: { color: '#ffffff' },
                         grid: { display: false }
                     },
