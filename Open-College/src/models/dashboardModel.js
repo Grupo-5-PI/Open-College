@@ -616,12 +616,15 @@ function buscarDadosGraficoTendenciaModalidade(anoInicio, anoFim){
 
     var instrucaoSql = `
         SELECT 
-            tipoModalidadeEnsino, 
+            CASE WHEN tipoModalidadeEnsino = 1 THEN 'Presencial'
+            ELSE 'EAD'
+            END AS tipoModalidadeEnsino, 
             IFNULL(SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoInicio,
-            IFNULL(SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoFim
+            IFNULL(SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoFim,
+            
         FROM tblCenso
         WHERE ano IN (${anoInicio}, ${anoFim})
-        GROUP BY tipoModalidadeEnsino
+        GROUP BY tipoModalidadeEnsinoNome
         ORDER BY tipoModalidadeEnsino ASC;
     `;
 
