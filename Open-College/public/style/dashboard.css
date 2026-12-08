@@ -405,6 +405,49 @@ main {
     height: 300px;
 }
 
+.grid-cards-demanda {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.grid-cards-demanda .card-kpi-demanda {
+    width: 100%;
+    height: 220px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.grid-cards-demanda .card-kpi {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.grid-cards-demanda .card-titulo,
+.grid-cards-demanda .card-rodape {
+    text-align: center;
+}
+
+.grid-cards-demanda .card-valor {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.grid-cards-demanda #listaCursosMaisProcurados,
+.grid-cards-demanda #listaCursosMenosProcurados {
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    overflow-y: auto;
+}
+
 /* ====================================== DASH PERSONALIZADA ======================================*/
 
 .container-cards {

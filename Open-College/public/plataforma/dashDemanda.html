@@ -17,69 +17,68 @@
 <!-- onload="validarSessao()" -->
 
 <nav class="menu-lateral">
-        <header class="menu-lateral-logo">
-            <a href="" class="perfil-link">
-                <div class="foto-wrapper">
-                    <img id="imgUsuario" alt="foto de perfil" class="foto-perfil">
-                </div>
-                 <span class="nome-usuario" id="b_usuario">Carregando...</span>
-            </a>
-        </header>
-        <nav class="content">
-            <ul id="nav-item">
-                <li class="nav-item active">
-                    <a href="dashDemanda.html">
-                        <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Dashboard
-                        </span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="painelAtualizacao.html">
-                        <img src="../img/icones/iconNotificacao.png" alt="Painel de Atualização"
-                            class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Painel de Atualização
-                        </span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="minha_instituicao.html">
-                        <img src="../img/icones/iconInstituicao.png" alt="Minha Instituição" class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Minha Instituição
-                        </span>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="EditarPerfil.html">
-                        <img src="../img/icones/iconPerfil.png" alt="Minha conta" class="icone-menu-lateral">
-                        <span class="titulo-menu-lateral">
-                            Minha conta
-                        </span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-        <div class="sair">
-            <div class="btn-sair">
-                <button onclick="limparSessao()">
-                    <img src="../img/icones/iconSair.png" alt="Sair" class="icone-menu-lateral">
-                    <span>Sair</span>
-                </button>
+    <header class="menu-lateral-logo">
+        <a href="" class="perfil-link">
+            <div class="foto-wrapper">
+                <img id="imgUsuario" alt="foto de perfil" class="foto-perfil">
             </div>
-        </div>
+            <span class="nome-usuario" id="b_usuario">Carregando...</span>
+        </a>
+    </header>
+    <nav class="content">
+        <ul id="nav-item">
+            <li class="nav-item active">
+                <a href="dashDemanda.html">
+                    <img src="../img/icones/iconHome.png" alt="Dashboard" class="icone-menu-lateral">
+                    <span class="titulo-menu-lateral">
+                        Dashboard
+                    </span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="painelAtualizacao.html">
+                    <img src="../img/icones/iconNotificacao.png" alt="Painel de Atualização" class="icone-menu-lateral">
+                    <span class="titulo-menu-lateral">
+                        Painel de Atualização
+                    </span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="minha_instituicao.html">
+                    <img src="../img/icones/iconInstituicao.png" alt="Minha Instituição" class="icone-menu-lateral">
+                    <span class="titulo-menu-lateral">
+                        Minha Instituição
+                    </span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="EditarPerfil.html">
+                    <img src="../img/icones/iconPerfil.png" alt="Minha conta" class="icone-menu-lateral">
+                    <span class="titulo-menu-lateral">
+                        Minha conta
+                    </span>
+                </a>
+            </li>
+        </ul>
     </nav>
+
+    <div class="sair">
+        <div class="btn-sair">
+            <button onclick="limparSessao()">
+                <img src="../img/icones/iconSair.png" alt="Sair" class="icone-menu-lateral">
+                <span>Sair</span>
+            </button>
+        </div>
+    </div>
+</nav>
 
 <body>
 
 
-    
+
     <main>
         <div class="painel-fundo">
             <header class="header-dash">
@@ -91,7 +90,7 @@
                 <a href="dashPersonalizada.html" class="buttons-header btn-add">+</a> -->
 
                 <div class="menu-headers"></div>
-                
+
                 <nav class="nav-dash">
                     <p>Dashboard - Visão Geral (ANO)</p>
                     <select class="filtro-ano">
@@ -216,6 +215,8 @@
 
         let ano = filtroAno.value;
 
+        let contador = 1;
+
         try {
 
             const resposta = await fetch(`/dashboard/atualizarKpiCursoMaisProcurado?ano=${ano}`);
@@ -234,6 +235,9 @@
             listaCursos.style.flexDirection = 'column';
             listaCursos.style.gap = '5px';
             listaCursos.innerHTML = '';
+            listaCursos.style.alignItems = 'center';
+            listaCursos.style.overflowY = 'auto';
+            listaCursos.style.flex = '1';
 
             for (let i = 0; i < dados.length && i < 5; i++) {
 
@@ -241,7 +245,9 @@
 
                 curso.classList.add('card-valor');
 
-                curso.textContent = dados[i].nomeCurso;
+                curso.textContent = `${contador} - ${dados[i].nomeCurso}`;
+
+                contador ++
 
                 listaCursos.appendChild(curso);
             }
@@ -258,6 +264,8 @@
     async function atualizarKpiCursoMenosProcurado() {
 
         let ano = filtroAno.value;
+
+        let contador = 1;
 
         try {
 
@@ -285,7 +293,9 @@
 
                 curso.classList.add('card-valor');
 
-                curso.textContent = dados[i].nomeCurso;
+                curso.textContent = `${contador} - ${dados[i].nomeCurso}`;
+
+                contador ++;
 
                 listaCursos.appendChild(curso);
             }
@@ -315,403 +325,403 @@
 
     async function carregarGraficoMatriculasPorArea() {
 
-    let ano = filtroAno.value;
+        let ano = filtroAno.value;
 
-    try {
+        try {
 
-        const resposta = await fetch(`/dashboard/atualizarMatriculasDoCurso?ano=${ano}`);
+            const resposta = await fetch(`/dashboard/atualizarMatriculasDoCurso?ano=${ano}`);
 
-        if (!resposta.ok) {
-            const erro = await resposta.text();
-            console.error('Erro retornado pelo servidor:', erro);
-            throw new Error(`Erro HTTP: ${resposta.status}`);
-        }
-
-        const dados = await resposta.json();
-
-        let labels = dados.map(item => item.nomeArea);
-
-        let valores = dados.map(item => item.porcentagemMatriculas);
-
-        let cores = ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027', '#ff5555'];
-
-        let coresGrafico = labels.map((area, i) => cores[i % cores.length]);
-
-        let areaMatricula = document.getElementById('grafico-matriculas-por-area');
-
-        if (graficoMatriculasPorArea) {
-
-            graficoMatriculasPorArea.data.labels = labels;
-            graficoMatriculasPorArea.data.datasets[0].data = valores;
-            graficoMatriculasPorArea.data.datasets[0].backgroundColor = coresGrafico;
-
-            graficoMatriculasPorArea.update();
-
-            return;
-        }
-        graficoMatriculasPorArea = new Chart(areaMatricula, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    data: valores,
-                    backgroundColor: coresGrafico,
-                    borderWidth: 0,
-                    borderRadius: 3,
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                layout: {
-                    padding: {
-                        right: 50
-                    }
-                },
-                plugins: {
-                    title: {
-                        display: true,
-                        text: 'Matrículas Dos Cursos Por Área',
-                        color: '#ffffff',
-                        align: 'center',
-                        font: {
-                            size: 23,
-                            family: 'Telegraf',
-                            weight: 'bold'
-                        },
-                    },
-                    legend: {
-                        display: false
-                    },
-                    datalabels: {
-                        color: '#ffffff',
-                        anchor: 'end',
-                        align: 'end',
-                        font: {
-                            size: 15,
-                            weight: 'bold',
-                            family: 'Telegraf'
-                        },
-                        formatter: (valor) => `${valor}%`
-                    }
-                },
-                scales: {
-                    x: {
-                        beginAtZero: true,
-                        ticks: {
-                            color: '#ffffff',
-                            font: {
-                                size: 12,
-                                family: 'Telegraf'
-                            }
-                        },
-                        grid: {
-                            color: 'rgba(255, 255, 255, 0.15)'
-                        },
-                        border: {
-                            display: false
-                        }
-                    },
-                    y: {
-                        afterFit: (scale) => {
-                            scale.width = 120;
-                        },
-                        ticks: {
-                            color: '#ffffff',
-                            font: {
-                                size: 14,
-                                family: 'Telegraf',
-                                weight: 'bold'
-                            }
-                        },
-                        grid: {
-                            display: false
-                        },
-                        border: {
-                            display: false
-                        }
-                    }
-                }
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                console.error('Erro retornado pelo servidor:', erro);
+                throw new Error(`Erro HTTP: ${resposta.status}`);
             }
-        });
 
-    } catch (erro) {
-        console.error('Erro ao atualizar gráfico de matrículas por área:', erro);
-    }
-}
+            const dados = await resposta.json();
 
+            let labels = dados.map(item => item.nomeArea);
 
-    
+            let valores = dados.map(item => item.porcentagemMatriculas);
 
-async function atualizarTaxaOcupacaoPorArea() {
+            let cores = ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027', '#ff5555'];
 
-    let ano = filtroAno.value;
+            let coresGrafico = labels.map((area, i) => cores[i % cores.length]);
 
+            let areaMatricula = document.getElementById('grafico-matriculas-por-area');
 
-    try {
+            if (graficoMatriculasPorArea) {
 
-        const resposta = await fetch(`/dashboard/atualizarTaxaOcupacaoPorArea?ano=${ano}`);
+                graficoMatriculasPorArea.data.labels = labels;
+                graficoMatriculasPorArea.data.datasets[0].data = valores;
+                graficoMatriculasPorArea.data.datasets[0].backgroundColor = coresGrafico;
 
+                graficoMatriculasPorArea.update();
 
-        if (!resposta.ok) {
-            const erro = await resposta.text();
-            console.error('Erro retornado pelo servidor:', erro);
-            throw new Error(`Erro HTTP: ${resposta.status}`);
-        }
-
-        const dados = await resposta.json();
-
-
-        const labels = dados.map(item => item.areaCurso);
-        const valores = dados.map(item => Number(item.ocupacao));
-
-        let cores = ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027', '#ff5555'];
-
-        let coresGrafico = labels.map((area, i) => cores[i % cores.length]);
-
-        let taxaOcupacao = document.getElementById('grafico-taxa-ocupacao');
-
-        if (graficoTaxaOcupacao) {
-
-            graficoTaxaOcupacao.data.labels = labels;
-
-            graficoTaxaOcupacao.data.datasets[0].data = labels.map(() => 80);
-
-            graficoTaxaOcupacao.data.datasets[1].data = valores;
-            graficoTaxaOcupacao.data.datasets[1].backgroundColor = coresGrafico;
-
-            graficoTaxaOcupacao.update();
-
-            return;
-        }
-
-        graficoTaxaOcupacao = new Chart(taxaOcupacao, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        type: 'line',
-                        label: 'Meta Mínima',
-                        data: labels.map(() => 80),
-                        borderColor: '#ff5555',
-                        borderWidth: 2,
-                        pointRadius: 0,
-                        fill: false,
-                        datalabels: {
-                            display: false
-                        }
-                    },
-                    {
-                        label: 'Ocupação Geral',
+                return;
+            }
+            graficoMatriculasPorArea = new Chart(areaMatricula, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
                         data: valores,
                         backgroundColor: coresGrafico,
                         borderWidth: 0,
                         borderRadius: 3,
-                        categoryPercentage: 0.9,
-                        barPercentage: 0.9
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    title: {
-                        display: true,
-                        text: 'Taxa De Ocupação Por Área',
-                        color: '#ffffff',
-                        font: {
-                            size: 23,
-                            family: 'Telegraf',
-                            weight: 'bold'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    layout: {
+                        padding: {
+                            right: 50
                         }
                     },
-                    legend: {
-                        display: false
-                    },
-                    datalabels: {
-                        anchor: 'end',
-                        align: 'top',
-                        color: '#ffffff',
-                        font: {
-                            weight: 'bold',
-                            size: 15
-                        },
-                        formatter: (valor) => `${valor}%`
-                    }
-                },
-                scales: {
-                    x: {
-                        ticks: {
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Matrículas Dos Cursos Por Área',
                             color: '#ffffff',
+                            align: 'center',
                             font: {
-                                size: 12,
+                                size: 23,
                                 family: 'Telegraf',
                                 weight: 'bold'
-                            }
+                            },
                         },
-                        grid: {
+                        legend: {
                             display: false
                         },
-                        border: {
-                            display: false
-                        }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
+                        datalabels: {
                             color: '#ffffff',
+                            anchor: 'end',
+                            align: 'end',
                             font: {
-                                size: 12,
+                                size: 15,
+                                weight: 'bold',
                                 family: 'Telegraf'
                             },
-                            stepSize: 20
+                            formatter: (valor) => `${valor}%`
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#ffffff',
+                                font: {
+                                    size: 12,
+                                    family: 'Telegraf'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.15)'
+                            },
+                            border: {
+                                display: false
+                            }
                         },
-                        grid: {
-                            color: 'rgba(255, 255, 255, 0.15)'
-                        },
-                        border: {
-                            display: false
+                        y: {
+                            afterFit: (scale) => {
+                                scale.width = 120;
+                            },
+                            ticks: {
+                                color: '#ffffff',
+                                font: {
+                                    size: 14,
+                                    family: 'Telegraf',
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
                         }
                     }
                 }
-            }
-        });
+            });
 
-    } catch (erro) {
-        console.error('Erro ao atualizar gráfico de taxa de ocupação:', erro);
-    }
-}
-
-
-
-
-    
-async function carregarGraficoPeriodoProcurado() {
-
-    let ano = filtroAno.value;
-
-    try {
-
-        const resposta = await fetch(`/dashboard/atualizarPeriodoMaisProcuradoPorCurso?ano=${ano}`);
-
-        if (!resposta.ok) {
-            const erro = await resposta.text();
-            console.error('Erro retornado pelo servidor:', erro);
-            throw new Error(`Erro HTTP: ${resposta.status}`);
+        } catch (erro) {
+            console.error('Erro ao atualizar gráfico de matrículas por área:', erro);
         }
+    }
 
-        const dados = await resposta.json();
 
-        let labels = dados.map(item => item.nome);
 
-        let valoresDiurno = dados.map(item => Number(item.vagasDiurno));
-        let valoresNoturno = dados.map(item => Number(item.vagasNoturno));
 
-        let periodoMaisPeriodo = document.getElementById('grafico-periodo-mais-procurado');
+    async function atualizarTaxaOcupacaoPorArea() {
 
-        new Chart(periodoMaisPeriodo, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Diurno',
-                        data: valoresDiurno,
-                        backgroundColor: '#4a7ff7',
-                        borderRadius: 4
-                    },
-                    {
-                        label: 'Noturno',
-                        data: valoresNoturno,
-                        backgroundColor: '#ae8df5',
-                        borderRadius: 4
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    title: {
-                        display: true,
-                        text: 'Período Mais Procurado Por Curso',
-                        color: '#ffffff',
-                        font: {
-                            size: 23,
-                            family: 'Telegraf',
-                            weight: 'bold'
-                        },
+        let ano = filtroAno.value;
 
-                    },
-                    legend: {
-                        position: 'top',
-                        labels: {
-                            color: '#ffffff',
-                            boxWidth: 14,
-                            boxHeight: 14,
-                            font: {
-                                size: 13,
-                                family: 'Telegraf',
-                                weight: 'bold'
+
+        try {
+
+            const resposta = await fetch(`/dashboard/atualizarTaxaOcupacaoPorArea?ano=${ano}`);
+
+
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                console.error('Erro retornado pelo servidor:', erro);
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            }
+
+            const dados = await resposta.json();
+
+
+            const labels = dados.map(item => item.areaCurso);
+            const valores = dados.map(item => Number(item.ocupacao));
+
+            let cores = ['#4a7ff7', '#ae8df5', '#f3b86b', '#3cc027', '#ff5555'];
+
+            let coresGrafico = labels.map((area, i) => cores[i % cores.length]);
+
+            let taxaOcupacao = document.getElementById('grafico-taxa-ocupacao');
+
+            if (graficoTaxaOcupacao) {
+
+                graficoTaxaOcupacao.data.labels = labels;
+
+                graficoTaxaOcupacao.data.datasets[0].data = labels.map(() => 80);
+
+                graficoTaxaOcupacao.data.datasets[1].data = valores;
+                graficoTaxaOcupacao.data.datasets[1].backgroundColor = coresGrafico;
+
+                graficoTaxaOcupacao.update();
+
+                return;
+            }
+
+            graficoTaxaOcupacao = new Chart(taxaOcupacao, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Meta Mínima',
+                            data: labels.map(() => 80),
+                            borderColor: '#ff5555',
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            fill: false,
+                            datalabels: {
+                                display: false
                             }
+                        },
+                        {
+                            label: 'Ocupação Geral',
+                            data: valores,
+                            backgroundColor: coresGrafico,
+                            borderWidth: 0,
+                            borderRadius: 3,
+                            categoryPercentage: 0.9,
+                            barPercentage: 0.9
                         }
-                    },
-                    datalabels: {
-                        anchor: 'center',
-                        align: 'center',
-                        color: '#ffffff',
-                        font: {
-                            weight: 'bold',
-                            size: 15
-                        }
-                    }
+                    ]
                 },
-                scales: {
-                    x: {
-                        stacked: true,
-                        ticks: {
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Taxa De Ocupação Por Área',
                             color: '#ffffff',
                             font: {
-                                size: 13,
+                                size: 23,
                                 family: 'Telegraf',
                                 weight: 'bold'
                             }
                         },
-                        grid: {
+                        legend: {
                             display: false
                         },
-                        border: {
-                            display: false
-                        }
-                    },
-                    y: {
-                        stacked: true,
-                        beginAtZero: true,
-                        ticks: {
+                        datalabels: {
+                            anchor: 'end',
+                            align: 'top',
                             color: '#ffffff',
                             font: {
-                                size: 12,
-                                family: 'Telegraf'
+                                weight: 'bold',
+                                size: 15
+                            },
+                            formatter: (valor) => `${valor}%`
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: '#ffffff',
+                                font: {
+                                    size: 12,
+                                    family: 'Telegraf',
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
                             }
                         },
-                        grid: {
-                            color: 'rgba(255, 255, 255, 0.15)'
-                        },
-                        border: {
-                            display: false
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#ffffff',
+                                font: {
+                                    size: 12,
+                                    family: 'Telegraf'
+                                },
+                                stepSize: 20
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.15)'
+                            },
+                            border: {
+                                display: false
+                            }
                         }
                     }
                 }
-            }
-        });
+            });
 
-    } catch (erro) {
-        console.error('Erro ao atualizar gráfico de período mais procurado:', erro);
+        } catch (erro) {
+            console.error('Erro ao atualizar gráfico de taxa de ocupação:', erro);
+        }
     }
-}
+
+
+
+
+
+    async function carregarGraficoPeriodoProcurado() {
+
+        let ano = filtroAno.value;
+
+        try {
+
+            const resposta = await fetch(`/dashboard/atualizarPeriodoMaisProcuradoPorCurso?ano=${ano}`);
+
+            if (!resposta.ok) {
+                const erro = await resposta.text();
+                console.error('Erro retornado pelo servidor:', erro);
+                throw new Error(`Erro HTTP: ${resposta.status}`);
+            }
+
+            const dados = await resposta.json();
+
+            let labels = dados.map(item => item.nome);
+
+            let valoresDiurno = dados.map(item => Number(item.vagasDiurno));
+            let valoresNoturno = dados.map(item => Number(item.vagasNoturno));
+
+            let periodoMaisPeriodo = document.getElementById('grafico-periodo-mais-procurado');
+
+            new Chart(periodoMaisPeriodo, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Diurno',
+                            data: valoresDiurno,
+                            backgroundColor: '#4a7ff7',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Noturno',
+                            data: valoresNoturno,
+                            backgroundColor: '#ae8df5',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Período Mais Procurado Por Curso',
+                            color: '#ffffff',
+                            font: {
+                                size: 23,
+                                family: 'Telegraf',
+                                weight: 'bold'
+                            },
+
+                        },
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#ffffff',
+                                boxWidth: 14,
+                                boxHeight: 14,
+                                font: {
+                                    size: 13,
+                                    family: 'Telegraf',
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        datalabels: {
+                            anchor: 'center',
+                            align: 'center',
+                            color: '#ffffff',
+                            font: {
+                                weight: 'bold',
+                                size: 15
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            ticks: {
+                                color: '#ffffff',
+                                font: {
+                                    size: 13,
+                                    family: 'Telegraf',
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#ffffff',
+                                font: {
+                                    size: 12,
+                                    family: 'Telegraf'
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.15)'
+                            },
+                            border: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+
+        } catch (erro) {
+            console.error('Erro ao atualizar gráfico de período mais procurado:', erro);
+        }
+    }
 
     carregarGraficoMatriculasPorArea();
     atualizarTaxaOcupacaoPorArea();
