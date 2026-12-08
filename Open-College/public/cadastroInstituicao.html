@@ -165,7 +165,7 @@
             console.log("#ERRO e-mail: ", erro);
         });
     }
-    function enviarEmailSolicitacao(destinatario) {
+    function enviarEmailSolicitacao(destinatario,nomeAdministrador, nomeInstituicao) {
 
     fetch("/javamail/email/confirmar", {
         method: "POST",
@@ -173,7 +173,10 @@
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            destinatario: destinatario
+            emailServer: destinatario,
+            nomeServer: nomeAdministrador,
+            nomeInstituicaoServer: nomeInstituicao,
+            solicitacaoServer: true
         })
     })
     .then(function (resposta) {
@@ -186,14 +189,10 @@
 
     })
     .then(function (mensagem) {
-
-        console.log("[EMAIL] " + mensagem);
-
+        console.log("[EMAIL]", mensagem);
     })
     .catch(function (erro) {
-
-        console.log("[ERRO EMAIL]", erro);
-
+        console.error("[ERRO EMAIL]", erro);
     });
 }
 

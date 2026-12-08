@@ -29,14 +29,17 @@ function cadastrar(nome, cnpj) {
 }
 function buscarEmailAdministrador(idInstituicao) {
 
-    console.log("\nACESSEI O INSTITUICAO MODEL");
-    console.log("FUNÇÃO buscarEmailAdministrador");
-
     var instrucaoSql = `
-        SELECT email
-        FROM tblUsuario
-        WHERE idInstituicao = ${idInstituicao}
-        AND administrador = 1;
+        SELECT
+            u.email,
+            u.nome AS nomeAdministrador,
+            i.nome AS nomeInstituicao
+        FROM tblUsuario u
+        JOIN tblInstituicao i
+            ON u.idInstituicao = i.idInstituicao
+        WHERE u.idInstituicao = ${idInstituicao}
+          AND u.administrador = 1
+        LIMIT 1;
     `;
 
     return database.executar(instrucaoSql);

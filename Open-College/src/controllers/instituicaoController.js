@@ -9,30 +9,30 @@ function cadastrar(req, res) {
     var nome = req.body.nomeServer;
     var cnpj = req.body.cnpjServer;
     var idInstituicao = req.body.idInstituicaoServer;
-    
+
 
     // Faça as validações dos valores
     if (idUsuario == undefined) {
         res.status(400).send("O usuario está undefined!");
     }
     // else if(modo == "novaInstituicao"){
-     if(nome == undefined || cnpj == undefined){
+    if (nome == undefined || cnpj == undefined) {
         res.status(400).send("Nome e CNPJ sao obrigatorios!");
-        
-     }else{
-        instituicaoModel.cadastrar(nome,cnpj)
-        .then(function (resposta){
-            return instituicaoModel.vincularUsuario(idUsuario, resposta.insertId)
-            .then(function (){
-                res.json({idInstituicao: resposta.insertId});
+
+    } else {
+        instituicaoModel.cadastrar(nome, cnpj)
+            .then(function (resposta) {
+                return instituicaoModel.vincularUsuario(idUsuario, resposta.insertId)
+                    .then(function () {
+                        res.json({ idInstituicao: resposta.insertId });
+                    });
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                console.log("\n Houve um erro ao cadastrar a instituicao! Erro: ", erro.sqlMessage);
+                res.status(500).json(erro.sqlMessage);
             });
-        })
-        .catch(function (erro){
-            console.log(erro);
-            console.log("\n Houve um erro ao cadastrar a instituicao! Erro: ", erro.sqlMessage);
-            res.status(500).json(erro.sqlMessage);
-        });
-     }
+    }
     // }
     // else if(modo == "vincularInstituicao"){
     //     if(idInstituicao == undefined || idInstituicao == ""){
@@ -52,10 +52,10 @@ function cadastrar(req, res) {
     //     res.status(400).send("Modo inválido");
     // }
 }
-    function listarTodas(req,res){
-        instituicaoModel.listarTodas()
+function listarTodas(req, res) {
+    instituicaoModel.listarTodas()
         .then(
-            function (resultado){
+            function (resultado) {
                 res.json(resultado);
             }
         ).catch(function (erro) {
@@ -64,33 +64,34 @@ function cadastrar(req, res) {
             res.status(500).json(erro.sqlMessage);
         }
         );
-    }
-    function buscarPorCnpj(req, res){
-        var cnpj = req.params.cnpj;
+}
+function buscarPorCnpj(req, res) {
+    var cnpj = req.params.cnpj;
 
-        if(cnpj == undefined){
-            res.status(400).send("O CNPJ está undefined");
-        }else{
-            instituicaoModel.buscarPorCnpj(cnpj)
+    if (cnpj == undefined) {
+        res.status(400).send("O CNPJ está undefined");
+    } else {
+        instituicaoModel.buscarPorCnpj(cnpj)
             .then(
                 function (resultado) {
-                    if(resultado.length > 0){
+                    if (resultado.length > 0) {
                         res.json(resultado[0]);
-                    }else{
+                    } else {
                         res.status(404).send("Instituicao nao encontrada");
                     }
                 }
             ).catch(
-                function (erro){
+                function (erro) {
                     console.log(erro);
                     console.log("\n Houve um erro ao buscar a instituicao! Erro: ", erro.sqlMessage);
                     res.status(500).json(erro.sqlMessage);
                 }
             );
-        }
     }
+}
 
-    function criarSolicitacaoEntrada(req, res) {
+
+function criarSolicitacaoEntrada(req, res) {
 
     let idUsuario = req.body.idUsuarioServer;
     let idInstituicao = req.body.idInstituicaoServer;
@@ -108,574 +109,581 @@ function cadastrar(req, res) {
         .then(function (administradores) {
 
             if (administradores.length === 0) {
+
                 return res.status(200).json({
-                    mensagem: "Solicitacao registrada, mas nenhum administrador foi encontrado.",
-                    emailAdministrador: null
+                    mensagem: "Solicitacao registrada, mas nenhum administrador foi encontrado."
                 });
+
             }
 
             let emailAdministrador = administradores[0].email;
+            let nomeAdministrador = administradores[0].nomeAdministrador;
+            let nomeInstituicao = administradores[0].nomeInstituicao;
 
-            console.log("Admin encontrado:", emailAdministrador);
-
-            res.status(200).json({
+            return res.status(200).json({
                 mensagem: "Solicitacao registrada com sucesso.",
-                emailAdministrador: emailAdministrador
+                emailAdministrador: emailAdministrador,
+                nomeAdministrador: nomeAdministrador,
+                nomeInstituicao: nomeInstituicao
             });
 
         })
 
         .catch(function (erro) {
 
-            console.log(erro);
+            console.log("Erro ao criar solicitação de entrada:", erro);
 
-            res.status(500).json(erro);
+            return res.status(500).json({
+                mensagem: "Erro ao registrar solicitação de entrada."
+            });
 
         });
+
 }
 
-    function buscarSolicitacoesEntrada(req, res){
 
-        let idInstituicao = req.params.idInstituicao;
+function buscarSolicitacoesEntrada(req, res) {
 
-        instituicaoModel.buscarSolicitacoesEntrada(idInstituicao)
-        .then(function(resposta){
+    let idInstituicao = req.params.idInstituicao;
+
+    instituicaoModel.buscarSolicitacoesEntrada(idInstituicao)
+        .then(function (resposta) {
             console.log(resposta);
-            if(resposta.length > 0){
+            if (resposta.length > 0) {
                 res.status(200).json(resposta);
-            } else{
+            } else {
                 res.status(204).send();
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function aceitarSolicitacaoEntrada(req, res){
+}
 
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idUsuario = req.body.idUsuarioServer;
+function aceitarSolicitacaoEntrada(req, res) {
 
-        instituicaoModel.aceitarSolicitacaoEntrada(idInstituicao, idUsuario)
-        .then(function(resposta){
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idUsuario = req.body.idUsuarioServer;
+
+    instituicaoModel.aceitarSolicitacaoEntrada(idInstituicao, idUsuario)
+        .then(function (resposta) {
             console.log(resposta);
             instituicaoModel.atualizarSolicitacaoEntrada(idInstituicao, idUsuario, 1)
-            .then(function(resposta){
-                console.log(resposta);
-                res.status(200).json(resposta);
-            })
-            .catch(function(erro){
-                console.log(erro);
-                res.status(500).json(erro);
-            })
+                .then(function (resposta) {
+                    console.log(resposta);
+                    res.status(200).json(resposta);
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                    res.status(500).json(erro);
+                })
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function recusarSolicitacaoEntrada(req, res){
+}
 
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idUsuario = req.body.idUsuarioServer;
+function recusarSolicitacaoEntrada(req, res) {
 
-        instituicaoModel.recusarSolicitacaoEntrada(idUsuario)
-        .then(function(resposta){
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idUsuario = req.body.idUsuarioServer;
+
+    instituicaoModel.recusarSolicitacaoEntrada(idUsuario)
+        .then(function (resposta) {
             console.log(resposta);
             instituicaoModel.atualizarSolicitacaoEntrada(idInstituicao, idUsuario, 0)
-            .then(function(resposta){
-                console.log(resposta);
-                res.status(200).json(resposta);
-            })
-            .catch(function(erro){
-                console.log(erro);
-                res.status(500).json(erro);
-            })
+                .then(function (resposta) {
+                    console.log(resposta);
+                    res.status(200).json(resposta);
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                    res.status(500).json(erro);
+                })
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function buscarMunicipios(req, res){
-        
-        instituicaoModel.buscarMunicipios()
-        .then(function(resposta){
+}
+
+function buscarMunicipios(req, res) {
+
+    instituicaoModel.buscarMunicipios()
+        .then(function (resposta) {
             console.log(resposta);
-            if(resposta.length > 0){
+            if (resposta.length > 0) {
                 res.status(200).json(resposta);
-            } else{
+            } else {
                 res.status(204).send();
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).send(erro);
         })
-        
-    }
 
-    function buscarPorIdUsuario(req, res){
+}
 
-        let idUsuario = req.params.idUsuario;
+function buscarPorIdUsuario(req, res) {
 
-        if(idUsuario == undefined){
-            res.status(400).send("ID Usuário está undefined!");
-        } else{
+    let idUsuario = req.params.idUsuario;
 
-            instituicaoModel.buscarPorIdUsuario(idUsuario)
-            .then(function (resposta){
+    if (idUsuario == undefined) {
+        res.status(400).send("ID Usuário está undefined!");
+    } else {
 
-                if(resposta.length > 0){
-                    res.json(resposta[0]);    
-                } else{
+        instituicaoModel.buscarPorIdUsuario(idUsuario)
+            .then(function (resposta) {
+
+                if (resposta.length > 0) {
+                    res.json(resposta[0]);
+                } else {
                     res.status(404).send("Instituição não encontrada!");
                 }
 
             })
-            .catch(function(erro){
+            .catch(function (erro) {
                 console.log(erro);
                 // console.log("\nHouve um erro ao buscar a instituição! Erro: ", erro.sqlMessage);
                 // res.status(500).erro.sqlMessage;
             })
 
-        }
-
     }
 
-    function buscarPolos(req, res){
+}
 
-        let parametros = JSON.parse(req.params.parametros);
-        
-        let idInstituicao = parametros.idInstituicaoParam;
-        let pesquisa = parametros.pesquisaParam;
-        let filtroUf = parametros.filtroUfParam;
-        // let filtroMunicipio = parametros.filtroMunicipioParam;
+function buscarPolos(req, res) {
 
-        instituicaoModel.buscarPolos(idInstituicao, pesquisa, filtroUf)
-        .then(function(resposta){
-            if(resposta.length > 0){
+    let parametros = JSON.parse(req.params.parametros);
+
+    let idInstituicao = parametros.idInstituicaoParam;
+    let pesquisa = parametros.pesquisaParam;
+    let filtroUf = parametros.filtroUfParam;
+    // let filtroMunicipio = parametros.filtroMunicipioParam;
+
+    instituicaoModel.buscarPolos(idInstituicao, pesquisa, filtroUf)
+        .then(function (resposta) {
+            if (resposta.length > 0) {
                 res.status(200).json(resposta);
-            } else{
+            } else {
                 res.status(204).send();
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
 
+}
+
+async function adicionarPolo(req, res) {
+
+    let logradouro = req.body.logradouroServer;
+    let numero = req.body.numeroServer;
+    let bairro = req.body.bairroServer;
+    let municipio = req.body.municipioServer;
+    // let uf = req.body.ufServer;
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idPolo = (await instituicaoModel.buscarIdParaAdicionarPolo(idInstituicao))[0]?.ultimoId + 1;
+
+    if (isNaN(idPolo) || idPolo == undefined) {
+        idPolo = 1;
     }
 
-    async function adicionarPolo(req, res){
+    console.log("idPolo: ", idPolo);
 
-        let logradouro = req.body.logradouroServer;
-        let numero = req.body.numeroServer;
-        let bairro = req.body.bairroServer;
-        let municipio = req.body.municipioServer;
-        // let uf = req.body.ufServer;
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idPolo = (await instituicaoModel.buscarIdParaAdicionarPolo(idInstituicao))[0]?.ultimoId + 1;
-        
-        if(isNaN(idPolo) || idPolo == undefined){
-            idPolo = 1;
-        }
-        
-        console.log("idPolo: ", idPolo);
-            
-        instituicaoModel.adicionarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
-        .then(function(resposta){
+    instituicaoModel.adicionarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
+        .then(function (resposta) {
             res.status(201);
             res.json(resposta);
             // res.body(resposta);
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             // console.log("\nHouve um erro ao adicionar o polo! Erro : ", erro.sqlMessage);
             // res.status(500).erro.sqlMessage;
         })
-            
-    }
 
-    function buscarMembrosInstituicao(req, res){
+}
 
-        let idInstituicao = req.params.idInstituicao;
+function buscarMembrosInstituicao(req, res) {
 
-        instituicaoModel.buscarMembrosInstituicao(idInstituicao)
-        .then(function(resposta){
-            if(resposta.length > 0){
+    let idInstituicao = req.params.idInstituicao;
+
+    instituicaoModel.buscarMembrosInstituicao(idInstituicao)
+        .then(function (resposta) {
+            if (resposta.length > 0) {
                 console.log(resposta);
                 res.status(200).json(resposta);
-            } else{
+            } else {
                 res.status(204).send("Nenhum membro na instituição!");
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
+
+}
+
+async function removerUsuarioDaInstituicao(req, res) {
+
+    let idUsuarios = req.body.idUsuarios;
+
+    let deuErroNaRequisicao;
+
+    for (let i = 0; i < idUsuarios.length; i++) {
+        let idUsuario = idUsuarios[i];
+        deuErroNaRequisicao = await instituicaoModel.removerUsuarioDaInstituicao(idUsuario).
+            then(function (resposta) {
+                console.log(resposta);
+                return false;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                return true;
+            })
+
+        if (deuErroNaRequisicao) {
+            break;
+        }
     }
 
-    async function removerUsuarioDaInstituicao(req, res){
-
-        let idUsuarios = req.body.idUsuarios;
-
-        let deuErroNaRequisicao;
-
-        for(let i = 0; i < idUsuarios.length; i++){
-            let idUsuario = idUsuarios[i];
-            deuErroNaRequisicao = await instituicaoModel.removerUsuarioDaInstituicao(idUsuario).
-                then(function(resposta){
-                    console.log(resposta);
-                    return false;
-                })
-                .catch(function(erro){
-                    console.log(erro);
-                    return true;
-                })
-
-                if(deuErroNaRequisicao){
-                    break;
-                }
-        }
-
-        if(deuErroNaRequisicao){
-            res.status(500).send("Erro ao remover usuários!");
-        }
-
-        res.status(204).send("Usuários removidos com sucesso!");
-        
+    if (deuErroNaRequisicao) {
+        res.status(500).send("Erro ao remover usuários!");
     }
 
-    async function promoverUsuario(req, res){
+    res.status(204).send("Usuários removidos com sucesso!");
 
-        let idUsuarios = req.body.idUsuarios;
+}
 
-        let deuErroNaRequisicao;
+async function promoverUsuario(req, res) {
 
-        for(let i = 0; i < idUsuarios.length; i++){
-            let idUsuario = idUsuarios[i];
-            deuErroNaRequisicao = await instituicaoModel.promoverUsuario(idUsuario).
-                then(function(resposta){
-                    console.log(resposta);
-                    return false;
-                })
-                .catch(function(erro){
-                    console.log(erro);
-                    return true;
-                })
+    let idUsuarios = req.body.idUsuarios;
 
-                if(deuErroNaRequisicao){
-                    break;
-                }
+    let deuErroNaRequisicao;
+
+    for (let i = 0; i < idUsuarios.length; i++) {
+        let idUsuario = idUsuarios[i];
+        deuErroNaRequisicao = await instituicaoModel.promoverUsuario(idUsuario).
+            then(function (resposta) {
+                console.log(resposta);
+                return false;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                return true;
+            })
+
+        if (deuErroNaRequisicao) {
+            break;
         }
-
-        if(deuErroNaRequisicao){
-            res.status(500).send("Erro ao promover usuários!");
-        }
-
-        res.status(200).send("Usuários promovidos com sucesso!");
     }
 
-    async function rebaixarUsuario(req, res){
-
-        let idUsuarios = req.body.idUsuarios;
-
-        let deuErroNaRequisicao;
-
-        for(let i = 0; i < idUsuarios.length; i++){
-            let idUsuario = idUsuarios[i];
-            deuErroNaRequisicao = await instituicaoModel.rebaixarUsuario(idUsuario).
-                then(function(resposta){
-                    console.log(resposta);
-                    return false;
-                })
-                .catch(function(erro){
-                    console.log(erro);
-                    return true;
-                })
-
-                if(deuErroNaRequisicao){
-                    break;
-                }
-        }
-
-        if(deuErroNaRequisicao){
-            res.status(500).send("Erro ao rebaixar usuários!");
-        }
-
-        res.status(200).send("Usuários rebaixados com sucesso!");
+    if (deuErroNaRequisicao) {
+        res.status(500).send("Erro ao promover usuários!");
     }
 
-    function buscarFiltrosCursos(req, res){
-        
-        instituicaoModel.buscarFiltrosCursos()
-        .then(function(resposta){
+    res.status(200).send("Usuários promovidos com sucesso!");
+}
+
+async function rebaixarUsuario(req, res) {
+
+    let idUsuarios = req.body.idUsuarios;
+
+    let deuErroNaRequisicao;
+
+    for (let i = 0; i < idUsuarios.length; i++) {
+        let idUsuario = idUsuarios[i];
+        deuErroNaRequisicao = await instituicaoModel.rebaixarUsuario(idUsuario).
+            then(function (resposta) {
+                console.log(resposta);
+                return false;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                return true;
+            })
+
+        if (deuErroNaRequisicao) {
+            break;
+        }
+    }
+
+    if (deuErroNaRequisicao) {
+        res.status(500).send("Erro ao rebaixar usuários!");
+    }
+
+    res.status(200).send("Usuários rebaixados com sucesso!");
+}
+
+function buscarFiltrosCursos(req, res) {
+
+    instituicaoModel.buscarFiltrosCursos()
+        .then(function (resposta) {
             console.log(resposta);
-            if(resposta.length > 0){
+            if (resposta.length > 0) {
                 res.status(200).json(resposta);
-            } else{
+            } else {
                 res.status(204).send("Nenhum filtro encontrado!");
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).send(erro);
         });
-        
-    }
 
-    function buscarDadosPolo(req, res){
+}
 
-        let dadosPolo = JSON.parse(req.params.parametros);
-        
-        let idInstituicao = dadosPolo.idInstituicaoParam;
-        let idPolo = dadosPolo.idPoloParam;
+function buscarDadosPolo(req, res) {
 
-        instituicaoModel.buscarDadosPolo(idInstituicao, idPolo)
-        .then(function(resposta){
-            if(resposta.length > 0){
+    let dadosPolo = JSON.parse(req.params.parametros);
+
+    let idInstituicao = dadosPolo.idInstituicaoParam;
+    let idPolo = dadosPolo.idPoloParam;
+
+    instituicaoModel.buscarDadosPolo(idInstituicao, idPolo)
+        .then(function (resposta) {
+            if (resposta.length > 0) {
                 console.log(resposta);
                 res.status(200).json(resposta[0]);
-            } else{
+            } else {
                 res.status(404).send("Polo não encontrado!");
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
-                        
-    function editarPolo(req, res){
 
-        let logradouro = req.body.logradouroServer;
-        let numero = req.body.numeroServer;
-        let bairro = req.body.bairroServer;
-        let municipio = req.body.municipioServer;
-        // let uf = req.body.ufServer;
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idPolo = req.body.idPoloServer;
+}
 
-        instituicaoModel.editarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
-        .then(function(resposta){
+function editarPolo(req, res) {
+
+    let logradouro = req.body.logradouroServer;
+    let numero = req.body.numeroServer;
+    let bairro = req.body.bairroServer;
+    let municipio = req.body.municipioServer;
+    // let uf = req.body.ufServer;
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idPolo = req.body.idPoloServer;
+
+    instituicaoModel.editarPolo(logradouro, numero, bairro, municipio, idInstituicao, idPolo)
+        .then(function (resposta) {
             console.log(resposta);
             res.status(200).json(resposta);
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
 
-    }
+}
 
-    function excluirPolo(req, res){
+function excluirPolo(req, res) {
 
-        let dadosPolo = JSON.parse(req.params.parametros);
+    let dadosPolo = JSON.parse(req.params.parametros);
 
-        let idInstituicao = dadosPolo.idInstituicaoParam;
-        let idPolo = dadosPolo.idPoloParam;
+    let idInstituicao = dadosPolo.idInstituicaoParam;
+    let idPolo = dadosPolo.idPoloParam;
 
-        instituicaoModel.excluirCursosPolo(idInstituicao, idPolo)
-        .then(function(resposta){
+    instituicaoModel.excluirCursosPolo(idInstituicao, idPolo)
+        .then(function (resposta) {
             console.log(resposta);
 
             instituicaoModel.excluirPolo(idInstituicao, idPolo)
-            .then(function(resposta){
-                console.log(resposta);
-                res.status(204).send();
-            })
-            .catch(function(erro){
-                console.log(erro);
-                res.status(500).json(erro);
-            })
+                .then(function (resposta) {
+                    console.log(resposta);
+                    res.status(204).send();
+                })
+                .catch(function (erro) {
+                    console.log(erro);
+                    res.status(500).json(erro);
+                })
 
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
 
-        // instituicaoModel.excluirPolo(idInstituicao, idPolo)
-        // .then(function(resposta){
-        //     console.log(resposta);
-        //     res.status(204).send();
-        // })
-        // .catch(function(erro){
-        //     console.log(erro);
-        //     res.status(500).json(erro);
-        // })
-        
-    }
+    // instituicaoModel.excluirPolo(idInstituicao, idPolo)
+    // .then(function(resposta){
+    //     console.log(resposta);
+    //     res.status(204).send();
+    // })
+    // .catch(function(erro){
+    //     console.log(erro);
+    //     res.status(500).json(erro);
+    // })
 
-    function buscarCursos(req, res){
+}
 
-        let dadosPolo = JSON.parse(req.params.parametros);
+function buscarCursos(req, res) {
 
-        let idInstituicao = dadosPolo.idInstituicaoParam;
-        let idPolo = dadosPolo.idPoloParam;
-        let pesquisa = dadosPolo.pesquisaParam;
-        let area = dadosPolo.areaParam;
-        let curso = dadosPolo.cursoParam;
-        let modalidade = dadosPolo.modalidadeParam;
-        let turno = dadosPolo.turnoParam;
+    let dadosPolo = JSON.parse(req.params.parametros);
 
-        instituicaoModel.buscarCursos(idInstituicao, idPolo, pesquisa, area, curso, modalidade, turno)
-        .then(function(resposta){
-            
-            if(resposta.length > 0){
+    let idInstituicao = dadosPolo.idInstituicaoParam;
+    let idPolo = dadosPolo.idPoloParam;
+    let pesquisa = dadosPolo.pesquisaParam;
+    let area = dadosPolo.areaParam;
+    let curso = dadosPolo.cursoParam;
+    let modalidade = dadosPolo.modalidadeParam;
+    let turno = dadosPolo.turnoParam;
+
+    instituicaoModel.buscarCursos(idInstituicao, idPolo, pesquisa, area, curso, modalidade, turno)
+        .then(function (resposta) {
+
+            if (resposta.length > 0) {
                 res.status(200).json(resposta);
-            } else{
+            } else {
                 res.status(204).send();
             }
-            
+
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
+
+}
+
+async function adicionarCurso(req, res) {
+
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idPolo = req.body.idPoloServer;
+    let idCurso = req.body.idCursoServer;
+    let turno = req.body.turnoServer;
+    let modalidade = req.body.modalidadeServer;
+    let idInstituicaoPoloCurso = (await instituicaoModel.buscarIdParaAdicionarCurso(idInstituicao, idPolo))[0]?.ultimoId + 1;
+
+    if (isNaN(idInstituicaoPoloCurso) || idInstituicaoPoloCurso == undefined) {
+        idInstituicaoPoloCurso = 1;
     }
 
-    async function adicionarCurso(req, res){
-        
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idPolo = req.body.idPoloServer;
-        let idCurso = req.body.idCursoServer;
-        let turno = req.body.turnoServer;
-        let modalidade = req.body.modalidadeServer;
-        let idInstituicaoPoloCurso = (await instituicaoModel.buscarIdParaAdicionarCurso(idInstituicao, idPolo))[0]?.ultimoId + 1;
-
-        if(isNaN(idInstituicaoPoloCurso) || idInstituicaoPoloCurso == undefined){
-            idInstituicaoPoloCurso = 1;
-        }
-        
-        instituicaoModel.adicionarCurso(idInstituicaoPoloCurso, idInstituicao, idPolo, idCurso, turno, modalidade)
-        .then(function(resposta){
+    instituicaoModel.adicionarCurso(idInstituicaoPoloCurso, idInstituicao, idPolo, idCurso, turno, modalidade)
+        .then(function (resposta) {
             console.log(resposta);
             res.status(201).json(resposta);
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function buscarDadosCurso(req, res){
+}
 
-        let dadosCurso = JSON.parse(req.params.parametros);
+function buscarDadosCurso(req, res) {
 
-        let idInstituicao = dadosCurso.idInstituicaoParam;
-        let idPolo = dadosCurso.idPoloParam;
-        let idCurso = dadosCurso.idCursoParam;
+    let dadosCurso = JSON.parse(req.params.parametros);
 
-        instituicaoModel.buscarDadosCurso(idInstituicao, idPolo, idCurso)
-        .then(function(resposta){
-            if(resposta.length > 0){
+    let idInstituicao = dadosCurso.idInstituicaoParam;
+    let idPolo = dadosCurso.idPoloParam;
+    let idCurso = dadosCurso.idCursoParam;
+
+    instituicaoModel.buscarDadosCurso(idInstituicao, idPolo, idCurso)
+        .then(function (resposta) {
+            if (resposta.length > 0) {
                 console.log(resposta);
                 res.status(200).json(resposta[0]);
-            } else{
+            } else {
                 console.log(resposta);
                 res.status(404).send("Polo não encontrado!");
             }
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function editarCurso(req, res){
+}
 
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idPolo = req.body.idPoloServer;
-        let idCurso = req.body.idCursoServer;
-        let turno = req.body.turnoServer;
-        let modalidade = req.body.modalidadeServer;
+function editarCurso(req, res) {
 
-        instituicaoModel.editarCurso(idInstituicao, idPolo, idCurso, turno, modalidade)
-        .then(function(resposta){
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idPolo = req.body.idPoloServer;
+    let idCurso = req.body.idCursoServer;
+    let turno = req.body.turnoServer;
+    let modalidade = req.body.modalidadeServer;
+
+    instituicaoModel.editarCurso(idInstituicao, idPolo, idCurso, turno, modalidade)
+        .then(function (resposta) {
             console.log(resposta);
             res.status(200).json(resposta);
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function atualizarEstatisticasCurso(req, res){
+}
 
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idPolo = req.body.idPoloServer;
-        let idCurso = req.body.idCursoServer;
-        let vagas = req.body.vagasServer;
-        let matriculas = req.body.matriculasServer;
+function atualizarEstatisticasCurso(req, res) {
 
-        instituicaoModel.atualizarEstatisticasCurso(idInstituicao, idPolo, idCurso, vagas, matriculas)
-        .then(function(resposta){
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idPolo = req.body.idPoloServer;
+    let idCurso = req.body.idCursoServer;
+    let vagas = req.body.vagasServer;
+    let matriculas = req.body.matriculasServer;
+
+    instituicaoModel.atualizarEstatisticasCurso(idInstituicao, idPolo, idCurso, vagas, matriculas)
+        .then(function (resposta) {
             console.log(resposta);
             res.status(200).json(resposta);
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function atualizarMetasCurso(req, res){
+}
 
-        let idInstituicao = req.body.idInstituicaoServer;
-        let idPolo = req.body.idPoloServer;
-        let idCurso = req.body.idCursoServer;
-        let matriculas = req.body.matriculasServer;
-        let dataMeta = req.body.dataMetaServer;
+function atualizarMetasCurso(req, res) {
 
-        instituicaoModel.atualizarMetasCurso(idInstituicao, idPolo, idCurso, matriculas, dataMeta)
-        .then(function(resposta){
+    let idInstituicao = req.body.idInstituicaoServer;
+    let idPolo = req.body.idPoloServer;
+    let idCurso = req.body.idCursoServer;
+    let matriculas = req.body.matriculasServer;
+    let dataMeta = req.body.dataMetaServer;
+
+    instituicaoModel.atualizarMetasCurso(idInstituicao, idPolo, idCurso, matriculas, dataMeta)
+        .then(function (resposta) {
             console.log(resposta);
             res.status(200).json(resposta);
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         })
-        
-    }
 
-    function excluirCurso(req, res){
+}
 
-        let dadosCurso = JSON.parse(req.params.parametros);
+function excluirCurso(req, res) {
 
-        let idInstituicao = dadosCurso.idInstituicaoParam;
-        let idPolo = dadosCurso.idPoloParam;
-        let idCurso = dadosCurso.idCursoParam;
+    let dadosCurso = JSON.parse(req.params.parametros);
 
-        instituicaoModel.excluirCurso(idInstituicao, idPolo, idCurso)
-        .then(function(resposta){
+    let idInstituicao = dadosCurso.idInstituicaoParam;
+    let idPolo = dadosCurso.idPoloParam;
+    let idCurso = dadosCurso.idCursoParam;
+
+    instituicaoModel.excluirCurso(idInstituicao, idPolo, idCurso)
+        .then(function (resposta) {
             console.log(resposta);
             res.status(204).send();
         })
-        .catch(function(erro){
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro);
         });
-        
-    }
-    
+
+}
+
 module.exports = {
     cadastrar,
     listarTodas,
@@ -684,7 +692,7 @@ module.exports = {
     buscarSolicitacoesEntrada,
     aceitarSolicitacaoEntrada,
     recusarSolicitacaoEntrada,
-    buscarMunicipios, 
+    buscarMunicipios,
     buscarPorIdUsuario,
     buscarPolos,
     adicionarPolo,
@@ -692,7 +700,7 @@ module.exports = {
     removerUsuarioDaInstituicao,
     promoverUsuario,
     rebaixarUsuario,
-    buscarFiltrosCursos, 
+    buscarFiltrosCursos,
     buscarDadosPolo,
     editarPolo,
     excluirPolo,
