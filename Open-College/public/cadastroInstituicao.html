@@ -318,7 +318,10 @@
 
         if (dados.emailAdministrador) {
 
-            enviarEmailSolicitacao(dados.emailAdministrador);
+            enviarEmailSolicitacao(dados.emailAdministrador,
+                dados.nomeAdministrador,
+                dados.nomeInstituicao
+            );
 
         } else {
 
