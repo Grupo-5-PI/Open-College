@@ -27,6 +27,20 @@ function cadastrar(nome, cnpj) {
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);
 }
+function buscarEmailAdministrador(idInstituicao) {
+
+    console.log("\nACESSEI O INSTITUICAO MODEL");
+    console.log("FUNÇÃO buscarEmailAdministrador");
+
+    var instrucaoSql = `
+        SELECT email
+        FROM tblUsuario
+        WHERE idInstituicao = ${idInstituicao}
+        AND administrador = 1;
+    `;
+
+    return database.executar(instrucaoSql);
+}
 
 function criarSolicitacaoEntrada(idUsuario, idInstituicao){
 
@@ -556,4 +570,5 @@ module.exports = {
     atualizarEstatisticasCurso,
     atualizarMetasCurso,
     excluirCurso,
+    buscarEmailAdministrador,
 };

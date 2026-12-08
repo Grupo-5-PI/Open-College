@@ -90,22 +90,49 @@ function cadastrar(req, res) {
         }
     }
 
-    function criarSolicitacaoEntrada(req, res){
+    function criarSolicitacaoEntrada(req, res) {
 
-        let idUsuario = req.body.idUsuarioServer;
-        let idInstituicao = req.body.idInstituicaoServer;
+    let idUsuario = req.body.idUsuarioServer;
+    let idInstituicao = req.body.idInstituicaoServer;
 
-        instituicaoModel.criarSolicitacaoEntrada(idUsuario, idInstituicao)
-        .then(function(resposta){
-            console.log(resposta);
-            res.status(200).json(resposta);
+    instituicaoModel.criarSolicitacaoEntrada(idUsuario, idInstituicao)
+
+        .then(function (resposta) {
+
+            console.log("Solicitacao de entrada registrada.");
+
+            return instituicaoModel.buscarEmailAdministrador(idInstituicao);
+
         })
-        .catch(function(erro){
+
+        .then(function (administradores) {
+
+            if (administradores.length === 0) {
+                return res.status(200).json({
+                    mensagem: "Solicitacao registrada, mas nenhum administrador foi encontrado.",
+                    emailAdministrador: null
+                });
+            }
+
+            let emailAdministrador = administradores[0].email;
+
+            console.log("Admin encontrado:", emailAdministrador);
+
+            res.status(200).json({
+                mensagem: "Solicitacao registrada com sucesso.",
+                emailAdministrador: emailAdministrador
+            });
+
+        })
+
+        .catch(function (erro) {
+
             console.log(erro);
-            res.status(500).send(erro);
-        })
 
-    }
+            res.status(500).json(erro);
+
+        });
+}
 
     function buscarSolicitacoesEntrada(req, res){
 
