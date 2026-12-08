@@ -594,15 +594,20 @@ function buscarDadosGraficoTendenciaGraduacao(anoInicio, anoFim){
     console.log("Função: buscarDadosGraficoTendenciaGraduacao()");
 
     var instrucaoSql = `
-        SELECT 
-            tipoGrauAcademico, 
-            IFNULL(SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoInicio,
-            IFNULL(SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoFim, 
-            IFNULL(ROUND((SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END) - SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END)) / SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END) * 100, 2), 0) AS percentualCrescimento
-        FROM tblCenso
-        WHERE ano IN (${anoInicio}, ${anoFim})
-        GROUP BY tipoGrauAcademico
-        ORDER BY tipoGrauAcademico ASC;
+         SELECT
+        CASE
+            WHEN tblCenso.tipoModalidadeEnsino = 1 THEN 'Presencial'
+            WHEN tblCenso.tipoModalidadeEnsino = 2 THEN 'EAD'
+        END AS tipoModalidadeEnsino,
+
+        IFNULL(SUM(CASE WHEN ano = ${anoInicio} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoInicio,
+
+        IFNULL(SUM(CASE WHEN ano = ${anoFim} THEN qtdMatricula ELSE 0 END), 0) AS totalMatriculasAnoFim
+
+    FROM tblCenso
+    WHERE ano IN (${anoInicio}, ${anoFim})
+    GROUP BY tblCenso.tipoModalidadeEnsino
+    ORDER BY tblCenso.tipoModalidadeEnsino ASC;
     `;
 
     return database.executar(instrucaoSql);
