@@ -2,6 +2,10 @@ async function carregarMenuDashboards(){
     let menuDashboards = document.getElementsByClassName('menu-headers')[0];
     let localizacao = window.location.pathname.split("/").pop();
 
+    if(localizacao == "dashGeral.html" && sessionStorage.TIPO_USUARIO == "Gerente de Marketing"){
+        window.location = "./dashPerfil.html";
+    }
+
     menuDashboards.innerHTML = '';
     console.log("oi teste")
 
